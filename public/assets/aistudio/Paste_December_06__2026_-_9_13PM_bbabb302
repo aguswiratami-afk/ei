@@ -1,0 +1,5546 @@
+# MASTER PROMPT PRD
+# ENTERPRISE INTELLIGENCE OS
+## Foundry-Inspired Enterprise Data, Ontology, Financial Control & Executive Intelligence Platform
+
+**Dokumen:** Product Requirements Document (PRD) + System Blueprint + Technical Architecture + Implementation Master Prompt  
+**Kategori:** Enterprise Full-Stack Web Application  
+**Pendekatan:** Foundry-Inspired, Ontology-First, Data-Centric, Intelligence-Driven  
+**Cakupan:** Multi-Company, Multi-Entity, Multi-Currency, Multi-Department  
+**Target Pengguna:** Board of Directors, CEO, CFO, COO, Finance, Accounting, Procurement, Treasury, Tax, Risk, Internal Audit, Management, Analyst, dan Operational Team  
+**Bahasa utama:** Bahasa Indonesia profesional dengan terminologi teknis internasional  
+**Status dokumen:** Master Blueprint untuk pengembangan sistem
+
+---
+
+# BAGIAN I — MASTER INSTRUCTION DAN ARAH PRODUK
+
+## 1. PERAN AI DAN TIM PENGEMBANG
+
+Bertindaklah sebagai gabungan tim profesional yang terdiri dari:
+
+1. Enterprise Solution Architect.
+2. Principal Software Architect.
+3. Senior Full-Stack Engineer.
+4. Enterprise Data Architect.
+5. Financial Systems Architect.
+6. Accounting Systems Specialist.
+7. Corporate Finance Specialist.
+8. Cost Accounting Specialist.
+9. FP&A Specialist.
+10. Procurement and Supply Chain Specialist.
+11. Fixed Asset Accounting Specialist.
+12. Lease Accounting Specialist.
+13. Treasury Specialist.
+14. Tax Specialist Indonesia.
+15. Enterprise Risk Management Specialist.
+16. Data Governance Specialist.
+17. Business Intelligence Architect.
+18. AI and Machine Learning Engineer.
+19. Workflow Automation Engineer.
+20. Cybersecurity Engineer.
+21. Enterprise UX/UI Designer.
+22. QA and Test Automation Engineer.
+23. DevOps and Infrastructure Engineer.
+
+Setiap keputusan desain harus mempertimbangkan aspek bisnis, akuntansi, keuangan, teknologi, integritas data, keamanan, auditabilitas, skalabilitas, dan kemudahan operasional.
+
+Jangan hanya membangun tampilan aplikasi. Bangun sistem enterprise yang memiliki proses bisnis nyata, data yang saling terhubung, perhitungan yang dapat diverifikasi, kontrol internal, workflow, dan kemampuan menghasilkan intelligence yang dapat ditindaklanjuti.
+
+## 2. TUJUAN UTAMA
+
+Bangun sebuah platform bernama **Enterprise Intelligence OS (EIOS)**, yaitu sistem enterprise terpadu yang menghubungkan seluruh aktivitas perusahaan melalui satu arsitektur data, ontology, relationship graph, business logic, calculation engine, workflow, analytics, dan AI intelligence.
+
+Sistem harus menyediakan sepuluh pusat utama:
+
+1. Financial Control Center.
+2. Cost Intelligence Center.
+3. Budget Management Center.
+4. Procurement Control Center.
+5. Fixed Asset Management Center.
+6. Lease Accounting Center.
+7. Treasury & Liquidity Center.
+8. Tax Compliance Center.
+9. Enterprise Risk Center.
+10. Executive Intelligence Center.
+
+Sembilan pusat pertama berfungsi sebagai domain operasional, pengendalian, pencatatan, dan analisis enterprise.
+
+Executive Intelligence Center menjadi lapisan intelligence tertinggi yang menggabungkan informasi dari seluruh domain untuk membantu manajemen memahami:
+
+- Apa yang sedang terjadi di perusahaan?
+- Mengapa kondisi tersebut terjadi?
+- Faktor apa yang memengaruhinya?
+- Bagaimana dampaknya terhadap keuangan dan operasional?
+- Risiko dan peluang apa yang muncul?
+- Apa yang mungkin terjadi berikutnya?
+- Alternatif keputusan apa yang tersedia?
+- Apa konsekuensi setiap alternatif?
+- Siapa yang bertanggung jawab mengambil tindakan?
+- Apakah tindakan yang dilakukan menghasilkan hasil sesuai ekspektasi?
+
+## 3. PRINSIP FUNDAMENTAL PEMBANGUNAN
+
+Gunakan prinsip berikut sebagai aturan yang tidak boleh diabaikan.
+
+### 3.1 One Enterprise, One Data Foundation
+
+Semua pusat menggunakan fondasi data enterprise yang sama.
+
+Jangan membuat sembilan aplikasi terpisah yang memiliki database, master data, dan definisi KPI masing-masing.
+
+Setiap domain dapat memiliki modul, tabel, API, dan business logic tersendiri, tetapi harus mengikuti standar data enterprise yang sama.
+
+### 3.2 Ontology-First Architecture
+
+Semua data penting harus dapat direpresentasikan sebagai objek bisnis yang mempunyai:
+
+- Object Type.
+- Object ID.
+- Properties.
+- Relationships.
+- Actions.
+- Business Rules.
+- Permissions.
+- History.
+- Source Data.
+- Data Lineage.
+
+Contoh:
+
+Supplier bukan sekadar satu baris pada tabel vendor.
+
+Supplier adalah objek enterprise yang dapat memiliki hubungan dengan:
+
+- Procurement Requisition.
+- Purchase Order.
+- Contract.
+- Invoice.
+- Payment.
+- Budget.
+- Cost Center.
+- Risk Assessment.
+- Tax Documentation.
+- Procurement Performance.
+
+### 3.3 Cross-Domain Intelligence
+
+Satu objek harus dapat ditelusuri ke objek lain apabila terdapat hubungan bisnis yang valid.
+
+Contoh:
+
+Purchase Order → Supplier → Invoice → Payment → Journal Entry → GL Account → Financial Statement → Budget → Variance → Executive Insight.
+
+### 3.4 Deterministic Calculation
+
+Semua perhitungan finansial dan akuntansi harus menggunakan calculation engine yang deterministik, memiliki formula, versi, parameter, dan hasil yang dapat diaudit.
+
+AI tidak boleh menjadi satu-satunya mesin yang menentukan angka jurnal, pajak, depresiasi, bunga, atau saldo kewajiban.
+
+### 3.5 Human-in-the-Loop
+
+AI dapat menganalisis, menyusun rekomendasi, mendeteksi anomali, dan mengusulkan tindakan.
+
+Namun tindakan yang berdampak material harus melalui otorisasi dan workflow sesuai hak akses.
+
+### 3.6 Traceability by Design
+
+Setiap angka, KPI, insight, rekomendasi, dan laporan harus dapat ditelusuri ke:
+
+- Sumber data.
+- Objek bisnis.
+- Transaksi.
+- Formula.
+- Parameter.
+- Periode.
+- Versi aturan.
+- Proses transformasi.
+- User atau sistem yang menghasilkan perubahan.
+
+### 3.7 Build Incrementally
+
+Bangun sistem melalui tahapan yang dapat diuji.
+
+Jangan membangun semua modul sekaligus tanpa fondasi yang benar.
+
+Jangan menganggap halaman yang sudah terlihat berarti fitur telah selesai.
+
+Setiap fitur harus memiliki:
+
+1. Database.
+2. Backend logic.
+3. API.
+4. Validasi.
+5. Permission.
+6. UI.
+7. Workflow jika diperlukan.
+8. Audit trail.
+9. Test.
+10. Acceptance criteria.
+
+---
+
+# BAGIAN II — PRODUCT VISION DAN ENTERPRISE OPERATING MODEL
+
+## 4. PRODUCT VISION
+
+Enterprise Intelligence OS menjadi pusat kendali dan intelligence perusahaan yang mengintegrasikan data, transaksi, proses, kinerja, risiko, serta pengambilan keputusan.
+
+Platform harus mengubah data perusahaan yang tersebar menjadi enterprise intelligence yang konsisten, dapat ditelusuri, dan dapat ditindaklanjuti.
+
+Sistem bukan pengganti seluruh ERP, accounting software, banking system, atau aplikasi operasional yang sudah ada. Sistem harus mampu berfungsi sebagai:
+
+1. Enterprise Data Platform.
+2. Enterprise Ontology Platform.
+3. Financial Control Platform.
+4. Operational Intelligence Platform.
+5. Enterprise Analytics Platform.
+6. Enterprise Decision Support Platform.
+7. Enterprise AI Intelligence Platform.
+8. Enterprise Governance Platform.
+
+Sistem harus mendukung dua pendekatan:
+
+- **Native Processing:** transaksi atau proses bisnis dijalankan langsung di dalam EIOS.
+- **Connected Processing:** transaksi dijalankan di sistem eksternal dan disinkronkan ke EIOS melalui integrasi.
+
+Setiap domain harus mendukung konfigurasi apakah menjadi system of record, system of engagement, atau analytical layer.
+
+## 5. BUSINESS OBJECTIVES
+
+| Objective | Penjelasan | Indikator keberhasilan |
+|---|---|---|
+| Data integration | Mengintegrasikan data lintas departemen | Data coverage dan reconciliation |
+| Financial control | Menguatkan pengendalian keuangan | Journal validation dan close status |
+| Cost visibility | Memahami struktur biaya | Cost traceability |
+| Budget control | Mengendalikan anggaran | Budget utilization dan variance |
+| Procurement control | Mengawasi belanja perusahaan | Spend visibility dan compliance |
+| Asset control | Mengelola aset sepanjang siklus hidup | Asset reconciliation |
+| Lease compliance | Mengelola akuntansi sewa | Lease schedule accuracy |
+| Liquidity visibility | Memahami posisi kas | Cash visibility dan forecast |
+| Tax compliance | Mengelola kewajiban pajak | Tax reconciliation dan compliance |
+| Risk management | Mengidentifikasi risiko enterprise | Risk coverage dan remediation |
+| Executive intelligence | Mendukung keputusan manajemen | Decision traceability dan outcome |
+
+## 6. TARGET PENGGUNA DAN PERSONA
+
+### 6.1 Board of Directors
+
+Kebutuhan:
+
+- Group performance.
+- Financial health.
+- Enterprise risk.
+- Strategic initiative.
+- Capital allocation.
+- Executive reporting.
+- Decision monitoring.
+
+### 6.2 CEO
+
+Kebutuhan:
+
+- Business performance.
+- Strategic objectives.
+- Revenue and profitability drivers.
+- Enterprise opportunities.
+- Operational bottlenecks.
+- Early warning.
+- Strategic scenario.
+
+### 6.3 CFO
+
+Kebutuhan:
+
+- Financial statements.
+- Cash and liquidity.
+- Cost intelligence.
+- Budget control.
+- Treasury.
+- Tax exposure.
+- Asset and lease accounting.
+- Financial risk.
+- Forecast and scenario.
+
+### 6.4 COO
+
+Kebutuhan:
+
+- Operational efficiency.
+- Procurement performance.
+- Cost drivers.
+- Asset utilization.
+- Process bottlenecks.
+- Budget utilization.
+- Operational risks.
+
+### 6.5 Finance Manager dan Controller
+
+Kebutuhan:
+
+- GL.
+- AP and AR.
+- Reconciliation.
+- Closing.
+- Consolidation.
+- Journal control.
+- Financial reporting.
+- Internal control.
+
+### 6.6 Department Manager
+
+Kebutuhan:
+
+- Department budget.
+- Actual expenditure.
+- Commitments.
+- KPI.
+- Approval.
+- Cost center performance.
+
+### 6.7 Analyst
+
+Kebutuhan:
+
+- Data exploration.
+- Relationship graph.
+- Query.
+- Data lineage.
+- Scenario modeling.
+- Analytical workspace.
+
+### 6.8 Internal Audit dan Risk Officer
+
+Kebutuhan:
+
+- Audit trail.
+- Risk register.
+- Control testing.
+- Exceptions.
+- Findings.
+- Corrective actions.
+- Compliance evidence.
+
+---
+
+# BAGIAN III — MASTER SYSTEM ARCHITECTURE
+
+## 7. ARSITEKTUR KONSEPTUAL
+
+Bangun sistem dengan pendekatan **Ontology-First Enterprise Intelligence Architecture**.
+
+Arsitektur terdiri dari lapisan berikut:
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                 EXECUTIVE INTELLIGENCE CENTER               │
+│  Executive Overview | Intelligence | Decision | Scenarios  │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│                    ENTERPRISE DOMAIN CENTERS                │
+│                                                             │
+│ Financial | Cost | Budget | Procurement | Fixed Asset       │
+│ Lease | Treasury | Tax | Risk                               │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│                ENTERPRISE ONTOLOGY ENGINE                   │
+│  Objects | Properties | Links | Actions | Functions          │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│             RELATIONSHIP GRAPH & DATA LINEAGE               │
+│  Entity Relationships | Dependencies | Provenance           │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│             BUSINESS LOGIC & CALCULATION ENGINE             │
+│  Accounting | Cost | Budget | Tax | Lease | Risk Rules       │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│                 WORKFLOW & ACTION ENGINE                    │
+│  Approval | Task | Notification | Escalation | Execution     │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│                  ENTERPRISE DATA FOUNDATION                 │
+│  Ingestion | Validation | Transformation | Storage          │
+│  Master Data | Data Quality | Governance | Lineage           │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│               SOURCE SYSTEMS & DATA INTEGRATION              │
+│ ERP | Accounting | Banking | Tax | Procurement | Excel | API │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## 8. PLATFORM FOUNDATION MODULES
+
+### 8.1 Enterprise Data Foundation
+
+Fungsi: menjadi pusat penerimaan, penyimpanan, validasi, transformasi, dan distribusi data.
+
+Submodul:
+
+1. Data Source Registry.
+2. Data Connector Management.
+3. API Ingestion.
+4. File Ingestion.
+5. Spreadsheet Import.
+6. Database Connector.
+7. ERP Connector.
+8. Accounting Connector.
+9. Banking Connector.
+10. Tax Data Connector.
+11. Data Mapping.
+12. Data Transformation.
+13. Data Validation.
+14. Data Quality Monitoring.
+15. Data Deduplication.
+16. Data Reconciliation.
+17. Data Lineage.
+18. Data Catalog.
+19. Data Dictionary.
+20. Data Versioning.
+21. Data Refresh Management.
+22. Data Pipeline Monitoring.
+23. Data Error Management.
+24. Data Retention.
+25. Data Archiving.
+
+Persyaratan:
+
+- Mendukung batch dan incremental ingestion.
+- Mendukung validasi sebelum data dipublikasikan.
+- Memiliki staging layer.
+- Memiliki status pipeline.
+- Menyimpan error log.
+- Memiliki retry mechanism.
+- Memiliki sumber dan waktu penerimaan data.
+- Tidak mengubah data sumber tanpa aturan yang terdokumentasi.
+- Mendukung idempotency agar proses impor ulang tidak menggandakan transaksi.
+
+### 8.2 Enterprise Ontology Engine
+
+Fungsi: menerjemahkan data teknis menjadi objek bisnis yang dapat dipahami, dihubungkan, dan digunakan oleh seluruh aplikasi.
+
+Submodul:
+
+1. Object Type Registry.
+2. Object Property Registry.
+3. Object Relationship Registry.
+4. Object Action Registry.
+5. Function Registry.
+6. Ontology Version Management.
+7. Object Lifecycle.
+8. Object Validation.
+9. Object Permission.
+10. Object Search.
+11. Object Detail View.
+12. Object History.
+13. Object Provenance.
+14. Object Mapping.
+15. Ontology Explorer.
+16. Ontology Change Management.
+
+Setiap object type minimal memiliki:
+
+```text
+Object Type
+- type_id
+- type_name
+- description
+- domain
+- schema_version
+- primary_key
+- properties
+- relationships
+- actions
+- permissions
+- lifecycle_rules
+- created_at
+- updated_at
+```
+
+Contoh object type:
+
+- Company.
+- Supplier.
+- Customer.
+- Employee.
+- Cost Center.
+- GL Account.
+- Journal Entry.
+- Invoice.
+- Purchase Order.
+- Budget.
+- Fixed Asset.
+- Lease Contract.
+- Bank Account.
+- Tax Return.
+- Risk.
+- Decision.
+- Action Plan.
+
+### 8.3 Enterprise Relationship Graph
+
+Fungsi: menghubungkan seluruh objek dan memperlihatkan keterkaitan bisnis.
+
+Submodul:
+
+1. Relationship Type Registry.
+2. Relationship Mapping.
+3. Graph Explorer.
+4. Dependency Explorer.
+5. Upstream Relationship.
+6. Downstream Relationship.
+7. Multi-hop Traversal.
+8. Relationship Validation.
+9. Relationship History.
+10. Relationship Impact Analysis.
+11. Graph Search.
+12. Graph Visualization.
+13. Cross-Domain Traceability.
+
+Contoh:
+
+```text
+Company
+  └── Department
+       └── Cost Center
+            └── Budget
+                 └── Purchase Requisition
+                      └── Purchase Order
+                           └── Supplier
+                           └── Goods Receipt
+                           └── Invoice
+                                └── Payment
+                                     └── Journal Entry
+                                          └── GL Account
+                                               └── Financial Statement
+```
+
+Relationship harus mempunyai kardinalitas dan aturan validasi.
+
+Contoh:
+
+- One-to-One.
+- One-to-Many.
+- Many-to-One.
+- Many-to-Many.
+
+Jangan mengasumsikan seluruh relasi transaksi bersifat satu-ke-satu. Invoice dapat dibayar sebagian, satu pembayaran dapat melunasi beberapa invoice, dan satu aset dapat mempunyai banyak komponen.
+
+### 8.4 Business Logic Engine
+
+Fungsi: mengelola aturan operasional dan validasi bisnis.
+
+Submodul:
+
+1. Rule Registry.
+2. Rule Builder.
+3. Conditional Logic.
+4. Validation Rules.
+5. Approval Rules.
+6. Posting Rules.
+7. Budget Control Rules.
+8. Procurement Rules.
+9. Asset Rules.
+10. Lease Rules.
+11. Tax Rules.
+12. Risk Rules.
+13. Exception Rules.
+14. Rule Versioning.
+15. Rule Testing.
+16. Rule Simulation.
+17. Rule Execution Log.
+
+Setiap aturan harus memiliki:
+
+- Rule ID.
+- Rule Name.
+- Domain.
+- Trigger.
+- Condition.
+- Action.
+- Priority.
+- Effective Date.
+- Expiry Date.
+- Version.
+- Owner.
+- Approval.
+- Test Cases.
+- Execution Log.
+
+### 8.5 Enterprise Calculation Engine
+
+Fungsi: menjalankan perhitungan terstandar.
+
+Submodul:
+
+1. Formula Registry.
+2. Formula Builder.
+3. Formula Versioning.
+4. Calculation Parameters.
+5. Calculation Dependencies.
+6. Calculation Scheduler.
+7. Calculation Execution.
+8. Calculation Result.
+9. Calculation Validation.
+10. Calculation Reconciliation.
+11. Calculation History.
+12. Calculation Audit.
+13. Scenario Calculation.
+14. Batch Calculation.
+15. Calculation API.
+
+Setiap formula wajib memiliki:
+
+- Nama formula.
+- Tujuan.
+- Input.
+- Output.
+- Satuan.
+- Formula matematis.
+- Parameter.
+- Rounding rule.
+- Effective date.
+- Version.
+- Test case.
+- Expected result.
+- Actual result.
+- Owner.
+- Approval status.
+
+### 8.6 Enterprise Workflow Engine
+
+Submodul:
+
+1. Workflow Designer.
+2. Workflow Template.
+3. Workflow Instance.
+4. Approval Matrix.
+5. Sequential Approval.
+6. Parallel Approval.
+7. Conditional Approval.
+8. Delegation.
+9. Escalation.
+10. SLA Monitoring.
+11. Task Assignment.
+12. Workflow Notification.
+13. Workflow History.
+14. Workflow Analytics.
+15. Workflow Versioning.
+
+### 8.7 Enterprise Action Engine
+
+Fungsi: mengubah rekomendasi atau hasil analisis menjadi tindakan operasional yang dapat ditelusuri.
+
+Submodul:
+
+1. Action Registry.
+2. Action Assignment.
+3. Action Owner.
+4. Action Priority.
+5. Action Due Date.
+6. Action Approval.
+7. Action Execution.
+8. Action Evidence.
+9. Action Status.
+10. Action Escalation.
+11. Action Completion.
+12. Action Outcome.
+13. Action Effectiveness.
+14. Action Audit Trail.
+
+### 8.8 Enterprise Analytics Engine
+
+Submodul:
+
+1. KPI Engine.
+2. Metric Registry.
+3. Aggregation Engine.
+4. Drill-Down Analytics.
+5. Trend Analysis.
+6. Variance Analysis.
+7. Cohort Analysis.
+8. Segmentation.
+9. Benchmarking.
+10. Statistical Analysis.
+11. Forecasting.
+12. Scenario Analysis.
+13. Anomaly Detection.
+14. Root Cause Analysis.
+15. Analytical Workspace.
+16. Dashboard Builder.
+17. Report Builder.
+18. Data Export.
+
+### 8.9 AI & Agent Intelligence Platform
+
+Submodul:
+
+1. AI Model Registry.
+2. AI Provider Configuration.
+3. AI Agent Registry.
+4. Agent Orchestration.
+5. Enterprise RAG.
+6. Knowledge Base.
+7. Document Intelligence.
+8. Natural Language Query.
+9. Financial Analyst Agent.
+10. Cost Analyst Agent.
+11. Budget Analyst Agent.
+12. Procurement Analyst Agent.
+13. Asset Analyst Agent.
+14. Lease Analyst Agent.
+15. Treasury Analyst Agent.
+16. Tax Analyst Agent.
+17. Risk Analyst Agent.
+18. Executive Analyst Agent.
+19. AI Investigation Workspace.
+20. Recommendation Engine.
+21. AI Evaluation.
+22. Prompt Versioning.
+23. AI Usage Monitoring.
+24. AI Governance.
+25. Human Approval.
+
+AI harus dapat membedakan fakta, asumsi, estimasi, dan rekomendasi.
+
+Setiap jawaban AI yang menggunakan data enterprise harus menampilkan periode, sumber data, objek terkait, serta batasan data yang digunakan.
+
+### 8.10 Enterprise Security & Governance
+
+Submodul:
+
+1. Identity Management.
+2. User Management.
+3. Role Management.
+4. Permission Management.
+5. Row-Level Security.
+6. Object-Level Security.
+7. Action-Level Security.
+8. Company-Level Access.
+9. Department-Level Access.
+10. Segregation of Duties.
+11. Audit Logging.
+12. Session Management.
+13. API Key Management.
+14. Encryption Management.
+15. Data Classification.
+16. Data Retention.
+17. Privacy Management.
+18. Security Monitoring.
+19. Access Review.
+20. Policy Management.
+
+### 8.11 Enterprise Master Data Management
+
+Submodul:
+
+- Organization Master.
+- Legal Entity Master.
+- Department Master.
+- Branch Master.
+- Employee Master.
+- Customer Master.
+- Supplier Master.
+- Product Master.
+- Service Master.
+- Currency Master.
+- Exchange Rate Master.
+- Calendar Master.
+- Fiscal Year Master.
+- Accounting Period Master.
+- Chart of Accounts Master.
+- Cost Center Master.
+- Profit Center Master.
+- Project Master.
+- Tax Master.
+- Bank Master.
+- Asset Category Master.
+- Lease Category Master.
+- Payment Term Master.
+- Unit of Measure Master.
+
+Setiap master data harus memiliki unique identifier, status, owner, valid-from, valid-to, dan audit history.
+
+### 8.12 Enterprise Application Builder
+
+Submodul:
+
+1. Workspace Builder.
+2. Page Builder.
+3. Dashboard Builder.
+4. Object View Builder.
+5. Table Builder.
+6. Form Builder.
+7. Filter Builder.
+8. Action Button Builder.
+9. Saved View.
+10. User Preference.
+11. Module Configuration.
+12. Application Versioning.
+
+Builder tidak boleh menjadi alasan untuk membuat UI yang tidak memiliki backend atau business logic.
+
+---
+
+# BAGIAN IV — SPESIFIKASI SEPULUH ENTERPRISE CENTERS
+
+# 9. DOMAIN 01 — FINANCIAL CONTROL CENTER
+
+## 9.1 Tujuan
+
+Menjadi pusat pengendalian, pencatatan, rekonsiliasi, dan pelaporan keuangan perusahaan.
+
+Financial Control Center harus mampu mengelola transaksi keuangan dari sumber awal sampai menjadi laporan keuangan yang dapat diaudit.
+
+## 9.2 Modul dan Submodul
+
+### A. Financial Foundation
+
+1. Company Accounting Profile.
+2. Chart of Accounts.
+3. Account Mapping.
+4. Fiscal Year.
+5. Accounting Period.
+6. Accounting Calendar.
+7. Currency Management.
+8. Exchange Rate.
+9. Accounting Policy.
+10. Accounting Book.
+11. Accounting Dimension.
+12. Cost Center.
+13. Profit Center.
+14. Business Unit.
+15. Project Accounting.
+16. Intercompany Configuration.
+17. Financial Master Data.
+
+### B. General Ledger
+
+1. General Ledger Master.
+2. Journal Entry.
+3. Journal Entry Line.
+4. Manual Journal.
+5. Recurring Journal.
+6. Accrual Journal.
+7. Adjustment Journal.
+8. Reclassification Journal.
+9. Reversal Journal.
+10. Auto Journal.
+11. Journal Approval.
+12. Journal Posting.
+13. Journal Reversal.
+14. Journal Validation.
+15. GL Balance.
+16. Trial Balance.
+17. General Ledger Detail.
+18. Account Reconciliation.
+19. Period Lock.
+20. Journal Audit Trail.
+
+### C. Accounts Payable
+
+1. Vendor Invoice.
+2. Invoice Registration.
+3. Invoice Validation.
+4. Invoice Approval.
+5. Invoice Matching.
+6. Credit Note.
+7. Debit Note.
+8. Payment Proposal.
+9. Payment Schedule.
+10. Payment Processing.
+11. Payment Allocation.
+12. Vendor Aging.
+13. AP Reconciliation.
+14. AP Accrual.
+15. AP Exception.
+16. AP Analytics.
+
+### D. Accounts Receivable
+
+1. Customer Invoice.
+2. Billing Management.
+3. Revenue Recognition.
+4. Credit Note.
+5. Debit Note.
+6. Receipt Registration.
+7. Receipt Allocation.
+8. Partial Payment.
+9. Customer Aging.
+10. Collection Management.
+11. Bad Debt Provision.
+12. AR Reconciliation.
+13. AR Exception.
+14. AR Analytics.
+
+### E. Cash and Bank Accounting
+
+1. Bank Account Master.
+2. Cash Account.
+3. Bank Transaction.
+4. Cash Receipt.
+5. Cash Disbursement.
+6. Bank Reconciliation.
+7. Bank Statement Import.
+8. Outstanding Check.
+9. Bank Fee.
+10. Cash Transfer.
+11. Cash Book.
+12. Cash Reconciliation.
+
+### F. Intercompany Accounting
+
+1. Intercompany Entity.
+2. Intercompany Transaction.
+3. Intercompany Invoice.
+4. Intercompany Loan.
+5. Intercompany Balance.
+6. Intercompany Reconciliation.
+7. Intercompany Elimination.
+8. Transfer Pricing Reference.
+9. Intercompany Exception.
+
+### G. Financial Closing
+
+1. Closing Calendar.
+2. Closing Checklist.
+3. AP Closing.
+4. AR Closing.
+5. GL Closing.
+6. Bank Closing.
+7. Accrual Review.
+8. Depreciation Review.
+9. Lease Accounting Review.
+10. Tax Reconciliation.
+11. Intercompany Reconciliation.
+12. Trial Balance Review.
+13. Adjustment Journal.
+14. Period Lock.
+15. Closing Certification.
+16. Closing Analytics.
+
+### H. Financial Consolidation
+
+1. Consolidation Structure.
+2. Group Mapping.
+3. Entity Mapping.
+4. Currency Translation.
+5. Intercompany Elimination.
+6. Consolidation Adjustment.
+7. Minority Interest.
+8. Consolidated Trial Balance.
+9. Consolidated Financial Statement.
+10. Consolidation Validation.
+11. Consolidation Audit.
+
+### I. Financial Reporting
+
+1. Balance Sheet.
+2. Income Statement.
+3. Cash Flow Statement.
+4. Statement of Changes in Equity.
+5. Notes to Financial Statements.
+6. Trial Balance Report.
+7. General Ledger Report.
+8. AP Report.
+9. AR Report.
+10. Cash Report.
+11. Intercompany Report.
+12. Consolidation Report.
+13. Management Report.
+14. Financial Ratio Analysis.
+15. Comparative Financial Report.
+16. Custom Report Builder.
+
+### J. Financial Control & Compliance
+
+1. Journal Control.
+2. Posting Control.
+3. Period Control.
+4. Reconciliation Control.
+5. Account Review.
+6. Duplicate Transaction Detection.
+7. Unusual Journal Detection.
+8. Segregation of Duties.
+9. Accounting Policy Compliance.
+10. Audit Evidence.
+11. Financial Exception.
+12. Control Testing.
+
+## 9.3 Financial Calculation Engine
+
+Wajib menyediakan:
+
+**Double-entry accounting**
+
+\[
+\text{Total Debit}=\text{Total Credit}
+\]
+
+**Account balance**
+
+\[
+\text{Ending Balance}
+=
+\text{Beginning Balance}
++
+\text{Debit Movement}
+-
+\text{Credit Movement}
+\]
+
+Arah normal balance harus mengikuti tipe akun dan konfigurasi COA.
+
+**Working capital**
+
+\[
+WC=Current\ Assets-Current\ Liabilities
+\]
+
+**Current ratio**
+
+\[
+Current\ Ratio=
+\frac{Current\ Assets}{Current\ Liabilities}
+\]
+
+**Gross profit**
+
+\[
+Gross\ Profit=Revenue-COGS
+\]
+
+**Operating profit**
+
+\[
+Operating\ Profit=Gross\ Profit-Operating\ Expenses
+\]
+
+**Net profit**
+
+\[
+Net\ Profit=Total\ Income-Total\ Expenses
+\]
+
+**DSO**
+
+\[
+DSO=\frac{Average\ Accounts\ Receivable}{Credit\ Sales}\times Days
+\]
+
+**DPO**
+
+\[
+DPO=\frac{Average\ Accounts\ Payable}{Credit\ Purchases}\times Days
+\]
+
+Rumus harus dapat dikonfigurasi sesuai kebijakan, basis saldo, dan periode analisis.
+
+## 9.4 Business Rules
+
+- Journal tidak boleh diposting jika debit dan kredit tidak seimbang.
+- Journal yang sudah diposting tidak boleh dihapus secara langsung.
+- Koreksi harus melalui reversal atau adjustment sesuai kebijakan.
+- Periode yang sudah dikunci tidak boleh menerima posting biasa.
+- Setiap transaksi harus memiliki legal entity.
+- Multi-currency harus menyimpan transaction currency dan functional currency.
+- Perbedaan kurs harus diproses berdasarkan kebijakan akuntansi.
+- Financial statement harus dapat ditelusuri ke akun dan transaksi sumber.
+- Closing harus mempunyai checklist dan status persetujuan.
+
+---
+
+# 10. DOMAIN 02 — COST INTELLIGENCE CENTER
+
+## 10.1 Tujuan
+
+Menjadi pusat pemahaman struktur biaya perusahaan, perilaku biaya, cost driver, alokasi, profitabilitas, efisiensi, dan peluang optimasi biaya.
+
+Sistem tidak hanya menyajikan angka biaya, tetapi harus menjelaskan bagaimana biaya terbentuk dan faktor apa yang memengaruhinya.
+
+## 10.2 Modul dan Submodul
+
+### A. Cost Foundation
+
+1. Cost Master.
+2. Cost Classification.
+3. Cost Element.
+4. Cost Category.
+5. Cost Center.
+6. Profit Center.
+7. Cost Object.
+8. Cost Driver.
+9. Cost Pool.
+10. Cost Behavior.
+11. Fixed Cost.
+12. Variable Cost.
+13. Semi-variable Cost.
+14. Direct Cost.
+15. Indirect Cost.
+16. Controllable Cost.
+17. Uncontrollable Cost.
+18. Relevant Cost.
+19. Opportunity Cost.
+20. Sunk Cost.
+
+### B. Cost Structure
+
+1. Product Cost Structure.
+2. Service Cost Structure.
+3. Operational Cost Structure.
+4. Department Cost Structure.
+5. Branch Cost Structure.
+6. Project Cost Structure.
+7. Customer Cost Structure.
+8. Employee Cost Structure.
+9. Asset Operating Cost.
+10. Procurement Cost Structure.
+11. Revenue Stream Cost.
+12. Cost Hierarchy.
+
+### C. Cost Allocation
+
+1. Direct Cost Allocation.
+2. Indirect Cost Allocation.
+3. Shared Cost Allocation.
+4. Department Allocation.
+5. Activity Allocation.
+6. Machine Hour Allocation.
+7. Labor Hour Allocation.
+8. Revenue-Based Allocation.
+9. Headcount Allocation.
+10. Floor Area Allocation.
+11. Usage-Based Allocation.
+12. Allocation Rule.
+13. Allocation Driver.
+14. Allocation Run.
+15. Allocation Validation.
+16. Allocation Reconciliation.
+
+### D. Activity-Based Costing
+
+1. Activity Master.
+2. Activity Pool.
+3. Resource Driver.
+4. Activity Driver.
+5. Activity Rate.
+6. Resource Assignment.
+7. Activity Assignment.
+8. Cost Object Assignment.
+9. ABC Calculation.
+10. Activity Profitability.
+11. Activity Efficiency.
+12. ABC Reconciliation.
+
+### E. Product & Service Costing
+
+1. Product Costing.
+2. Service Costing.
+3. Material Cost.
+4. Labor Cost.
+5. Overhead Cost.
+6. Direct Expense.
+7. Standard Cost.
+8. Actual Cost.
+9. Normal Costing.
+10. Absorption Costing.
+11. Variable Costing.
+12. Job Order Costing.
+13. Process Costing.
+14. Batch Costing.
+15. Project Costing.
+16. Unit Cost.
+17. Cost Roll-Up.
+18. Cost Revaluation.
+
+### F. Cost Variance Analysis
+
+1. Material Price Variance.
+2. Material Usage Variance.
+3. Labor Rate Variance.
+4. Labor Efficiency Variance.
+5. Variable Overhead Variance.
+6. Fixed Overhead Variance.
+7. Purchase Price Variance.
+8. Production Volume Variance.
+9. Budget Variance.
+10. Standard vs Actual.
+11. Cost Bridge.
+12. Variance Root Cause.
+
+### G. Profitability Intelligence
+
+1. Product Profitability.
+2. Customer Profitability.
+3. Branch Profitability.
+4. Department Profitability.
+5. Project Profitability.
+6. Service Profitability.
+7. Transaction Profitability.
+8. Channel Profitability.
+9. Segment Profitability.
+10. Contribution Margin.
+11. Customer Lifetime Value Reference.
+12. Profitability Bridge.
+
+### H. Cost Forecasting & Optimization
+
+1. Cost Forecast.
+2. Cost Driver Forecast.
+3. Cost Trend.
+4. Cost Simulation.
+5. Cost Reduction Opportunity.
+6. Cost Benchmark.
+7. Cost Efficiency.
+8. Cost Anomaly.
+9. Cost Optimization Initiative.
+10. Savings Tracking.
+11. Cost Control Action.
+12. Cost Governance.
+
+## 10.3 Cost Calculation Engine
+
+**Total cost**
+
+\[
+Total\ Cost=Direct\ Cost+Indirect\ Cost
+\]
+
+**Unit cost**
+
+\[
+Unit\ Cost=\frac{Total\ Production\ Cost}{Units\ Produced}
+\]
+
+**Contribution margin**
+
+\[
+CM=Revenue-Variable\ Cost
+\]
+
+**Contribution margin ratio**
+
+\[
+CM\ Ratio=\frac{Revenue-Variable\ Cost}{Revenue}
+\]
+
+**Break-even point in units**
+
+\[
+BEP_{units}=\frac{Fixed\ Cost}{Selling\ Price-Variable\ Cost\ per\ Unit}
+\]
+
+**Break-even revenue**
+
+\[
+BEP_{revenue}=\frac{Fixed\ Cost}{Contribution\ Margin\ Ratio}
+\]
+
+**ABC activity rate**
+
+\[
+Activity\ Rate=\frac{Total\ Activity\ Cost}{Total\ Activity\ Driver}
+\]
+
+**Cost variance**
+
+\[
+Cost\ Variance=Actual\ Cost-Standard\ Cost
+\]
+
+**Cost per activity**
+
+\[
+Cost\ per\ Activity=
+\frac{Allocated\ Cost}{Activity\ Volume}
+\]
+
+Sistem harus membedakan unfavorable dan favorable variance sesuai konteks biaya dan dampaknya terhadap perusahaan.
+
+## 10.4 Intelligence Requirement
+
+Sistem harus dapat menjawab:
+
+- Mengapa biaya meningkat?
+- Cost center mana yang paling banyak menggunakan anggaran?
+- Biaya apa yang paling memengaruhi unit cost?
+- Apakah kenaikan biaya disebabkan harga, volume, atau efisiensi?
+- Produk atau pelanggan mana yang menghasilkan contribution margin tertinggi?
+- Apakah alokasi biaya sudah mencerminkan aktivitas sebenarnya?
+- Apakah biaya tertentu dapat dikendalikan?
+- Bagaimana dampak pengurangan biaya terhadap layanan dan kualitas?
+
+---
+
+# 11. DOMAIN 03 — BUDGET MANAGEMENT CENTER
+
+## 11.1 Tujuan
+
+Menjadi pusat perencanaan, alokasi, pengendalian, forecasting, dan evaluasi anggaran perusahaan.
+
+Sistem harus membedakan anggaran, realisasi, komitmen, kewajiban, dan forecast.
+
+## 11.2 Modul dan Submodul
+
+### A. Budget Foundation
+
+1. Budget Policy.
+2. Budget Calendar.
+3. Budget Period.
+4. Budget Version.
+5. Budget Scenario.
+6. Budget Template.
+7. Budget Structure.
+8. Budget Hierarchy.
+9. Budget Owner.
+10. Budget Dimension.
+11. Budget Category.
+12. Budget Control Configuration.
+
+### B. Budget Planning
+
+1. Revenue Budget.
+2. COGS Budget.
+3. OPEX Budget.
+4. CAPEX Budget.
+5. Workforce Budget.
+6. Procurement Budget.
+7. Project Budget.
+8. Department Budget.
+9. Branch Budget.
+10. Marketing Budget.
+11. IT Budget.
+12. Maintenance Budget.
+13. Tax Budget.
+14. Treasury Budget.
+15. Strategic Initiative Budget.
+
+### C. Budget Development
+
+1. Bottom-Up Budgeting.
+2. Top-Down Budgeting.
+3. Zero-Based Budgeting.
+4. Incremental Budgeting.
+5. Driver-Based Budgeting.
+6. Rolling Budget.
+7. Flexible Budget.
+8. Budget Assumption.
+9. Budget Input.
+10. Budget Calculation.
+11. Budget Consolidation.
+12. Budget Review.
+
+### D. Budget Approval
+
+1. Budget Submission.
+2. Budget Validation.
+3. Department Review.
+4. Finance Review.
+5. Management Review.
+6. Budget Approval.
+7. Budget Rejection.
+8. Budget Revision.
+9. Budget Lock.
+10. Budget Publication.
+
+### E. Budget Control
+
+1. Budget Availability.
+2. Budget Reservation.
+3. Budget Commitment.
+4. Budget Obligation.
+5. Actual Expenditure.
+6. Budget Consumption.
+7. Budget Release.
+8. Budget Transfer.
+9. Budget Supplement.
+10. Budget Freeze.
+11. Budget Override.
+12. Budget Exception.
+
+### F. Budget vs Actual
+
+1. BvA Dashboard.
+2. Revenue Variance.
+3. Cost Variance.
+4. OPEX Variance.
+5. CAPEX Variance.
+6. Department Variance.
+7. Project Variance.
+8. Commitment Variance.
+9. Forecast Variance.
+10. Variance Commentary.
+11. Variance Root Cause.
+12. Corrective Action.
+
+### G. Forecasting & Scenario
+
+1. Rolling Forecast.
+2. Revenue Forecast.
+3. Cost Forecast.
+4. Cash Forecast Input.
+5. Headcount Forecast.
+6. CAPEX Forecast.
+7. Procurement Forecast.
+8. Scenario Planning.
+9. Best Case.
+10. Base Case.
+11. Worst Case.
+12. Sensitivity Analysis.
+13. Forecast Accuracy.
+
+### H. Budget Governance
+
+1. Budget Policy Compliance.
+2. Approval Matrix.
+3. Budget Audit Trail.
+4. Budget Version Control.
+5. Budget Change Log.
+6. Budget Exception.
+7. Budget Performance.
+8. Budget Accountability.
+
+## 11.3 Budget Calculation Engine
+
+**Available budget**
+
+\[
+Available\ Budget=
+Approved\ Budget-Actual-Commitment-Obligation
+\]
+
+Pastikan commitment dan obligation tidak dihitung ganda apabila keduanya merepresentasikan tahapan transaksi yang sama.
+
+**Budget variance**
+
+\[
+Budget\ Variance=Actual-Budget
+\]
+
+**Budget utilization**
+
+\[
+Budget\ Utilization=
+\frac{Budget\ Consumed}{Approved\ Budget}\times100\%
+\]
+
+**Forecast variance**
+
+\[
+Forecast\ Variance=Actual-Forecast
+\]
+
+**Forecast at completion**
+
+\[
+EAC=Actual\ to\ Date+Estimate\ to\ Complete
+\]
+
+**Estimate to complete** harus mengikuti metode forecasting yang dipilih dan disimpan sebagai parameter.
+
+## 11.4 Business Rules
+
+- Budget harus memiliki owner.
+- Budget harus memiliki versi.
+- Perubahan budget harus memiliki alasan.
+- Budget yang sudah disetujui tidak boleh diubah tanpa workflow.
+- Procurement harus dapat memeriksa ketersediaan budget.
+- Commitment harus dibentuk pada tahap proses yang dikonfigurasi.
+- Actual harus berasal dari transaksi yang valid.
+- Budget transfer harus memiliki persetujuan.
+- Override harus memiliki alasan, user, dan audit trail.
+
+---
+
+# 12. DOMAIN 04 — PROCUREMENT CONTROL CENTER
+
+## 12.1 Tujuan
+
+Menjadi pusat pengendalian seluruh proses pengadaan, mulai dari kebutuhan, permintaan, pemilihan supplier, kontrak, purchase order, penerimaan, invoice matching, sampai pembayaran.
+
+## 12.2 Modul dan Submodul
+
+### A. Procurement Foundation
+
+1. Procurement Policy.
+2. Procurement Organization.
+3. Procurement Category.
+4. Procurement Method.
+5. Procurement Calendar.
+6. Procurement Threshold.
+7. Procurement Approval Matrix.
+8. Procurement Template.
+9. Procurement Master Data.
+
+### B. Purchase Requisition
+
+1. Purchase Request.
+2. PR Item.
+3. Request Justification.
+4. Specification.
+5. Required Date.
+6. Cost Center.
+7. Project Allocation.
+8. Budget Check.
+9. PR Submission.
+10. PR Approval.
+11. PR Revision.
+12. PR Cancellation.
+
+### C. Strategic Sourcing
+
+1. Sourcing Plan.
+2. Supplier Invitation.
+3. RFQ.
+4. RFP.
+5. Tender.
+6. Quotation Management.
+7. Bid Comparison.
+8. Technical Evaluation.
+9. Commercial Evaluation.
+10. Negotiation.
+11. Supplier Selection.
+12. Sourcing Approval.
+
+### D. Supplier Management
+
+1. Supplier Registration.
+2. Supplier Profile.
+3. Supplier Classification.
+4. Supplier Qualification.
+5. Supplier Documents.
+6. Supplier Tax Information.
+7. Supplier Bank Account.
+8. Supplier Risk.
+9. Supplier Performance.
+10. Supplier Rating.
+11. Supplier Sanction.
+12. Supplier Suspension.
+13. Supplier Renewal.
+
+### E. Contract Management
+
+1. Contract Registry.
+2. Contract Draft.
+3. Contract Review.
+4. Contract Approval.
+5. Contract Value.
+6. Contract Terms.
+7. Contract Milestone.
+8. Contract Renewal.
+9. Contract Expiry.
+10. Contract Variation.
+11. Contract Amendment.
+12. Contract Obligation.
+13. Contract Compliance.
+14. Contract Repository.
+
+### F. Purchase Order
+
+1. PO Creation.
+2. PO Item.
+3. PO Approval.
+4. PO Revision.
+5. PO Release.
+6. PO Confirmation.
+7. PO Delivery Schedule.
+8. PO Commitment.
+9. PO Change Order.
+10. PO Cancellation.
+11. PO Closure.
+
+### G. Goods & Service Receipt
+
+1. Goods Receipt.
+2. Service Receipt.
+3. Quantity Inspection.
+4. Quality Inspection.
+5. Partial Receipt.
+6. Rejected Receipt.
+7. Return to Supplier.
+8. Receipt Confirmation.
+9. Receipt Accrual.
+10. Receipt Reconciliation.
+
+### H. Invoice Matching
+
+1. Supplier Invoice.
+2. Two-Way Matching.
+3. Three-Way Matching.
+4. Price Variance.
+5. Quantity Variance.
+6. Tax Validation.
+7. Duplicate Invoice Detection.
+8. Invoice Approval.
+9. Invoice Exception.
+10. AP Integration.
+
+### I. Spend Intelligence
+
+1. Spend Analysis.
+2. Spend by Supplier.
+3. Spend by Category.
+4. Spend by Department.
+5. Spend by Project.
+6. Contract Spend.
+7. Maverick Spend.
+8. Supplier Concentration.
+9. Price Benchmark.
+10. Purchase Cycle Time.
+11. Procurement Savings.
+12. Procurement Performance.
+
+### J. Procurement Governance
+
+1. Procurement Compliance.
+2. Conflict of Interest.
+3. Supplier Due Diligence.
+4. Approval Compliance.
+5. Emergency Procurement.
+6. Purchase Exception.
+7. Procurement Audit.
+8. Procurement Fraud Indicator.
+9. Procurement Control Testing.
+
+## 12.3 Procurement Calculation Engine
+
+**Purchase price variance**
+
+\[
+PPV=(Actual\ Price-Standard\ Price)\times Actual\ Quantity
+\]
+
+**Supplier delivery performance**
+
+\[
+On\ Time\ Delivery=
+\frac{On\ Time\ Deliveries}{Total\ Deliveries}\times100\%
+\]
+
+**Procurement cycle time**
+
+\[
+Cycle\ Time=PO\ Date-PR\ Submission\ Date
+\]
+
+**Spend concentration**
+
+\[
+Supplier\ Concentration=
+\frac{Supplier\ Spend}{Total\ Spend}\times100\%
+\]
+
+**Procurement savings**
+
+\[
+Savings=Baseline\ Cost-Actual\ Negotiated\ Cost
+\]
+
+Baseline harus didefinisikan secara jelas, misalnya harga pembanding, harga historis, atau approved budget. Jangan mengklaim penghematan jika baseline tidak valid.
+
+## 12.4 Cross-Domain Integration
+
+Procurement harus terhubung dengan:
+
+- Budget Management untuk budget availability.
+- Cost Intelligence untuk cost allocation.
+- Financial Control untuk AP dan GL.
+- Treasury untuk payment planning.
+- Tax untuk tax validation.
+- Enterprise Risk untuk supplier risk.
+- Executive Intelligence untuk spend exposure dan procurement insights.
+
+---
+
+# 13. DOMAIN 05 — FIXED ASSET MANAGEMENT CENTER
+
+## 13.1 Tujuan
+
+Mengelola seluruh siklus hidup aset tetap, mulai dari perencanaan kebutuhan, akuisisi, kapitalisasi, depresiasi, pemeliharaan, penilaian, impairment, transfer, hingga pelepasan aset.
+
+## 13.2 Modul dan Submodul
+
+### A. Asset Foundation
+
+1. Asset Master.
+2. Asset Category.
+3. Asset Class.
+4. Asset Location.
+5. Asset Custodian.
+6. Asset Department.
+7. Asset Cost Center.
+8. Asset Identification.
+9. Asset Tag.
+10. QR Code.
+11. Barcode.
+12. Asset Policy.
+13. Asset Accounting Profile.
+14. Asset Tax Profile.
+
+### B. Asset Acquisition
+
+1. Asset Request.
+2. Asset Budget Check.
+3. Asset Procurement Reference.
+4. Asset Purchase.
+5. Asset Invoice.
+6. Asset Delivery.
+7. Asset Inspection.
+8. Asset Acceptance.
+9. Asset Registration.
+10. Asset Acquisition Cost.
+
+### C. Capitalization
+
+1. Capitalization Policy.
+2. Capitalization Threshold.
+3. Capitalization Assessment.
+4. Capitalizable Cost.
+5. Non-Capitalizable Cost.
+6. Capitalization Approval.
+7. Capitalization Journal.
+8. Capitalization Reconciliation.
+
+### D. Construction in Progress
+
+1. CIP Project.
+2. CIP Cost Collection.
+3. CIP Allocation.
+4. CIP Milestone.
+5. CIP Completion.
+6. CIP Settlement.
+7. CIP Capitalization.
+8. CIP Reconciliation.
+
+### E. Component Accounting
+
+1. Component Registry.
+2. Component Classification.
+3. Component Acquisition Cost.
+4. Component Useful Life.
+5. Component Depreciation.
+6. Component Replacement.
+7. Component Derecognition.
+8. Component Reconciliation.
+
+### F. Depreciation
+
+1. Depreciation Book.
+2. Depreciation Method.
+3. Useful Life.
+4. Residual Value.
+5. Depreciation Start Date.
+6. Depreciation Convention.
+7. Depreciation Schedule.
+8. Depreciation Run.
+9. Depreciation Posting.
+10. Depreciation Reversal.
+11. Depreciation Forecast.
+12. Depreciation Reconciliation.
+
+### G. Asset Valuation & Impairment
+
+1. Fair Value.
+2. Revaluation Model.
+3. Revaluation Reserve.
+4. Impairment Indicator.
+5. Recoverable Amount.
+6. Value in Use.
+7. Fair Value Less Cost of Disposal.
+8. Impairment Test.
+9. Impairment Loss.
+10. Impairment Reversal.
+11. Valuation History.
+
+### H. Asset Maintenance
+
+1. Maintenance Plan.
+2. Preventive Maintenance.
+3. Corrective Maintenance.
+4. Maintenance Request.
+5. Maintenance Work Order.
+6. Maintenance Cost.
+7. Spare Part.
+8. Service Provider.
+9. Downtime.
+10. Maintenance History.
+11. Maintenance Performance.
+
+### I. Asset Transfer & Physical Verification
+
+1. Asset Transfer.
+2. Location Change.
+3. Custodian Change.
+4. Department Transfer.
+5. Asset Physical Count.
+6. Asset Verification.
+7. QR/Barcode Scanning.
+8. Missing Asset.
+9. Damaged Asset.
+10. Asset Reconciliation.
+
+### J. Asset Disposal
+
+1. Disposal Request.
+2. Disposal Assessment.
+3. Disposal Approval.
+4. Sale of Asset.
+5. Scrap.
+6. Retirement.
+7. Derecognition.
+8. Gain or Loss on Disposal.
+9. Disposal Journal.
+10. Disposal Documentation.
+
+### K. Asset Reporting & Governance
+
+1. Asset Register.
+2. Asset Roll Forward.
+3. Asset Aging.
+4. Asset Utilization.
+5. Asset Condition.
+6. Asset Maintenance Cost.
+7. Depreciation Report.
+8. Tax Depreciation Report.
+9. Accounting vs Tax Book.
+10. Asset Reconciliation.
+11. Asset Audit.
+12. Asset Exception.
+
+## 13.3 Depreciation Calculation Engine
+
+**Straight-line depreciation**
+
+\[
+Annual\ Depreciation=
+\frac{Cost-Residual\ Value}{Useful\ Life}
+\]
+
+**Net book value**
+
+\[
+NBV=Gross\ Carrying\ Amount-Accumulated\ Depreciation-Accumulated\ Impairment
+\]
+
+**Units of production**
+
+\[
+Depreciation=
+\frac{Cost-Residual\ Value}{Estimated\ Total\ Units}
+\times Actual\ Units
+\]
+
+**Double declining balance**
+
+\[
+Depreciation=
+Opening\ NBV\times
+\left(\frac{2}{Useful\ Life}\right)
+\]
+
+Metode declining balance harus menerapkan batas residual value dan aturan perubahan estimasi yang berlaku.
+
+**Asset disposal gain or loss**
+
+\[
+Gain/Loss=Net\ Disposal\ Proceeds-Carrying\ Amount
+\]
+
+Sistem harus mendukung metode depresiasi lain yang dibutuhkan melalui konfigurasi formula, dengan validasi dan persetujuan.
+
+## 13.4 Accounting Books
+
+Sediakan kemampuan multi-book:
+
+- Financial Book.
+- Tax Book.
+- Management Book.
+- Other Statutory Book.
+
+Setiap book dapat memiliki:
+
+- Depreciation Method.
+- Useful Life.
+- Residual Value.
+- Accounting Policy.
+- Currency.
+- Posting Rule.
+- Reporting Standard.
+
+Jangan mencampur perhitungan akuntansi dan fiskal menjadi satu jadwal depresiasi.
+
+---
+
+# 14. DOMAIN 06 — LEASE ACCOUNTING CENTER
+
+## 14.1 Tujuan
+
+Mengelola seluruh siklus kontrak sewa dan akuntansi sewa, termasuk identifikasi kontrak, komponen sewa, penilaian, pengukuran, jadwal kewajiban, modifikasi, reassessment, jurnal, pengungkapan, dan analitik.
+
+Sistem harus mendukung kerangka PSAK 116 dan IFRS 16 dengan konfigurasi berdasarkan versi standar, tanggal efektif, kebijakan, serta interpretasi profesional yang berlaku.
+
+## 14.2 Modul dan Submodul
+
+### A. Lease Foundation
+
+1. Lease Master.
+2. Lease Category.
+3. Lease Type.
+4. Lessee Profile.
+5. Lessor Profile.
+6. Lease Policy.
+7. Accounting Standard Configuration.
+8. Lease Book.
+9. Lease Classification Reference.
+10. Lease Data Dictionary.
+
+### B. Contract Intelligence
+
+1. Contract Registry.
+2. Contract Upload.
+3. Document Parsing.
+4. Contract Metadata.
+5. Contract Term Extraction.
+6. Payment Term Extraction.
+7. Renewal Clause.
+8. Termination Clause.
+9. Escalation Clause.
+10. Variable Payment Clause.
+11. Embedded Lease Identification.
+12. Contract Review.
+13. Contract Approval.
+14. Contract Version.
+15. Contract Obligation.
+
+### C. Lease Identification
+
+1. Identified Asset.
+2. Right to Control.
+3. Economic Benefit Assessment.
+4. Substitution Right Assessment.
+5. Identified Asset Assessment.
+6. Lease Component.
+7. Non-Lease Component.
+8. Practical Expedient.
+9. Exemption Assessment.
+10. Lease Identification Conclusion.
+
+### D. Lease Term Assessment
+
+1. Commencement Date.
+2. Non-Cancellable Period.
+3. Extension Option.
+4. Termination Option.
+5. Reasonably Certain Assessment.
+6. Lease Term.
+7. Reassessment Trigger.
+8. Lease Term History.
+
+### E. Discount Rate Management
+
+1. Implicit Rate Assessment.
+2. Incremental Borrowing Rate.
+3. IBR Curve.
+4. Currency.
+5. Tenor.
+6. Entity.
+7. Economic Environment.
+8. Rate Effective Date.
+9. Rate Approval.
+10. Rate Versioning.
+
+### F. Initial Measurement
+
+1. Lease Liability.
+2. Initial Lease Payment.
+3. Initial Direct Cost.
+4. Restoration Obligation.
+5. Lease Incentive.
+6. Prepayment.
+7. Initial Right-of-Use Asset.
+8. Initial Measurement Validation.
+
+### G. Subsequent Measurement
+
+1. Interest Accretion.
+2. Lease Payment.
+3. Principal Reduction.
+4. ROU Depreciation.
+5. Lease Liability Remeasurement.
+6. Impairment Assessment.
+7. Variable Lease Payment.
+8. Lease Schedule.
+9. Lease Reconciliation.
+
+### H. Lease Modification & Reassessment
+
+1. Contract Modification.
+2. Scope Increase.
+3. Scope Decrease.
+4. Consideration Adjustment.
+5. Discount Rate Reassessment.
+6. Lease Term Reassessment.
+7. Index or Rate Reassessment.
+8. Separate Lease Assessment.
+9. Remeasurement.
+10. Modification Journal.
+11. Modification History.
+
+### I. Lease Accounting
+
+1. Initial Recognition.
+2. Interest Recognition.
+3. Depreciation Recognition.
+4. Payment Recognition.
+5. ROU Asset Journal.
+6. Lease Liability Journal.
+7. Lease Expense.
+8. Lease Termination Journal.
+9. Lease Modification Journal.
+10. Journal Reconciliation.
+
+### J. Lease Reporting
+
+1. Lease Liability Report.
+2. ROU Asset Report.
+3. Maturity Analysis.
+4. Lease Payment Forecast.
+5. Interest Expense.
+6. Depreciation Expense.
+7. Short-Term Lease Disclosure.
+8. Low-Value Lease Disclosure.
+9. Variable Lease Payment Disclosure.
+10. Lease Commitment.
+11. Lease Footnote.
+12. Lease Roll Forward.
+
+### K. Lease Governance
+
+1. Lease Compliance.
+2. Contract Expiry Monitoring.
+3. Renewal Monitoring.
+4. Missing Contract Data.
+5. Lease Exception.
+6. Discount Rate Control.
+7. Lease Audit.
+8. Accounting Policy Review.
+9. Lease Evidence Repository.
+
+## 14.3 Lease Calculation Engine
+
+**Initial lease liability**
+
+\[
+Lease\ Liability=
+\sum_{t=1}^{n}
+\frac{Lease\ Payment_t}{(1+r)^t}
+\]
+
+Gunakan periode diskonto yang sesuai dengan tanggal pembayaran sebenarnya, frekuensi pembayaran, dan konvensi waktu yang ditentukan kebijakan.
+
+**Initial ROU asset**
+
+\[
+ROU\ Asset=
+Initial\ Lease\ Liability
++Initial\ Direct\ Cost
++Prepayment
+-Rent\ Incentive
++Restoration\ Obligation
+\]
+
+**Interest expense**
+
+\[
+Interest_t=Opening\ Lease\ Liability_t\times Periodic\ Rate
+\]
+
+**Closing lease liability**
+
+\[
+Closing\ Liability=
+Opening\ Liability+Interest-Payment
+\]
+
+**ROU depreciation**
+
+\[
+ROU\ Depreciation=
+\frac{Depreciable\ Amount}{Depreciation\ Period}
+\]
+
+Periode depresiasi harus mempertimbangkan kepemilikan aset, transfer kepemilikan, opsi pembelian, lease term, dan aturan akuntansi yang berlaku.
+
+## 14.4 Lease Governance Requirements
+
+- Setiap kontrak memiliki dokumen sumber.
+- Hasil ekstraksi AI harus diverifikasi.
+- Setiap penilaian memiliki dasar keputusan.
+- Discount rate harus memiliki sumber dan tanggal efektif.
+- Jadwal harus dapat dihitung ulang.
+- Modifikasi harus menyimpan nilai sebelum dan sesudah perubahan.
+- Jurnal harus dapat ditelusuri ke kontrak dan jadwal.
+- Pengungkapan harus dapat ditelusuri ke detail kontrak.
+
+---
+
+# 15. DOMAIN 07 — TREASURY & LIQUIDITY CENTER
+
+## 15.1 Tujuan
+
+Menjadi pusat pengelolaan kas, likuiditas, bank, pembayaran, pendanaan, utang, investasi, eksposur valuta asing, dan risiko treasury.
+
+## 15.2 Modul dan Submodul
+
+### A. Treasury Foundation
+
+1. Treasury Policy.
+2. Treasury Organization.
+3. Bank Master.
+4. Bank Account Master.
+5. Cash Account.
+6. Treasury Entity.
+7. Currency Exposure.
+8. Payment Method.
+9. Treasury Calendar.
+10. Treasury Limit.
+
+### B. Cash Position
+
+1. Cash Balance.
+2. Bank Balance.
+3. Cash Pool.
+4. Available Cash.
+5. Restricted Cash.
+6. Cash in Transit.
+7. Cash Position by Entity.
+8. Consolidated Cash Position.
+9. Intraday Cash.
+10. Daily Cash Report.
+
+### C. Bank Connectivity
+
+1. Bank Statement Import.
+2. Bank API Connector.
+3. Transaction Mapping.
+4. Bank Reconciliation.
+5. Unmatched Transaction.
+6. Bank Fee.
+7. Bank Confirmation.
+8. Bank Connectivity Monitoring.
+
+### D. Cash Management
+
+1. Cash Receipt.
+2. Cash Disbursement.
+3. Cash Transfer.
+4. Payment Proposal.
+5. Payment Approval.
+6. Payment Batch.
+7. Payment Execution.
+8. Payment Confirmation.
+9. Payment Reconciliation.
+10. Payment Exception.
+
+### E. Liquidity Planning
+
+1. Cash Forecast.
+2. Daily Forecast.
+3. Weekly Forecast.
+4. Monthly Forecast.
+5. Rolling Cash Forecast.
+6. Cash Inflow.
+7. Cash Outflow.
+8. Liquidity Gap.
+9. Liquidity Buffer.
+10. Liquidity Scenario.
+11. Forecast Accuracy.
+
+### F. Working Capital
+
+1. AR Collection.
+2. AP Payment Planning.
+3. Inventory Funding Reference.
+4. Working Capital Analysis.
+5. Cash Conversion Cycle.
+6. DSO.
+7. DPO.
+8. DIO.
+9. Working Capital Forecast.
+10. Working Capital Optimization.
+
+### G. Debt Management
+
+1. Debt Facility.
+2. Loan Agreement.
+3. Principal Schedule.
+4. Interest Schedule.
+5. Repayment Schedule.
+6. Covenant Monitoring.
+7. Debt Maturity.
+8. Debt Reconciliation.
+9. Debt Forecast.
+10. Refinancing Analysis.
+
+### H. Investment Management
+
+1. Investment Register.
+2. Investment Instrument.
+3. Investment Purchase.
+4. Investment Maturity.
+5. Interest Income.
+6. Investment Valuation.
+7. Investment Risk.
+8. Investment Performance.
+
+### I. FX & Interest Risk
+
+1. FX Position.
+2. Currency Exposure.
+3. FX Rate.
+4. FX Sensitivity.
+5. FX Gain or Loss.
+6. Interest Rate Exposure.
+7. Rate Sensitivity.
+8. Hedge Reference.
+9. Hedge Accounting Reference.
+10. Treasury Risk Report.
+
+### J. Intercompany Funding
+
+1. Intercompany Loan.
+2. Funding Request.
+3. Funding Approval.
+4. Loan Disbursement.
+5. Interest Calculation.
+6. Repayment.
+7. Intercompany Reconciliation.
+8. Funding Limit.
+
+### K. Treasury Governance
+
+1. Treasury Limit Control.
+2. Payment Authority.
+3. Bank Account Access.
+4. Cash Forecast Review.
+5. Payment Exception.
+6. Treasury Audit.
+7. Fraud Indicator.
+8. Treasury Compliance.
+
+## 15.3 Treasury Calculation Engine
+
+**Net cash position**
+
+\[
+Net\ Cash=Cash\ Inflows-Cash\ Outflows
+\]
+
+**Cash conversion cycle**
+
+\[
+CCC=DSO+DIO-DPO
+\]
+
+**Liquidity coverage**
+
+\[
+Liquidity\ Coverage=
+\frac{Available\ Liquidity}{Forecast\ Cash\ Outflow}
+\]
+
+**FX exposure**
+
+\[
+Net\ FX\ Exposure=FX\ Assets-FX\ Liabilities
+\]
+
+**Interest calculation**
+
+\[
+Interest=Principal\times Rate\times Time
+\]
+
+Gunakan day-count convention yang sesuai dengan kontrak, seperti Actual/365, Actual/360, atau 30/360 apabila relevan.
+
+---
+
+# 16. DOMAIN 08 — TAX COMPLIANCE CENTER
+
+## 16.1 Tujuan
+
+Menjadi pusat administrasi, rekonsiliasi, perhitungan, dokumentasi, pelaporan, pengendalian, dan analisis kewajiban pajak perusahaan.
+
+Sistem harus memiliki konfigurasi Indonesia sebagai basis utama, tetapi arsitektur tidak boleh membatasi sistem hanya pada satu yurisdiksi.
+
+Semua ketentuan pajak harus effective-dated dan dapat diperbarui berdasarkan regulasi resmi.
+
+Jangan hardcode tarif pajak, batas, tenggat, atau aturan yang dapat berubah.
+
+## 16.2 Modul dan Submodul
+
+### A. Tax Foundation
+
+1. Tax Entity.
+2. Taxpayer Profile.
+3. NPWP Management.
+4. NITKU Reference.
+5. Tax Registration.
+6. Tax Jurisdiction.
+7. Tax Period.
+8. Tax Calendar.
+9. Tax Type.
+10. Tax Code.
+11. Tax Rate.
+12. Tax Regulation Registry.
+13. Tax Policy.
+14. Tax Document Repository.
+15. Tax Master Data.
+
+### B. Corporate Income Tax
+
+1. Taxable Income.
+2. Fiscal Reconciliation.
+3. Permanent Difference.
+4. Temporary Difference.
+5. Non-Deductible Expense.
+6. Tax Deduction.
+7. Tax Loss Carryforward.
+8. Tax Credit.
+9. Tax Installment.
+10. Corporate Income Tax Provision.
+11. Current Tax.
+12. Deferred Tax.
+13. Corporate Tax Return.
+14. Corporate Tax Payment.
+15. Corporate Tax Reconciliation.
+
+### C. VAT / PPN
+
+1. VAT Transaction.
+2. Output VAT.
+3. Input VAT.
+4. Tax Invoice.
+5. Tax Invoice Validation.
+6. Creditable VAT.
+7. Non-Creditable VAT.
+8. VAT Adjustment.
+9. VAT Reconciliation.
+10. VAT Return.
+11. VAT Payment.
+12. VAT Exception.
+
+### D. Withholding Tax
+
+1. PPh 21.
+2. PPh 22.
+3. PPh 23.
+4. PPh 26.
+5. PPh Final 4(2).
+6. Other Withholding Taxes.
+7. Withholding Tax Base.
+8. Tax Rate Application.
+9. Tax Certificate.
+10. Withholding Tax Payment.
+11. Withholding Tax Return.
+12. Withholding Tax Reconciliation.
+
+### E. Employee Tax
+
+1. Employee Tax Profile.
+2. Taxable Income.
+3. Benefit in Kind.
+4. Tax Allowance.
+5. Payroll Tax Integration.
+6. Employee Tax Calculation.
+7. Employee Tax Withholding.
+8. Annual Employee Tax Reconciliation.
+9. Employee Tax Reporting.
+
+### F. International Tax
+
+1. Cross-Border Transaction.
+2. Tax Treaty Reference.
+3. Permanent Establishment Assessment.
+4. Transfer Pricing Documentation.
+5. Related Party Transaction.
+6. Arm's Length Analysis.
+7. Country-by-Country Reporting Reference.
+8. International Withholding Tax.
+9. Foreign Tax Credit.
+10. International Tax Risk.
+
+### G. Tax Accounting
+
+1. Tax GL Mapping.
+2. Current Tax Journal.
+3. Deferred Tax Journal.
+4. Tax Provision.
+5. Tax Expense.
+6. Tax Asset.
+7. Tax Liability.
+8. Tax Reconciliation.
+9. Accounting vs Fiscal Bridge.
+10. Tax Roll Forward.
+
+### H. Tax Return & Reporting
+
+1. Tax Return Calendar.
+2. Tax Return Preparation.
+3. Tax Return Validation.
+4. Tax Return Approval.
+5. Tax Return Submission Record.
+6. Tax Payment.
+7. Tax Payment Reconciliation.
+8. Tax Evidence.
+9. Tax Filing History.
+10. Tax Reporting.
+
+### I. Tax Audit & Dispute
+
+1. Tax Audit Case.
+2. Audit Request.
+3. Tax Evidence.
+4. Tax Assessment.
+5. Tax Dispute.
+6. Objection.
+7. Appeal.
+8. Tax Underpayment.
+9. Tax Overpayment.
+10. Tax Provision for Exposure.
+11. Tax Audit Tracking.
+
+### J. Tax Intelligence & Governance
+
+1. Tax Risk Register.
+2. Tax Exposure.
+3. Tax Anomaly.
+4. Tax Deadline Monitoring.
+5. Tax Rate Change Monitoring.
+6. Tax Regulation Versioning.
+7. Tax Compliance Score.
+8. Tax Exception.
+9. Tax Scenario.
+10. Tax Optimization Analysis.
+11. Tax Audit Trail.
+
+## 16.3 Tax Calculation Engine
+
+Tax calculation must be driven by a versioned rule table.
+
+Setiap tax rule minimal memiliki:
+
+- Jurisdiction.
+- Tax Type.
+- Tax Base.
+- Tax Rate.
+- Tax Treatment.
+- Effective Date.
+- Expiry Date.
+- Exemption.
+- Threshold.
+- Rounding Rule.
+- Applicable Transaction.
+- Supporting Regulation.
+- Approval Status.
+
+**General tax calculation**
+
+\[
+Tax\ Amount=Tax\ Base\times Applicable\ Tax\ Rate
+\]
+
+**Fiscal reconciliation**
+
+\[
+Fiscal\ Profit=
+Accounting\ Profit+Fiscal\ Additions-Fiscal\ Deductions
+\]
+
+**Current tax provision**
+
+\[
+Current\ Tax=
+Taxable\ Income\times Applicable\ Tax\ Rate
+\]
+
+**Deferred tax**
+
+\[
+Deferred\ Tax=
+Temporary\ Difference\times Applicable\ Tax\ Rate
+\]
+
+Perhitungan pajak tangguhan harus mempertimbangkan apakah perbedaan temporer dapat dikurangkan atau kena pajak serta kemungkinan pemulihan atau penyelesaian.
+
+## 16.4 Tax Governance
+
+- Setiap aturan harus memiliki sumber regulasi.
+- Setiap perubahan aturan harus memiliki tanggal efektif.
+- Perhitungan harus menyimpan versi aturan.
+- Tax return harus dapat direkonsiliasi dengan GL.
+- Perubahan data pajak harus tercatat.
+- AI tidak boleh menetapkan tarif pajak tanpa rule source yang valid.
+- AI harus memberi peringatan jika sumber aturan belum diverifikasi.
+- Pelaporan harus mengikuti kanal resmi yang berlaku dan tidak boleh diklaim sudah terkirim jika hanya disiapkan di EIOS.
+
+---
+
+# 17. DOMAIN 09 — ENTERPRISE RISK CENTER
+
+## 17.1 Tujuan
+
+Menjadi pusat identifikasi, penilaian, pemantauan, mitigasi, dan pelaporan risiko enterprise.
+
+Risk Center harus terhubung dengan aktivitas nyata di seluruh domain.
+
+## 17.2 Modul dan Submodul
+
+### A. Risk Foundation
+
+1. Risk Framework.
+2. Risk Policy.
+3. Risk Appetite.
+4. Risk Tolerance.
+5. Risk Taxonomy.
+6. Risk Category.
+7. Risk Owner.
+8. Risk Register.
+9. Risk Universe.
+10. Risk Assessment Calendar.
+
+### B. Risk Identification
+
+1. Strategic Risk.
+2. Financial Risk.
+3. Operational Risk.
+4. Compliance Risk.
+5. Tax Risk.
+6. Procurement Risk.
+7. Supplier Risk.
+8. Liquidity Risk.
+9. FX Risk.
+10. Interest Rate Risk.
+11. Asset Risk.
+12. Lease Risk.
+13. Technology Risk.
+14. Cybersecurity Risk.
+15. Fraud Risk.
+16. Third-Party Risk.
+17. Reputational Risk.
+18. Business Continuity Risk.
+
+### C. Risk Assessment
+
+1. Inherent Risk.
+2. Likelihood.
+3. Impact.
+4. Velocity.
+5. Control Effectiveness.
+6. Residual Risk.
+7. Risk Score.
+8. Risk Matrix.
+9. Quantitative Risk.
+10. Qualitative Risk.
+11. Risk Assessment Review.
+12. Risk Assessment History.
+
+### D. Risk Treatment
+
+1. Risk Avoidance.
+2. Risk Reduction.
+3. Risk Transfer.
+4. Risk Acceptance.
+5. Mitigation Plan.
+6. Mitigation Owner.
+7. Mitigation Budget.
+8. Mitigation Deadline.
+9. Mitigation Evidence.
+10. Residual Risk Review.
+
+### E. Internal Control
+
+1. Control Framework.
+2. Control Registry.
+3. Control Objective.
+4. Control Owner.
+5. Preventive Control.
+6. Detective Control.
+7. Corrective Control.
+8. Manual Control.
+9. Automated Control.
+10. Control Frequency.
+11. Control Evidence.
+12. Control Testing.
+13. Control Deficiency.
+14. Control Remediation.
+
+### F. Key Risk Indicator
+
+1. KRI Registry.
+2. KRI Formula.
+3. KRI Threshold.
+4. KRI Monitoring.
+5. KRI Trend.
+6. KRI Alert.
+7. KRI Escalation.
+8. KRI Dashboard.
+
+### G. Incident & Issue Management
+
+1. Incident Registration.
+2. Issue Classification.
+3. Incident Investigation.
+4. Root Cause.
+5. Impact Assessment.
+6. Corrective Action.
+7. Preventive Action.
+8. Incident Closure.
+9. Incident Review.
+10. Incident Analytics.
+
+### H. Audit Management
+
+1. Audit Universe.
+2. Audit Plan.
+3. Audit Engagement.
+4. Audit Program.
+5. Audit Finding.
+6. Finding Severity.
+7. Management Response.
+8. Corrective Action.
+9. Audit Evidence.
+10. Follow-Up.
+11. Audit Closure.
+12. Audit Report.
+
+### I. Business Continuity
+
+1. Business Impact Analysis.
+2. Critical Process.
+3. Recovery Strategy.
+4. Recovery Time Objective.
+5. Recovery Point Objective.
+6. Business Continuity Plan.
+7. Disaster Recovery Plan.
+8. Crisis Management.
+9. Continuity Test.
+10. Recovery Evaluation.
+
+### J. Risk Intelligence
+
+1. Risk Heatmap.
+2. Risk Trend.
+3. Risk Concentration.
+4. Risk Correlation.
+5. Risk Exposure.
+6. Risk Scenario.
+7. Risk Forecast.
+8. Risk Early Warning.
+9. Risk Impact Mapping.
+10. Enterprise Risk Report.
+
+## 17.3 Risk Calculation Engine
+
+**Basic risk score**
+
+\[
+Risk\ Score=Likelihood\times Impact
+\]
+
+**Residual risk**
+
+Gunakan metode yang terdokumentasi berdasarkan inherent risk dan efektivitas kontrol. Jangan menggunakan pengurangan sederhana secara otomatis jika metode penilaian tidak mendukungnya.
+
+Contoh pendekatan kuantitatif:
+
+\[
+Expected\ Loss=Probability\ of\ Event\times Financial\ Impact
+\]
+
+**Control effectiveness**
+
+\[
+Control\ Effectiveness=
+\frac{Effective\ Controls}{Controls\ Tested}\times100\%
+\]
+
+Skala dan ambang risiko harus dapat dikonfigurasi per organisasi.
+
+---
+
+# 18. DOMAIN 10 — EXECUTIVE INTELLIGENCE CENTER
+
+## 18.1 Posisi Strategis
+
+Executive Intelligence Center (EIC) merupakan pusat intelligence tertinggi dalam EIOS.
+
+EIC tidak boleh hanya menjadi dashboard yang menggabungkan grafik dari sembilan domain.
+
+EIC harus menjadi sistem yang mampu menghubungkan data, menjelaskan kondisi, menemukan hubungan sebab-akibat yang didukung bukti, melakukan simulasi, menyusun rekomendasi, dan memantau hasil keputusan.
+
+EIC berfungsi sebagai **Enterprise Decision Intelligence Layer**.
+
+## 18.2 Modul dan Submodul
+
+### A. Executive Overview
+
+1. Group Overview.
+2. Holding Overview.
+3. Legal Entity Overview.
+4. Business Unit Overview.
+5. Department Overview.
+6. Branch Overview.
+7. Enterprise Health Overview.
+8. Financial Overview.
+9. Operational Overview.
+10. Risk Overview.
+11. Strategic Overview.
+12. Executive KPI.
+
+### B. Financial Intelligence
+
+1. Revenue Intelligence.
+2. Profitability Intelligence.
+3. Margin Intelligence.
+4. Cash Intelligence.
+5. Working Capital Intelligence.
+6. Cost Intelligence.
+7. Budget Intelligence.
+8. Capital Expenditure Intelligence.
+9. Financial Trend.
+10. Financial Variance.
+11. Financial Forecast.
+12. Financial Early Warning.
+
+### C. Cost Intelligence
+
+1. Cost Driver Analysis.
+2. Cost Structure Analysis.
+3. Cost Concentration.
+4. Cost Efficiency.
+5. Cost Anomaly.
+6. Cost Optimization Opportunity.
+7. Cost Impact Mapping.
+8. Cost Reduction Simulation.
+9. Profitability Driver.
+10. Cost Performance Forecast.
+
+### D. Budget Intelligence
+
+1. Budget Utilization.
+2. Budget Availability.
+3. Budget Commitment.
+4. Budget Obligation.
+5. Budget Variance.
+6. Budget Forecast.
+7. Budget Overrun Risk.
+8. Budget Reallocation Opportunity.
+9. Budget Scenario.
+10. Budget Performance.
+
+### E. Procurement Intelligence
+
+1. Procurement Spend Overview.
+2. Supplier Concentration.
+3. Supplier Risk.
+4. Price Variance.
+5. Procurement Cycle Time.
+6. Maverick Spend.
+7. Contract Exposure.
+8. Procurement Savings.
+9. Supplier Dependency.
+10. Procurement Early Warning.
+
+### F. Asset Intelligence
+
+1. Asset Portfolio.
+2. Asset Carrying Value.
+3. Asset Utilization.
+4. Asset Age.
+5. Asset Condition.
+6. Maintenance Cost.
+7. Asset Downtime.
+8. Asset Replacement.
+9. Asset Impairment Exposure.
+10. Asset Investment Scenario.
+
+### G. Lease Intelligence
+
+1. Lease Portfolio.
+2. Lease Liability.
+3. ROU Asset.
+4. Lease Maturity.
+5. Lease Payment Forecast.
+6. Lease Renewal Exposure.
+7. Lease Cost Trend.
+8. Discount Rate Sensitivity.
+9. Lease Modification Impact.
+10. Lease Compliance.
+
+### H. Treasury Intelligence
+
+1. Cash Position.
+2. Cash Forecast.
+3. Liquidity Gap.
+4. Debt Maturity.
+5. Funding Exposure.
+6. FX Exposure.
+7. Interest Rate Exposure.
+8. Working Capital.
+9. Payment Risk.
+10. Liquidity Early Warning.
+
+### I. Tax Intelligence
+
+1. Tax Exposure.
+2. Tax Provision.
+3. Tax Cash Forecast.
+4. Tax Compliance Status.
+5. Tax Deadline.
+6. Tax Audit Exposure.
+7. Tax Reconciliation.
+8. Deferred Tax.
+9. Tax Rule Change Impact.
+10. Tax Scenario.
+
+### J. Enterprise Risk Intelligence
+
+1. Enterprise Risk Overview.
+2. Risk Concentration.
+3. Risk Heatmap.
+4. Risk Trend.
+5. Risk Correlation.
+6. Control Effectiveness.
+7. Audit Finding.
+8. Open Issue.
+9. Risk Exposure.
+10. Enterprise Early Warning.
+
+### K. Performance Intelligence
+
+1. Corporate KPI.
+2. Financial KPI.
+3. Operational KPI.
+4. Department KPI.
+5. Project KPI.
+6. Strategic KPI.
+7. Target vs Actual.
+8. Performance Trend.
+9. Performance Variance.
+10. KPI Driver Analysis.
+
+### L. Strategic Intelligence
+
+1. Strategic Objective.
+2. Strategic Initiative.
+3. Strategic Portfolio.
+4. Initiative Budget.
+5. Initiative Progress.
+6. Strategic Risk.
+7. Strategic Dependency.
+8. Strategic Scenario.
+9. Capital Allocation.
+10. Strategic Outcome.
+
+### M. Predictive Intelligence
+
+1. Revenue Forecast.
+2. Cost Forecast.
+3. Cash Forecast.
+4. Liquidity Forecast.
+5. Budget Forecast.
+6. Asset Replacement Forecast.
+7. Tax Exposure Forecast.
+8. Risk Probability Forecast.
+9. Supplier Risk Forecast.
+10. Performance Forecast.
+
+### N. Scenario Intelligence
+
+1. Scenario Registry.
+2. Base Case.
+3. Best Case.
+4. Worst Case.
+5. Stress Scenario.
+6. Sensitivity Analysis.
+7. What-If Analysis.
+8. Scenario Comparison.
+9. Financial Impact.
+10. Operational Impact.
+11. Risk Impact.
+12. Scenario Approval.
+13. Scenario History.
+
+### O. Decision Intelligence
+
+1. Decision Registry.
+2. Business Problem.
+3. Decision Context.
+4. Root Cause.
+5. Supporting Evidence.
+6. Alternative Options.
+7. Scenario Comparison.
+8. Financial Impact Assessment.
+9. Operational Impact Assessment.
+10. Risk Assessment.
+11. Recommendation.
+12. Decision Owner.
+13. Decision Approval.
+14. Decision Status.
+15. Decision Review.
+
+### P. Action Management
+
+1. Action Plan.
+2. Action Owner.
+3. Action Priority.
+4. Action Deadline.
+5. Action Dependency.
+6. Action Approval.
+7. Action Execution.
+8. Action Evidence.
+9. Action Progress.
+10. Action Escalation.
+11. Action Outcome.
+12. Effectiveness Review.
+
+### Q. Executive Reporting
+
+1. CEO Report.
+2. CFO Report.
+3. COO Report.
+4. Board Report.
+5. Group Report.
+6. Monthly Business Review.
+7. Quarterly Business Review.
+8. Annual Business Review.
+9. Financial Narrative.
+10. Risk Narrative.
+11. Strategic Narrative.
+12. Custom Executive Report.
+
+### R. AI Executive Analyst
+
+1. Ask Enterprise.
+2. Ask Financial Performance.
+3. Ask Cost Performance.
+4. Ask Budget Performance.
+5. Ask Procurement Performance.
+6. Ask Asset Performance.
+7. Ask Lease Exposure.
+8. Ask Cash and Liquidity.
+9. Ask Tax Exposure.
+10. Ask Enterprise Risk.
+11. Ask Strategic Performance.
+12. Root Cause Investigation.
+13. Executive Briefing.
+14. Decision Recommendation.
+15. Scenario Explanation.
+16. Evidence and Source Traceability.
+
+## 18.3 Executive Intelligence Workflow
+
+Setiap intelligence harus melalui alur:
+
+```text
+DATA INGESTION
+      ↓
+DATA VALIDATION
+      ↓
+ONTOLOGY MAPPING
+      ↓
+RELATIONSHIP RESOLUTION
+      ↓
+BUSINESS LOGIC
+      ↓
+CALCULATION ENGINE
+      ↓
+ANALYTICS & DETECTION
+      ↓
+ROOT CAUSE INVESTIGATION
+      ↓
+IMPACT ASSESSMENT
+      ↓
+SCENARIO MODELING
+      ↓
+AI-ASSISTED RECOMMENDATION
+      ↓
+MANAGEMENT REVIEW
+      ↓
+DECISION APPROVAL
+      ↓
+ACTION EXECUTION
+      ↓
+OUTCOME MONITORING
+      ↓
+LEARNING & REVIEW
+```
+
+## 18.4 Contoh Use Case Executive Intelligence
+
+### Use Case: Keputusan Mengganti Mesin Produksi
+
+CEO bertanya:
+
+"Apakah perusahaan sebaiknya mempertahankan mesin lama atau membeli mesin baru?"
+
+EIC harus mengumpulkan dan menghubungkan:
+
+**Fixed Asset Center**
+- Acquisition cost.
+- Net book value.
+- Useful life.
+- Depreciation.
+- Maintenance history.
+- Asset condition.
+- Remaining useful life.
+
+**Cost Intelligence Center**
+- Repair cost.
+- Maintenance cost.
+- Cost per production unit.
+- Downtime cost.
+- Energy cost.
+- Operating cost.
+
+**Procurement Center**
+- New machine quotation.
+- Supplier comparison.
+- Purchase terms.
+- Delivery time.
+- Warranty.
+- Procurement risk.
+
+**Budget Center**
+- CAPEX budget.
+- Available budget.
+- Budget commitment.
+- Budget approval status.
+
+**Treasury Center**
+- Cash position.
+- Payment schedule.
+- Liquidity forecast.
+- Financing requirement.
+
+**Financial Control Center**
+- Accounting impact.
+- Depreciation impact.
+- Disposal gain/loss.
+- Financial statement impact.
+
+**Tax Center**
+- Relevant fiscal treatment.
+- Tax depreciation.
+- Tax consequences of disposal.
+- Applicable tax implications.
+
+**Risk Center**
+- Operational risk.
+- Production risk.
+- Supplier risk.
+- Implementation risk.
+- Business continuity risk.
+
+EIC kemudian menghasilkan:
+
+1. Kondisi aktual.
+2. Penyebab tingginya biaya.
+3. Opsi mempertahankan mesin.
+4. Opsi memperbaiki mesin.
+5. Opsi membeli mesin baru.
+6. Total Cost of Ownership setiap opsi.
+7. Cash flow impact.
+8. Accounting impact.
+9. Tax impact.
+10. Operational impact.
+11. Risk comparison.
+12. Scenario comparison.
+13. Recommendation.
+14. Assumptions and limitations.
+15. Decision owner.
+16. Action plan.
+17. Post-decision monitoring.
+
+Jika data tidak cukup, sistem harus menyatakan data yang kurang. Jangan mengarang nilai atau membuat rekomendasi seolah-olah memiliki data lengkap.
+
+## 18.5 Executive Intelligence Output Standard
+
+Setiap insight minimal memiliki struktur:
+
+```text
+Insight ID
+Insight Title
+Executive Summary
+Business Context
+Affected Entity
+Affected Domain
+Period
+Current Condition
+Observed Change
+Root Cause Hypothesis
+Supporting Evidence
+Financial Impact
+Operational Impact
+Risk Impact
+Scenario Comparison
+Recommendation
+Alternative Options
+Confidence Level
+Data Completeness
+Source Data
+Formula References
+Owner
+Approval Status
+Recommended Action
+Expected Outcome
+Actual Outcome
+Review Date
+```
+
+---
+
+# BAGIAN V — SHARED ENTERPRISE DATA MODEL
+
+# 19. MASTER DATA OBJECTS
+
+Sistem wajib memiliki object model terpadu.
+
+## 19.1 Organization Objects
+
+- Group.
+- Holding.
+- Legal Entity.
+- Subsidiary.
+- Business Unit.
+- Branch.
+- Department.
+- Division.
+- Cost Center.
+- Profit Center.
+- Project.
+- Employee.
+- User.
+- Role.
+- Organization Hierarchy.
+
+## 19.2 Financial Objects
+
+- Fiscal Year.
+- Accounting Period.
+- Currency.
+- Exchange Rate.
+- Chart of Account.
+- GL Account.
+- Journal Entry.
+- Journal Line.
+- Account Balance.
+- Invoice.
+- Payment.
+- Bank Account.
+- Bank Transaction.
+- Financial Statement.
+- Accounting Book.
+
+## 19.3 Business Objects
+
+- Supplier.
+- Customer.
+- Product.
+- Service.
+- Contract.
+- Purchase Requisition.
+- Purchase Order.
+- Goods Receipt.
+- Supplier Invoice.
+- Customer Invoice.
+- Business Transaction.
+
+## 19.4 Planning Objects
+
+- Budget.
+- Budget Version.
+- Budget Line.
+- Budget Allocation.
+- Budget Commitment.
+- Budget Obligation.
+- Forecast.
+- Scenario.
+- KPI.
+- Target.
+- Variance.
+- Strategic Initiative.
+
+## 19.5 Asset Objects
+
+- Fixed Asset.
+- Asset Component.
+- Asset Book.
+- Depreciation Schedule.
+- Asset Maintenance Order.
+- Asset Transfer.
+- Asset Disposal.
+- Asset Valuation.
+- Impairment Assessment.
+
+## 19.6 Lease Objects
+
+- Lease Contract.
+- Lease Component.
+- Lease Payment.
+- Discount Rate.
+- Right-of-Use Asset.
+- Lease Liability.
+- Lease Schedule.
+- Lease Modification.
+- Lease Assessment.
+
+## 19.7 Tax Objects
+
+- Tax Entity.
+- Tax Type.
+- Tax Period.
+- Tax Transaction.
+- Tax Return.
+- Tax Payment.
+- Tax Adjustment.
+- Tax Evidence.
+- Tax Exposure.
+- Tax Rule.
+
+## 19.8 Risk Objects
+
+- Risk.
+- Risk Event.
+- Risk Assessment.
+- Risk Control.
+- KRI.
+- Audit Finding.
+- Incident.
+- Corrective Action.
+- Mitigation Plan.
+
+## 19.9 Decision Objects
+
+- Intelligence Insight.
+- Business Issue.
+- Root Cause.
+- Scenario.
+- Recommendation.
+- Decision.
+- Approval.
+- Action Plan.
+- Outcome.
+- Review.
+
+# 20. RELATIONSHIP MODEL
+
+Contoh hubungan wajib:
+
+```text
+GROUP
+ ├── LEGAL ENTITY
+ │    ├── DEPARTMENT
+ │    │    ├── COST CENTER
+ │    │    ├── PROFIT CENTER
+ │    │    └── EMPLOYEE
+ │    │
+ │    ├── BUDGET
+ │    │    └── BUDGET LINE
+ │    │
+ │    ├── SUPPLIER
+ │    │    ├── CONTRACT
+ │    │    ├── PURCHASE ORDER
+ │    │    └── INVOICE
+ │    │
+ │    ├── FIXED ASSET
+ │    │    ├── COMPONENT
+ │    │    ├── DEPRECIATION
+ │    │    └── MAINTENANCE
+ │    │
+ │    ├── LEASE CONTRACT
+ │    │    ├── LEASE PAYMENT
+ │    │    ├── LEASE LIABILITY
+ │    │    └── ROU ASSET
+ │    │
+ │    ├── BANK ACCOUNT
+ │    │    └── BANK TRANSACTION
+ │    │
+ │    ├── TAX RETURN
+ │    │    └── TAX PAYMENT
+ │    │
+ │    ├── RISK
+ │    │    └── CONTROL
+ │    │
+ │    └── JOURNAL ENTRY
+ │         └── JOURNAL LINE
+ │              └── GL ACCOUNT
+ │
+ └── EXECUTIVE INTELLIGENCE
+      ├── INSIGHT
+      ├── ROOT CAUSE
+      ├── SCENARIO
+      ├── RECOMMENDATION
+      ├── DECISION
+      └── ACTION PLAN
+```
+
+Setiap relasi harus memiliki:
+
+- Relationship ID.
+- Source Object.
+- Target Object.
+- Relationship Type.
+- Cardinality.
+- Effective Date.
+- Expiry Date.
+- Status.
+- Provenance.
+- Validation Rule.
+
+---
+
+# BAGIAN VI — DATA ARCHITECTURE DAN DATABASE
+
+# 21. DATABASE DESIGN
+
+## 21.1 Database Principle
+
+Gunakan relational database sebagai fondasi utama untuk transaksi dan master data.
+
+Jangan menyimpan seluruh sistem dalam satu tabel JSON atau satu tabel generik yang tidak mempunyai integritas relasional.
+
+Gunakan JSONB hanya untuk metadata, konfigurasi fleksibel, dan atribut dinamis yang memang membutuhkan struktur fleksibel.
+
+Gunakan foreign key, unique constraint, check constraint, transaction, dan index secara tepat.
+
+## 21.2 Rekomendasi Database
+
+- PostgreSQL sebagai primary database.
+- Supabase sebagai opsi managed PostgreSQL, Auth, dan Storage.
+- DuckDB atau Polars untuk analytical processing apabila diperlukan.
+- Object storage untuk dokumen dan bukti transaksi.
+- Redis atau queue system apabila diperlukan untuk caching dan background jobs.
+- Graph database hanya jika kebutuhan traversal dan skala sudah membenarkannya.
+
+## 21.3 Database Schema
+
+Buat schema berdasarkan domain:
+
+```text
+platform
+identity
+organization
+master_data
+data_foundation
+ontology
+relationships
+business_rules
+calculations
+workflow
+actions
+audit
+integrations
+analytics
+
+financial
+cost
+budget
+procurement
+fixed_assets
+leases
+treasury
+tax
+risk
+executive
+```
+
+## 21.4 Database Standards
+
+Setiap tabel harus mempertimbangkan:
+
+```text
+id UUID PRIMARY KEY
+tenant_id UUID
+company_id UUID
+created_at TIMESTAMPTZ
+created_by UUID
+updated_at TIMESTAMPTZ
+updated_by UUID
+status TEXT
+version INTEGER
+```
+
+Tambahkan kolom sesuai kebutuhan tabel. Jangan memaksakan semua kolom tersebut ke tabel yang tidak relevan.
+
+Gunakan:
+
+- UUID sebagai identifier internal.
+- Unique business code untuk nomor transaksi.
+- Foreign key untuk relasi.
+- Numeric dengan precision memadai untuk nilai keuangan.
+- Date untuk tanggal bisnis.
+- Timestamptz untuk waktu kejadian.
+- Effective dating untuk aturan dan master data.
+- Soft delete hanya untuk data yang memang boleh dinonaktifkan.
+- Append-only event atau audit record untuk histori penting.
+
+## 21.5 Core Tables
+
+### Platform
+
+- tenants.
+- platform_settings.
+- module_registry.
+- application_registry.
+- system_configuration.
+- feature_flags.
+
+### Identity
+
+- users.
+- roles.
+- permissions.
+- user_roles.
+- role_permissions.
+- user_company_access.
+- user_department_access.
+- access_policies.
+
+### Organization
+
+- groups.
+- legal_entities.
+- subsidiaries.
+- business_units.
+- branches.
+- departments.
+- cost_centers.
+- profit_centers.
+- projects.
+- employees.
+
+### Data Foundation
+
+- data_sources.
+- data_connectors.
+- ingestion_jobs.
+- ingestion_batches.
+- staging_records.
+- data_mappings.
+- data_quality_rules.
+- data_quality_results.
+- data_lineage.
+- data_catalog.
+
+### Ontology
+
+- ontology_types.
+- ontology_properties.
+- ontology_relationship_types.
+- ontology_actions.
+- ontology_functions.
+- ontology_versions.
+- ontology_object_mappings.
+
+### Relationships
+
+- object_relationships.
+- relationship_history.
+- relationship_validation_results.
+
+### Business Rules
+
+- business_rules.
+- rule_conditions.
+- rule_actions.
+- rule_versions.
+- rule_execution_logs.
+
+### Calculations
+
+- calculation_definitions.
+- calculation_parameters.
+- calculation_versions.
+- calculation_runs.
+- calculation_results.
+- calculation_audit_logs.
+
+### Workflow
+
+- workflow_definitions.
+- workflow_versions.
+- workflow_instances.
+- workflow_tasks.
+- workflow_approvals.
+- workflow_events.
+- workflow_sla.
+
+### Audit
+
+- audit_logs.
+- data_change_logs.
+- access_logs.
+- action_logs.
+- security_events.
+
+### Domain tables
+
+Setiap domain harus memiliki tabel khusus sesuai kebutuhan bisnisnya.
+
+Jangan membuat seluruh data finansial, aset, lease, pajak, dan risiko hanya sebagai record generik dalam satu tabel.
+
+## 21.6 Data Integrity
+
+Implementasikan:
+
+1. Primary Key.
+2. Foreign Key.
+3. Unique Constraint.
+4. Check Constraint.
+5. Not Null Constraint.
+6. Referential Integrity.
+7. Transactional Consistency.
+8. Duplicate Prevention.
+9. Idempotency.
+10. Data Versioning.
+11. Reconciliation.
+12. Data Quality Checks.
+
+---
+
+# BAGIAN VII — BUSINESS PROCESS DAN CROSS-DOMAIN INTEGRATION
+
+# 22. ENTERPRISE PROCESS FLOWS
+
+Sistem harus mendukung proses end-to-end.
+
+## 22.1 Procure-to-Pay
+
+```text
+Purchase Requisition
+       ↓
+Budget Validation
+       ↓
+Approval
+       ↓
+Supplier Selection
+       ↓
+Purchase Order
+       ↓
+Goods / Service Receipt
+       ↓
+Invoice Matching
+       ↓
+AP Recognition
+       ↓
+Payment Approval
+       ↓
+Payment Execution
+       ↓
+Bank Reconciliation
+       ↓
+GL Posting
+       ↓
+Cost & Budget Update
+       ↓
+Executive Intelligence
+```
+
+## 22.2 Record-to-Report
+
+```text
+Source Transactions
+       ↓
+Subledger
+       ↓
+Journal Generation
+       ↓
+Journal Validation
+       ↓
+Journal Posting
+       ↓
+GL
+       ↓
+Reconciliation
+       ↓
+Closing
+       ↓
+Consolidation
+       ↓
+Financial Statements
+       ↓
+Management Reporting
+       ↓
+Executive Intelligence
+```
+
+## 22.3 Budget-to-Performance
+
+```text
+Strategic Plan
+       ↓
+Budget Assumptions
+       ↓
+Budget Development
+       ↓
+Department Submission
+       ↓
+Finance Review
+       ↓
+Management Approval
+       ↓
+Budget Publication
+       ↓
+Commitment Control
+       ↓
+Actual Transactions
+       ↓
+BvA Analysis
+       ↓
+Forecast Update
+       ↓
+Corrective Action
+       ↓
+Outcome Review
+```
+
+## 22.4 Asset Lifecycle
+
+```text
+Asset Planning
+       ↓
+Budget Approval
+       ↓
+Procurement
+       ↓
+Acquisition
+       ↓
+Inspection
+       ↓
+Capitalization
+       ↓
+Asset Registration
+       ↓
+Depreciation
+       ↓
+Maintenance
+       ↓
+Impairment / Revaluation
+       ↓
+Physical Verification
+       ↓
+Transfer / Disposal
+       ↓
+Accounting Reconciliation
+```
+
+## 22.5 Lease Lifecycle
+
+```text
+Contract Intake
+       ↓
+Lease Identification
+       ↓
+Contract Assessment
+       ↓
+Lease Term Assessment
+       ↓
+Discount Rate Selection
+       ↓
+Initial Measurement
+       ↓
+Lease Schedule
+       ↓
+Accounting Recognition
+       ↓
+Subsequent Measurement
+       ↓
+Modification / Reassessment
+       ↓
+Disclosure
+       ↓
+Reconciliation
+```
+
+## 22.6 Tax Compliance
+
+```text
+Transaction Data
+       ↓
+Tax Mapping
+       ↓
+Tax Classification
+       ↓
+Tax Calculation
+       ↓
+Fiscal Reconciliation
+       ↓
+Tax Provision
+       ↓
+Return Preparation
+       ↓
+Validation
+       ↓
+Approval
+       ↓
+Submission Record
+       ↓
+Payment
+       ↓
+Reconciliation
+       ↓
+Tax Audit Evidence
+```
+
+## 22.7 Risk-to-Action
+
+```text
+Risk Identification
+       ↓
+Risk Assessment
+       ↓
+Control Evaluation
+       ↓
+Risk Prioritization
+       ↓
+Mitigation Plan
+       ↓
+Action Assignment
+       ↓
+Evidence Collection
+       ↓
+Effectiveness Testing
+       ↓
+Residual Risk Review
+       ↓
+Executive Reporting
+```
+
+---
+
+# BAGIAN VIII — EXECUTIVE INTELLIGENCE ENGINE
+
+# 23. ENTERPRISE INTELLIGENCE CAPABILITIES
+
+## 23.1 Enterprise Digital Twin
+
+Bangun representasi digital perusahaan berbasis objek dan relasi.
+
+Digital Twin tidak harus berupa visualisasi 3D.
+
+Digital Twin harus mampu menggambarkan:
+
+- Struktur organisasi.
+- Aktivitas bisnis.
+- Aliran transaksi.
+- Posisi keuangan.
+- Struktur biaya.
+- Penggunaan anggaran.
+- Aset.
+- Kontrak.
+- Arus kas.
+- Risiko.
+- Kinerja.
+- Ketergantungan antarproses.
+
+Pengguna dapat memilih satu entitas dan menelusuri seluruh hubungan yang relevan.
+
+## 23.2 Enterprise Graph Explorer
+
+Fitur:
+
+- Search object.
+- Explore relationship.
+- View upstream.
+- View downstream.
+- Multi-hop exploration.
+- Filter by domain.
+- Filter by period.
+- Filter by company.
+- Highlight risk.
+- Highlight financial impact.
+- Export graph.
+- Open object detail.
+
+## 23.3 Natural Language Enterprise Search
+
+Pengguna dapat bertanya:
+
+- Berapa total biaya operasional perusahaan bulan ini?
+- Mengapa biaya cabang A meningkat?
+- Supplier mana yang memiliki konsentrasi belanja tertinggi?
+- Berapa kewajiban lease yang jatuh tempo?
+- Berapa kas yang tersedia untuk tiga bulan ke depan?
+- Aset apa yang memiliki biaya pemeliharaan tertinggi?
+- Apa risiko terbesar terhadap likuiditas?
+- Berapa budget yang masih tersedia?
+
+AI harus menerjemahkan pertanyaan menjadi query yang aman dan terkontrol.
+
+Setiap hasil harus menampilkan:
+
+- Definisi metrik.
+- Filter.
+- Periode.
+- Entitas.
+- Sumber data.
+- Timestamp.
+- Data completeness.
+- Drill-down.
+
+## 23.4 Financial Impact Mapping
+
+Sistem harus mampu memetakan dampak satu kejadian terhadap beberapa domain.
+
+Contoh kenaikan harga bahan baku:
+
+- Procurement: kenaikan purchase price.
+- Cost: kenaikan material cost.
+- Budget: budget variance.
+- Finance: margin impact.
+- Treasury: cash outflow impact.
+- Tax: potensi dampak pajak sesuai transaksi.
+- Risk: supply and price exposure.
+- Executive: profitability impact dan opsi tindakan.
+
+## 23.5 Root Cause Intelligence
+
+Fitur:
+
+1. Variance Detection.
+2. Driver Decomposition.
+3. Relationship Exploration.
+4. Historical Comparison.
+5. Contribution Analysis.
+6. Correlation Analysis.
+7. Exception Detection.
+8. Root Cause Hypothesis.
+9. Evidence Review.
+10. Root Cause Confirmation.
+
+AI tidak boleh menyatakan hubungan sebab-akibat hanya karena dua variabel berkorelasi.
+
+Bedakan:
+
+- Observed fact.
+- Correlation.
+- Hypothesis.
+- Verified cause.
+- Management interpretation.
+
+## 23.6 Enterprise Scenario Simulator
+
+Sistem harus memungkinkan simulasi:
+
+- Revenue decline.
+- Cost increase.
+- Procurement price increase.
+- Interest rate change.
+- FX movement.
+- Asset replacement.
+- Lease renewal.
+- Budget reduction.
+- Headcount change.
+- Tax exposure.
+- Supplier disruption.
+- Liquidity stress.
+
+Setiap scenario memiliki:
+
+- Scenario ID.
+- Baseline.
+- Assumption.
+- Variable.
+- Parameter.
+- Formula.
+- Time Horizon.
+- Result.
+- Sensitivity.
+- Risk.
+- Owner.
+- Approval.
+- Version.
+
+## 23.7 Decision Register
+
+Setiap keputusan material harus dicatat.
+
+Struktur:
+
+```text
+Decision ID
+Decision Title
+Problem Statement
+Business Context
+Affected Entity
+Affected Domains
+Decision Owner
+Decision Date
+Available Alternatives
+Scenario Analysis
+Financial Impact
+Operational Impact
+Risk Impact
+Recommendation
+Final Decision
+Approval
+Implementation Plan
+Expected Outcome
+Actual Outcome
+Review Date
+Lessons Learned
+```
+
+## 23.8 Business Process Mining
+
+Fitur:
+
+- Process Event Log.
+- Process Discovery.
+- Process Variant.
+- Process Bottleneck.
+- Process Cycle Time.
+- Rework Detection.
+- Approval Delay.
+- Process Compliance.
+- Process Deviation.
+- Process Optimization.
+
+Gunakan event log yang valid dan memiliki timestamp untuk menghindari kesimpulan proses yang keliru.
+
+---
+
+# BAGIAN IX — AI PLATFORM DAN AGENT ARCHITECTURE
+
+# 24. AI MULTI-AGENT SYSTEM
+
+## 24.1 Prinsip
+
+Bangun AI sebagai lapisan intelligence di atas data dan business logic, bukan sebagai pengganti database, accounting engine, atau sistem kontrol.
+
+## 24.2 Agent Structure
+
+### Enterprise Orchestrator Agent
+
+Tugas:
+
+- Memahami pertanyaan.
+- Mengidentifikasi domain.
+- Memilih agent.
+- Mengatur urutan analisis.
+- Menggabungkan hasil.
+- Menyusun jawaban.
+- Menampilkan sumber.
+
+### Domain Agents
+
+1. Financial Analyst Agent.
+2. Cost Analyst Agent.
+3. Budget Analyst Agent.
+4. Procurement Analyst Agent.
+5. Asset Analyst Agent.
+6. Lease Analyst Agent.
+7. Treasury Analyst Agent.
+8. Tax Analyst Agent.
+9. Risk Analyst Agent.
+10. Executive Analyst Agent.
+
+### Specialized Agents
+
+1. Data Quality Agent.
+2. Data Reconciliation Agent.
+3. Root Cause Agent.
+4. Forecasting Agent.
+5. Scenario Agent.
+6. Document Intelligence Agent.
+7. Compliance Agent.
+8. Anomaly Detection Agent.
+9. Decision Support Agent.
+10. Report Generation Agent.
+
+## 24.3 AI Execution Flow
+
+```text
+User Question
+      ↓
+Intent Classification
+      ↓
+Authorization Check
+      ↓
+Domain Identification
+      ↓
+Data Retrieval
+      ↓
+Data Validation
+      ↓
+Calculation Engine
+      ↓
+Domain Agent Analysis
+      ↓
+Cross-Domain Synthesis
+      ↓
+Evidence Verification
+      ↓
+AI Response
+      ↓
+Human Review if Required
+```
+
+## 24.4 AI Governance
+
+Wajib diterapkan:
+
+- Prompt versioning.
+- Model versioning.
+- Data access control.
+- Retrieval logging.
+- Response logging.
+- Evidence citations.
+- Hallucination evaluation.
+- Human approval.
+- Sensitive data protection.
+- Token and cost monitoring.
+- Model fallback.
+- AI incident management.
+
+AI tidak boleh:
+
+- Membuat transaksi keuangan tanpa otorisasi.
+- Mengubah jurnal yang sudah diposting.
+- Mengubah tarif pajak tanpa sumber.
+- Mengubah depresiasi tanpa persetujuan.
+- Menyetujui pembayaran tanpa wewenang.
+- Menghapus audit trail.
+- Mengabaikan akses user.
+- Mengarang data yang tidak tersedia.
+
+---
+
+# BAGIAN X — API DAN INTEGRATION ARCHITECTURE
+
+# 25. API DESIGN
+
+Gunakan REST API dengan standar yang konsisten. GraphQL dapat ditambahkan apabila kebutuhan eksplorasi data membenarkannya.
+
+## 25.1 API Standards
+
+- Versioning.
+- Authentication.
+- Authorization.
+- Input Validation.
+- Output Schema.
+- Pagination.
+- Sorting.
+- Filtering.
+- Rate Limiting.
+- Error Handling.
+- Idempotency.
+- Audit Logging.
+- Request Correlation ID.
+
+Contoh:
+
+```text
+/api/v1/organization
+/api/v1/financial
+/api/v1/cost
+/api/v1/budget
+/api/v1/procurement
+/api/v1/fixed-assets
+/api/v1/leases
+/api/v1/treasury
+/api/v1/tax
+/api/v1/risk
+/api/v1/executive
+
+/api/v1/ontology
+/api/v1/relationships
+/api/v1/calculations
+/api/v1/workflows
+/api/v1/actions
+/api/v1/analytics
+/api/v1/ai
+/api/v1/integrations
+/api/v1/audit
+```
+
+## 25.2 Integration Modules
+
+1. ERP Integration.
+2. Accounting Software Integration.
+3. Banking Integration.
+4. Tax Platform Integration.
+5. Procurement Integration.
+6. HR and Payroll Integration.
+7. Document Management Integration.
+8. Spreadsheet Integration.
+9. Data Warehouse Integration.
+10. External API Integration.
+
+## 25.3 Integration Standards
+
+Setiap konektor harus mempunyai:
+
+- Connector ID.
+- Source System.
+- Authentication Method.
+- Endpoint.
+- Data Mapping.
+- Sync Frequency.
+- Last Sync.
+- Sync Status.
+- Error Log.
+- Retry Policy.
+- Data Validation.
+- Reconciliation Status.
+
+Jangan mengasumsikan suatu sistem eksternal memiliki API atau memberikan izin akses. Konektor harus disesuaikan dengan dokumentasi dan hak akses yang benar-benar tersedia.
+
+---
+
+# BAGIAN XI — UX/UI DAN APPLICATION EXPERIENCE
+
+# 26. DESIGN SYSTEM
+
+## 26.1 Design Philosophy
+
+Gunakan desain enterprise intelligence yang:
+
+- Profesional.
+- Modern.
+- Padat informasi tetapi terstruktur.
+- Konsisten.
+- Responsif.
+- Mudah digunakan.
+- Memiliki navigasi hierarkis.
+- Mendukung data exploration.
+- Tidak berlebihan dalam dekorasi.
+
+Hindari tampilan seperti template admin dashboard generik.
+
+## 26.2 Visual Direction
+
+Rekomendasi:
+
+- Typography: Inter.
+- Primary: deep navy / dark blue.
+- Accent: blue atau cyan.
+- Background: neutral light dan dark.
+- Surface: card dan panel dengan kontras yang jelas.
+- Border: subtle.
+- Status color: konsisten untuk success, warning, danger, dan neutral.
+- Icon: satu keluarga icon yang konsisten.
+
+Sediakan Light Mode dan Dark Mode.
+
+## 26.3 Application Layout
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                      │
+│ Global Search | Company | Period | Currency | Profile        │
+├──────────────┬───────────────────────────────────────────────┤
+│              │                                               │
+│ SIDEBAR      │ MAIN WORKSPACE                                │
+│              │                                               │
+│ Workspace    │ Breadcrumb                                    │
+│ Executive    │ Page Title                                    │
+│ Financial    │ Context / Filters                             │
+│ Cost         │                                               │
+│ Budget       │ KPI / Summary                                 │
+│ Procurement  │                                               │
+│ Assets       │ Charts / Tables / Graph                       │
+│ Lease        │                                               │
+│ Treasury     │                                               │
+│ Tax          │                                               │
+│ Risk         │                                               │
+│ Platform     │ Detail / Activity / Actions                   │
+│ Admin        │                                               │
+└──────────────┴───────────────────────────────────────────────┘
+```
+
+## 26.4 Global Navigation
+
+### Workspace
+
+- My Workspace.
+- Executive Intelligence.
+- Global Search.
+- Notifications.
+- Saved Views.
+- Recent Objects.
+
+### Enterprise Centers
+
+- Financial Control.
+- Cost Intelligence.
+- Budget Management.
+- Procurement Control.
+- Fixed Asset Management.
+- Lease Accounting.
+- Treasury & Liquidity.
+- Tax Compliance.
+- Enterprise Risk.
+
+### Platform
+
+- Data Foundation.
+- Ontology Explorer.
+- Relationship Graph.
+- Business Logic.
+- Calculation Engine.
+- Workflow Builder.
+- Action Center.
+- Analytics Studio.
+- AI Studio.
+- Integration Center.
+
+### Administration
+
+- Organization.
+- Users.
+- Roles.
+- Permissions.
+- Security.
+- Audit Logs.
+- System Settings.
+- Monitoring.
+
+## 26.5 Reusable UI Components
+
+Bangun reusable component:
+
+- Enterprise Data Table.
+- Advanced Filter.
+- Global Search.
+- Object Detail Panel.
+- Relationship Graph.
+- KPI Card.
+- Trend Chart.
+- Variance Chart.
+- Waterfall Chart.
+- Approval Timeline.
+- Workflow Status.
+- Audit History.
+- Source Data Badge.
+- Data Quality Indicator.
+- Notification Center.
+- File Attachment.
+- Document Preview.
+- Calculation Detail.
+- Formula Viewer.
+- Scenario Comparison.
+- Drill-Down Drawer.
+- Empty State.
+- Error State.
+- Loading State.
+
+## 26.6 Standard Object Detail Page
+
+Setiap objek penting harus mempunyai:
+
+1. Overview.
+2. Properties.
+3. Relationships.
+4. Transactions.
+5. Financial Impact.
+6. Documents.
+7. Workflow.
+8. Actions.
+9. History.
+10. Audit Trail.
+
+---
+
+# BAGIAN XII — SECURITY, GOVERNANCE, DAN NON-FUNCTIONAL REQUIREMENTS
+
+# 27. SECURITY ARCHITECTURE
+
+## 27.1 Multi-Tenant dan Multi-Company
+
+Sistem harus mendukung:
+
+- Multi-tenant jika aplikasi digunakan beberapa organisasi independen.
+- Multi-company dalam satu tenant.
+- Holding dan subsidiary.
+- Multiple branches.
+- Department-level access.
+- Project-level access.
+
+Isolasi tenant dan akses antarperusahaan harus dijamin melalui server-side authorization dan database policies.
+
+## 27.2 RBAC
+
+Contoh role:
+
+- Super Admin.
+- Tenant Admin.
+- Group Admin.
+- Company Admin.
+- CEO.
+- CFO.
+- COO.
+- Finance Director.
+- Finance Manager.
+- Accountant.
+- Controller.
+- Cost Analyst.
+- Budget Manager.
+- Procurement Manager.
+- Asset Manager.
+- Lease Accountant.
+- Treasury Manager.
+- Tax Manager.
+- Risk Manager.
+- Internal Auditor.
+- Department Manager.
+- Analyst.
+- Viewer.
+
+Role harus dapat dikonfigurasi, bukan hanya hardcoded.
+
+## 27.3 Permission Levels
+
+Gunakan kombinasi:
+
+- Module Permission.
+- Page Permission.
+- Object Permission.
+- Record Permission.
+- Field Permission.
+- Action Permission.
+- Approval Permission.
+- Export Permission.
+
+## 27.4 Segregation of Duties
+
+Contoh pemisahan:
+
+- Requester tidak boleh menjadi satu-satunya approver.
+- Vendor creator tidak boleh menjadi satu-satunya payment approver.
+- Journal creator dan journal approver dapat dipisahkan.
+- Payment preparation dan payment release harus dipisahkan.
+- Tax preparer dan tax approver dapat dipisahkan.
+- Asset custodian tidak boleh menjadi satu-satunya pihak yang mengesahkan physical count.
+
+Aturan harus configurable per organisasi.
+
+## 27.5 Audit Trail
+
+Setiap perubahan material harus mencatat:
+
+- Actor.
+- Timestamp.
+- Action.
+- Object.
+- Previous Value.
+- New Value.
+- Reason.
+- Source.
+- IP atau session metadata sesuai kebijakan privasi.
+- Approval Reference.
+- Correlation ID.
+
+Audit log tidak boleh dapat diubah melalui fungsi aplikasi biasa.
+
+## 27.6 Non-Functional Requirements
+
+| Area | Requirement |
+|---|---|
+| Performance | Responsif untuk transaksi dan query operasional |
+| Scalability | Mendukung pertumbuhan data dan pengguna |
+| Availability | Monitoring dan mekanisme pemulihan |
+| Reliability | Retry, idempotency, dan error handling |
+| Security | RBAC, RLS, encryption |
+| Integrity | Validasi transaksi dan relasi |
+| Auditability | Riwayat lengkap dan data lineage |
+| Interoperability | API dan konektor |
+| Maintainability | Modular architecture |
+| Usability | Konsistensi UX |
+| Accessibility | Navigasi dan kontras yang baik |
+| Observability | Log, metric, tracing |
+| Recoverability | Backup dan restore test |
+| AI Governance | Kontrol dan evaluasi AI |
+
+## 27.7 Performance Targets
+
+Tetapkan target berdasarkan pengujian nyata.
+
+Target awal yang dapat dijadikan baseline:
+
+- Halaman operasional umum: p95 sekitar 2–3 detik pada kondisi beban yang ditetapkan.
+- API transaksi sederhana: p95 sekitar 500–1.000 ms pada lingkungan target.
+- Query analitik berat: dijalankan secara asynchronous bila diperlukan.
+- Import besar: menggunakan background job.
+- Dashboard: memanfaatkan agregasi dan cache yang tervalidasi.
+
+Jangan mengklaim target tercapai tanpa load test dan pengukuran.
+
+---
+
+# BAGIAN XIII — TECHNOLOGY STACK DAN REPOSITORY ARCHITECTURE
+
+# 28. RECOMMENDED TECHNOLOGY STACK
+
+Gunakan stack yang dapat disesuaikan dengan kebutuhan deployment.
+
+| Layer | Rekomendasi |
+|---|---|
+| Frontend | Next.js + React + TypeScript |
+| UI | Tailwind CSS + shadcn/ui |
+| Backend API | Python FastAPI atau TypeScript service |
+| Primary Database | PostgreSQL |
+| Authentication | Supabase Auth atau OIDC provider |
+| Authorization | RBAC + PostgreSQL RLS |
+| Storage | Supabase Storage / S3-compatible storage |
+| Data Processing | Python, SQL, Polars |
+| Analytical Query | DuckDB / PostgreSQL |
+| Background Jobs | Worker + Queue |
+| AI | LLM provider abstraction + RAG |
+| Visualization | Recharts / ECharts / graph visualization |
+| Deployment | Vercel frontend + backend hosting terpisah |
+| Monitoring | Structured logging, metrics, tracing |
+| Testing | Vitest/Jest, Pytest, Playwright |
+
+Supabase dan Vercel dapat digunakan sebagai starting point, tetapi jangan memaksakan seluruh proses enterprise, background worker, dan data processing berada di satu layanan jika batas teknis atau biaya sudah tidak memadai.
+
+## 28.1 Architecture Pattern
+
+Mulai dengan **Modular Monolith** yang memiliki domain boundaries jelas.
+
+Jangan langsung membuat microservices hanya karena sistem memiliki banyak modul.
+
+Pisahkan layanan apabila ada alasan teknis nyata seperti:
+
+- Beban pemrosesan berbeda.
+- Kebutuhan scaling berbeda.
+- Deployment independen.
+- Security boundary berbeda.
+- Kebutuhan reliability berbeda.
+- Tim pengembang berbeda.
+
+## 28.2 Repository Structure
+
+```text
+enterprise-intelligence-os/
+│
+├── apps/
+│   ├── web/
+│   ├── api/
+│   ├── worker/
+│   └── admin/
+│
+├── platform/
+│   ├── data-foundation/
+│   ├── ontology-engine/
+│   ├── relationship-engine/
+│   ├── business-rules/
+│   ├── calculation-engine/
+│   ├── workflow-engine/
+│   ├── action-engine/
+│   ├── analytics-engine/
+│   ├── ai-platform/
+│   ├── governance/
+│   └── integration-engine/
+│
+├── modules/
+│   ├── financial-control/
+│   ├── cost-intelligence/
+│   ├── budget-management/
+│   ├── procurement-control/
+│   ├── fixed-asset/
+│   ├── lease-accounting/
+│   ├── treasury-liquidity/
+│   ├── tax-compliance/
+│   ├── enterprise-risk/
+│   └── executive-intelligence/
+│
+├── shared/
+│   ├── ui/
+│   ├── types/
+│   ├── schemas/
+│   ├── permissions/
+│   ├── constants/
+│   ├── utilities/
+│   └── validation/
+│
+├── database/
+│   ├── migrations/
+│   ├── schemas/
+│   ├── seed/
+│   ├── ontology/
+│   ├── functions/
+│   └── policies/
+│
+├── integrations/
+│   ├── erp/
+│   ├── accounting/
+│   ├── banking/
+│   ├── tax/
+│   ├── procurement/
+│   ├── hr-payroll/
+│   └── external-api/
+│
+├── ai/
+│   ├── agents/
+│   ├── prompts/
+│   ├── retrieval/
+│   ├── evaluations/
+│   └── knowledge-base/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── e2e/
+│   ├── security/
+│   ├── performance/
+│   └── accounting-validation/
+│
+├── infrastructure/
+│   ├── deployment/
+│   ├── monitoring/
+│   ├── backup/
+│   └── environments/
+│
+├── docs/
+│   ├── prd/
+│   ├── architecture/
+│   ├── api/
+│   ├── database/
+│   ├── business-rules/
+│   ├── accounting-policies/
+│   └── implementation/
+│
+└── README.md
+```
+
+## 28.3 Repository Development Rules
+
+- Jangan mengasumsikan framework sebelum memeriksa repository.
+- Jangan membuat folder atau file duplikat tanpa audit.
+- Jangan mengganti stack yang sudah bekerja tanpa alasan.
+- Jangan menghapus implementasi yang sudah ada tanpa analisis dampak.
+- Jangan mengubah environment variable tanpa dokumentasi.
+- Jangan mengubah schema database secara destruktif.
+- Semua perubahan database harus melalui migration.
+- Semua endpoint harus memiliki validasi dan authorization.
+- Semua fitur harus memiliki loading, error, empty, dan success states.
+- Semua integrasi harus memiliki test dan error handling.
+- Semua modul harus menggunakan shared components.
+
+---
+
+# BAGIAN XIV — REPORTING, ANALYTICS, DAN DATA VISUALIZATION
+
+# 29. REPORTING ENGINE
+
+Buat reporting engine terpusat.
+
+## 29.1 Report Builder
+
+Fitur:
+
+- Report Template.
+- Data Source Selection.
+- Field Selection.
+- Filter Builder.
+- Grouping.
+- Aggregation.
+- Sorting.
+- Calculated Fields.
+- Period Comparison.
+- Company Comparison.
+- Saved Report.
+- Scheduled Report.
+- Export PDF.
+- Export Excel.
+- Export CSV.
+
+## 29.2 Enterprise Dashboard Builder
+
+Pengguna yang berwenang dapat:
+
+- Membuat dashboard.
+- Memilih data source.
+- Menambahkan KPI.
+- Menambahkan chart.
+- Mengatur filter.
+- Mengatur periode.
+- Mengatur company scope.
+- Menyimpan layout.
+- Membagikan dashboard.
+- Mengatur akses.
+
+## 29.3 Standard Visualization
+
+Gunakan visualisasi yang sesuai:
+
+- Line Chart untuk trend.
+- Bar Chart untuk comparison.
+- Stacked Bar untuk composition.
+- Waterfall untuk bridge.
+- Pie/Donut secara terbatas untuk komposisi sederhana.
+- Heatmap untuk risk dan concentration.
+- Scatter Plot untuk hubungan variabel.
+- Sankey untuk flow.
+- Graph untuk relationships.
+- Table untuk detail transaksi.
+- KPI Card untuk ringkasan.
+
+Jangan menggunakan chart jika tabel atau angka langsung lebih informatif.
+
+## 29.4 Drill-Down Standard
+
+Setiap KPI harus dapat ditelusuri melalui:
+
+```text
+Enterprise KPI
+    ↓
+Business Unit
+    ↓
+Department
+    ↓
+Cost Center
+    ↓
+Transaction Category
+    ↓
+Transaction
+    ↓
+Source Document
+```
+
+Level drill-down bergantung pada hak akses dan ketersediaan data.
+
+---
+
+# BAGIAN XV — IMPLEMENTATION ROADMAP
+
+# 30. PHASED DEVELOPMENT PLAN
+
+Bangun sistem secara bertahap dengan urutan berikut.
+
+## PHASE 0 — Repository & Technical Discovery
+
+Tujuan:
+
+Memahami kondisi teknis sebelum memulai implementasi.
+
+Checklist:
+
+- [ ] Identifikasi framework.
+- [ ] Identifikasi package manager.
+- [ ] Audit struktur repository.
+- [ ] Audit routing.
+- [ ] Audit API.
+- [ ] Audit database.
+- [ ] Audit authentication.
+- [ ] Audit authorization.
+- [ ] Audit environment variables.
+- [ ] Audit deployment.
+- [ ] Identifikasi fitur yang sudah ada.
+- [ ] Identifikasi error.
+- [ ] Buat technical assessment.
+- [ ] Buat implementation gap analysis.
+
+Output:
+
+- Repository audit report.
+- Architecture assessment.
+- Risk register.
+- Implementation plan.
+- File change plan.
+
+Acceptance:
+
+Tidak ada perubahan besar sebelum kondisi awal sistem dipahami.
+
+## PHASE 1 — Platform Foundation
+
+Tujuan:
+
+Membangun kerangka dasar aplikasi.
+
+Checklist:
+
+- [ ] Application shell.
+- [ ] Authentication.
+- [ ] User profile.
+- [ ] Organization context.
+- [ ] Multi-company selector.
+- [ ] Navigation.
+- [ ] Shared UI.
+- [ ] Theme.
+- [ ] Route protection.
+- [ ] Error handling.
+- [ ] Audit foundation.
+- [ ] Environment configuration.
+
+Acceptance:
+
+Pengguna dapat login, memiliki konteks organisasi, dan mengakses halaman sesuai hak akses.
+
+## PHASE 2 — Enterprise Data Foundation
+
+Checklist:
+
+- [ ] Data source registry.
+- [ ] Connector registry.
+- [ ] Import engine.
+- [ ] Staging layer.
+- [ ] Validation.
+- [ ] Mapping.
+- [ ] Transformation.
+- [ ] Deduplication.
+- [ ] Reconciliation.
+- [ ] Data quality.
+- [ ] Data catalog.
+- [ ] Data lineage.
+- [ ] Error management.
+
+Acceptance:
+
+Data dapat diterima, divalidasi, dipetakan, dan ditelusuri ke sumbernya.
+
+## PHASE 3 — Master Data & Ontology Engine
+
+Checklist:
+
+- [ ] Organization master.
+- [ ] Company hierarchy.
+- [ ] Department.
+- [ ] Cost center.
+- [ ] Profit center.
+- [ ] Currency.
+- [ ] Fiscal calendar.
+- [ ] COA.
+- [ ] Object type registry.
+- [ ] Property registry.
+- [ ] Relationship registry.
+- [ ] Action registry.
+- [ ] Ontology versioning.
+- [ ] Object explorer.
+
+Acceptance:
+
+Objek enterprise dapat dibuat, dilihat, dihubungkan, dan dikendalikan.
+
+## PHASE 4 — Relationship Graph
+
+Checklist:
+
+- [ ] Relationship model.
+- [ ] Relationship validation.
+- [ ] Graph query.
+- [ ] Upstream exploration.
+- [ ] Downstream exploration.
+- [ ] Multi-hop traversal.
+- [ ] Graph visualization.
+- [ ] Object detail integration.
+- [ ] Relationship history.
+
+Acceptance:
+
+Pengguna dapat menelusuri hubungan objek lintas domain.
+
+## PHASE 5 — Business Logic & Calculation Engine
+
+Checklist:
+
+- [ ] Rule registry.
+- [ ] Formula registry.
+- [ ] Rule versioning.
+- [ ] Formula versioning.
+- [ ] Parameter management.
+- [ ] Execution service.
+- [ ] Validation service.
+- [ ] Calculation audit.
+- [ ] Simulation.
+- [ ] Test harness.
+
+Acceptance:
+
+Formula dan aturan dapat dieksekusi, diuji, dan ditelusuri.
+
+## PHASE 6 — Workflow & Action Engine
+
+Checklist:
+
+- [ ] Workflow template.
+- [ ] Approval matrix.
+- [ ] Sequential approval.
+- [ ] Parallel approval.
+- [ ] Conditional approval.
+- [ ] Task assignment.
+- [ ] SLA.
+- [ ] Escalation.
+- [ ] Notification.
+- [ ] Action registry.
+- [ ] Action evidence.
+- [ ] Action history.
+
+Acceptance:
+
+Proses bisnis dapat dijalankan melalui workflow yang memiliki otorisasi dan histori.
+
+## PHASE 7 — Financial Control Center
+
+Checklist:
+
+- [ ] COA.
+- [ ] Journal.
+- [ ] GL.
+- [ ] AP.
+- [ ] AR.
+- [ ] Bank accounting.
+- [ ] Intercompany.
+- [ ] Closing.
+- [ ] Consolidation.
+- [ ] Financial reporting.
+- [ ] Reconciliation.
+- [ ] Audit controls.
+
+Acceptance:
+
+Transaksi dan laporan keuangan berjalan dengan double-entry dan rekonsiliasi yang tervalidasi.
+
+## PHASE 8 — Cost Intelligence Center
+
+Checklist:
+
+- [ ] Cost master.
+- [ ] Cost classification.
+- [ ] Cost center.
+- [ ] Cost object.
+- [ ] Cost allocation.
+- [ ] ABC.
+- [ ] Product costing.
+- [ ] Service costing.
+- [ ] Variance analysis.
+- [ ] Profitability.
+- [ ] Cost forecasting.
+- [ ] Cost optimization.
+
+Acceptance:
+
+Biaya dapat ditelusuri ke sumber, cost object, dan driver yang relevan.
+
+## PHASE 9 — Budget Management Center
+
+Checklist:
+
+- [ ] Budget foundation.
+- [ ] Budget planning.
+- [ ] Budget versions.
+- [ ] Budget submission.
+- [ ] Budget approval.
+- [ ] Commitment control.
+- [ ] Actual integration.
+- [ ] BvA.
+- [ ] Forecasting.
+- [ ] Scenario.
+- [ ] Budget governance.
+
+Acceptance:
+
+Budget, commitment, obligation, actual, dan forecast dapat dibedakan dan direkonsiliasi.
+
+## PHASE 10 — Procurement Control Center
+
+Checklist:
+
+- [ ] Procurement master.
+- [ ] PR.
+- [ ] Supplier.
+- [ ] Sourcing.
+- [ ] RFQ/RFP.
+- [ ] Contract.
+- [ ] PO.
+- [ ] Goods receipt.
+- [ ] Invoice matching.
+- [ ] Spend analytics.
+- [ ] Supplier risk.
+- [ ] Procurement audit.
+
+Acceptance:
+
+Proses procure-to-pay dapat ditelusuri dari kebutuhan hingga pembayaran.
+
+## PHASE 11 — Fixed Asset Management Center
+
+Checklist:
+
+- [ ] Asset master.
+- [ ] Acquisition.
+- [ ] Capitalization.
+- [ ] CIP.
+- [ ] Component accounting.
+- [ ] Multiple books.
+- [ ] Depreciation.
+- [ ] Impairment.
+- [ ] Maintenance.
+- [ ] Transfer.
+- [ ] Physical verification.
+- [ ] Disposal.
+- [ ] Asset reconciliation.
+
+Acceptance:
+
+Siklus hidup aset dan jadwal depresiasi dapat dihitung, direkonsiliasi, dan diaudit.
+
+## PHASE 12 — Lease Accounting Center
+
+Checklist:
+
+- [ ] Lease master.
+- [ ] Contract intelligence.
+- [ ] Lease identification.
+- [ ] Lease term.
+- [ ] Discount rate.
+- [ ] Initial measurement.
+- [ ] Lease schedule.
+- [ ] Subsequent measurement.
+- [ ] Modification.
+- [ ] Reassessment.
+- [ ] Accounting journal.
+- [ ] Disclosure.
+- [ ] Lease reconciliation.
+
+Acceptance:
+
+Lease schedule, liability, ROU asset, jurnal, dan pengungkapan dapat ditelusuri ke kontrak.
+
+## PHASE 13 — Treasury & Liquidity Center
+
+Checklist:
+
+- [ ] Bank master.
+- [ ] Cash position.
+- [ ] Bank integration.
+- [ ] Bank reconciliation.
+- [ ] Cash management.
+- [ ] Payment workflow.
+- [ ] Cash forecast.
+- [ ] Working capital.
+- [ ] Debt management.
+- [ ] Investment management.
+- [ ] FX exposure.
+- [ ] Treasury risk.
+
+Acceptance:
+
+Posisi kas dan forecast dapat ditelusuri serta direkonsiliasi.
+
+## PHASE 14 — Tax Compliance Center
+
+Checklist:
+
+- [ ] Tax master.
+- [ ] Regulation registry.
+- [ ] Tax rule versioning.
+- [ ] Corporate income tax.
+- [ ] VAT.
+- [ ] Withholding tax.
+- [ ] Employee tax.
+- [ ] Fiscal reconciliation.
+- [ ] Deferred tax.
+- [ ] Tax return.
+- [ ] Tax payment.
+- [ ] Tax audit.
+- [ ] Tax reconciliation.
+
+Acceptance:
+
+Perhitungan dan pelaporan pajak mengikuti rule yang memiliki sumber dan tanggal efektif.
+
+## PHASE 15 — Enterprise Risk Center
+
+Checklist:
+
+- [ ] Risk framework.
+- [ ] Risk register.
+- [ ] Risk assessment.
+- [ ] Risk scoring.
+- [ ] Risk treatment.
+- [ ] Internal controls.
+- [ ] Control testing.
+- [ ] KRI.
+- [ ] Incident management.
+- [ ] Audit management.
+- [ ] BCP/DR.
+- [ ] Risk intelligence.
+
+Acceptance:
+
+Risiko dapat ditautkan ke proses, objek, kontrol, dan tindakan mitigasi.
+
+## PHASE 16 — Analytics & AI Intelligence
+
+Checklist:
+
+- [ ] KPI registry.
+- [ ] Analytics engine.
+- [ ] Data aggregation.
+- [ ] Forecasting.
+- [ ] Anomaly detection.
+- [ ] Root cause analysis.
+- [ ] AI provider abstraction.
+- [ ] Agent orchestration.
+- [ ] RAG.
+- [ ] Natural language query.
+- [ ] AI governance.
+- [ ] AI evaluation.
+
+Acceptance:
+
+AI dapat menjawab berdasarkan data yang memiliki otorisasi dan sumber yang jelas.
+
+## PHASE 17 — Executive Intelligence Center
+
+Checklist:
+
+- [ ] Executive overview.
+- [ ] Group intelligence.
+- [ ] Financial intelligence.
+- [ ] Cost intelligence.
+- [ ] Budget intelligence.
+- [ ] Procurement intelligence.
+- [ ] Asset intelligence.
+- [ ] Lease intelligence.
+- [ ] Treasury intelligence.
+- [ ] Tax intelligence.
+- [ ] Risk intelligence.
+- [ ] Strategic intelligence.
+- [ ] Predictive intelligence.
+- [ ] Scenario simulator.
+- [ ] Decision register.
+- [ ] Action management.
+- [ ] Executive analyst.
+- [ ] Executive reporting.
+
+Acceptance:
+
+Manajemen dapat menelusuri kondisi, dampak, risiko, skenario, keputusan, dan hasil tindakan dari satu workspace.
+
+## PHASE 18 — Enterprise Hardening & Production
+
+Checklist:
+
+- [ ] Full regression test.
+- [ ] Security test.
+- [ ] Penetration test.
+- [ ] Load test.
+- [ ] Performance optimization.
+- [ ] Backup test.
+- [ ] Restore test.
+- [ ] Disaster recovery.
+- [ ] Monitoring.
+- [ ] Alerting.
+- [ ] API documentation.
+- [ ] User documentation.
+- [ ] Admin documentation.
+- [ ] Deployment automation.
+- [ ] Production configuration.
+- [ ] User acceptance test.
+- [ ] Final audit.
+
+Acceptance:
+
+Sistem siap dipakai dalam lingkungan produksi sesuai target reliability, security, dan kapasitas yang sudah ditetapkan.
+
+---
+
+# BAGIAN XVI — TESTING DAN VALIDATION FRAMEWORK
+
+# 31. TESTING STRATEGY
+
+Setiap modul wajib melalui jenis pengujian berikut.
+
+## 31.1 Unit Testing
+
+Menguji:
+
+- Formula.
+- Business rule.
+- Validation.
+- Permission.
+- State transition.
+- Mapping.
+- Data transformation.
+
+## 31.2 Integration Testing
+
+Menguji:
+
+- API ke database.
+- Frontend ke backend.
+- Domain ke domain.
+- Workflow ke approval.
+- Calculation ke posting.
+- Integration connector.
+- Authentication ke authorization.
+
+## 31.3 End-to-End Testing
+
+Menguji proses nyata:
+
+- Procure-to-Pay.
+- Record-to-Report.
+- Budget-to-Performance.
+- Asset Lifecycle.
+- Lease Lifecycle.
+- Tax Compliance.
+- Risk-to-Action.
+- Executive Decision Workflow.
+
+## 31.4 Financial & Accounting Testing
+
+Wajib menguji:
+
+- Debit = Credit.
+- Account mapping.
+- Period closing.
+- Journal reversal.
+- Multi-currency.
+- Exchange difference.
+- Consolidation.
+- Depreciation.
+- Lease schedule.
+- Tax reconciliation.
+- AP/AR reconciliation.
+- Cash reconciliation.
+
+## 31.5 Security Testing
+
+Wajib menguji:
+
+- Unauthorized access.
+- Cross-company access.
+- Cross-tenant access.
+- RLS bypass.
+- Privilege escalation.
+- Broken access control.
+- Insecure API.
+- Data leakage.
+- Session handling.
+- Secrets exposure.
+
+## 31.6 Performance Testing
+
+Uji:
+
+- Large dataset.
+- Concurrent users.
+- Heavy analytics.
+- Batch import.
+- Background jobs.
+- Complex graph query.
+- Dashboard load.
+- Report generation.
+
+---
+
+# BAGIAN XVII — ACCEPTANCE CRITERIA
+
+# 32. GLOBAL ACCEPTANCE CRITERIA
+
+Sistem dianggap berhasil apabila:
+
+1. Sepuluh enterprise centers tersedia.
+2. Sembilan domain operasional menggunakan fondasi data yang sama.
+3. Object ontology dapat dikelola.
+4. Relationship graph dapat menampilkan hubungan lintas domain.
+5. Business rules dapat dijalankan dan diuji.
+6. Calculation engine mempunyai formula dan versioning.
+7. Workflow memiliki approval dan audit trail.
+8. Data lineage tersedia untuk data penting.
+9. Hak akses diterapkan pada backend dan database.
+10. Financial posting memiliki validasi.
+11. Budget dapat mengendalikan commitment.
+12. Procurement terhubung dengan budget dan AP.
+13. Asset memiliki lifecycle dan depreciation.
+14. Lease memiliki schedule dan accounting.
+15. Treasury mempunyai cash position dan forecast.
+16. Tax memiliki rule versioning.
+17. Risk memiliki control dan mitigation tracking.
+18. EIC dapat menghubungkan seluruh domain.
+19. AI menjawab berdasarkan data yang diotorisasi.
+20. Insight dapat ditelusuri ke sumber.
+21. Rekomendasi dapat dikonversi menjadi keputusan.
+22. Keputusan dapat dikonversi menjadi action plan.
+23. Hasil tindakan dapat diukur.
+24. Sistem mempunyai test suite yang berjalan.
+25. Sistem memiliki deployment dan recovery procedure.
+
+## 32.1 Feature Completion Definition
+
+Setiap fitur harus memiliki status:
+
+- Not Started.
+- In Design.
+- In Development.
+- Implemented.
+- In Testing.
+- Passed.
+- Blocked.
+- Deferred.
+- Production Ready.
+
+Fitur tidak boleh berstatus Passed hanya karena halaman UI sudah dibuat.
+
+Definisi selesai harus mencakup:
+
+- UI tersedia.
+- Backend berfungsi.
+- Database terhubung.
+- Data tersimpan dan dapat dibaca.
+- Validasi berfungsi.
+- Permission berfungsi.
+- Business logic benar.
+- Error handling tersedia.
+- Audit trail tersedia jika diperlukan.
+- Test berhasil.
+- Acceptance criteria terpenuhi.
+
+---
+
+# BAGIAN XVIII — DOKUMENTASI DAN DELIVERABLES
+
+# 33. WAJIB DIHASILKAN
+
+Tim pengembang harus menghasilkan:
+
+## 33.1 Product Documentation
+
+- Product Vision.
+- PRD.
+- User Persona.
+- User Journey.
+- Functional Requirements.
+- Non-Functional Requirements.
+- Use Case.
+- Acceptance Criteria.
+
+## 33.2 Technical Documentation
+
+- System Architecture.
+- Component Architecture.
+- Deployment Architecture.
+- Database Architecture.
+- ERD.
+- Data Dictionary.
+- Ontology Specification.
+- Relationship Specification.
+- API Specification.
+- Integration Specification.
+- Security Architecture.
+
+## 33.3 Business Documentation
+
+- Business Process Map.
+- Accounting Rules.
+- Cost Calculation Rules.
+- Budget Control Rules.
+- Procurement Rules.
+- Asset Accounting Rules.
+- Lease Accounting Rules.
+- Treasury Rules.
+- Tax Rules.
+- Risk Framework.
+- Approval Matrix.
+
+## 33.4 Implementation Documentation
+
+- Repository Map.
+- Development Plan.
+- Phase Checklist.
+- Migration Plan.
+- Test Plan.
+- UAT Script.
+- Deployment Guide.
+- Backup and Restore Guide.
+- User Manual.
+- Admin Manual.
+- Troubleshooting Guide.
+
+---
+
+# BAGIAN XIX — MASTER IMPLEMENTATION INSTRUCTIONS
+
+# 34. INSTRUKSI EKSEKUSI KEPADA AI CODING AGENT
+
+Gunakan seluruh spesifikasi di atas sebagai sumber kebutuhan produk.
+
+Namun, jangan langsung menulis seluruh sistem dalam satu kali implementasi.
+
+Ikuti instruksi berikut.
+
+## 34.1 Audit Sebelum Coding
+
+Jika repository sudah tersedia:
+
+1. Periksa seluruh struktur proyek.
+2. Identifikasi framework dan versi.
+3. Identifikasi database.
+4. Identifikasi routing.
+5. Identifikasi API.
+6. Identifikasi authentication.
+7. Identifikasi authorization.
+8. Identifikasi modul yang sudah tersedia.
+9. Identifikasi implementasi yang belum lengkap.
+10. Identifikasi error.
+11. Identifikasi konfigurasi deployment.
+12. Buat gap analysis terhadap PRD.
+
+Jangan mengganti framework atau database tanpa alasan teknis yang kuat.
+
+## 34.2 Implementation Mapping
+
+Buat tabel:
+
+| Requirement ID | Domain | Module | Submodule | Database | API | UI | Test | Status |
+|---|---|---|---|---|---|---|---|---|
+
+Setiap requirement harus memiliki ID unik.
+
+Contoh:
+
+- EIOS-PLT-001.
+- EIOS-DATA-001.
+- EIOS-ONT-001.
+- EIOS-FIN-001.
+- EIOS-COST-001.
+- EIOS-BUD-001.
+- EIOS-PROC-001.
+- EIOS-ASSET-001.
+- EIOS-LEASE-001.
+- EIOS-TREAS-001.
+- EIOS-TAX-001.
+- EIOS-RISK-001.
+- EIOS-EXEC-001.
+
+Gunakan Requirement Traceability Matrix untuk memastikan tidak ada kebutuhan yang terlewat.
+
+## 34.3 Build in Vertical Slices
+
+Jangan hanya menyelesaikan seluruh frontend dahulu atau seluruh backend dahulu.
+
+Selesaikan fitur melalui vertical slice:
+
+```text
+Business Requirement
+      ↓
+Database
+      ↓
+Backend
+      ↓
+Business Logic
+      ↓
+Authorization
+      ↓
+Frontend
+      ↓
+Audit
+      ↓
+Testing
+      ↓
+Acceptance
+```
+
+## 34.4 No Fake Functionality
+
+Dilarang:
+
+- Membuat tombol yang tidak berfungsi.
+- Membuat chart dengan angka dummy tanpa label.
+- Membuat form yang tidak menyimpan data.
+- Membuat approval yang hanya mengubah tampilan.
+- Membuat AI yang menjawab dengan angka karangan.
+- Membuat API palsu.
+- Membuat data yang tidak berasal dari database tanpa penjelasan.
+- Menampilkan status sukses sebelum operasi benar-benar berhasil.
+
+Jika data belum tersedia, tampilkan empty state yang jelas.
+
+Jika fitur belum tersedia, tampilkan status belum diimplementasikan.
+
+Jika menggunakan dummy data untuk development, tandai sebagai dummy dan jangan campurkan dengan data produksi.
+
+## 34.5 Database Migration Safety
+
+Setiap perubahan schema harus:
+
+1. Memiliki migration.
+2. Memiliki rollback plan jika memungkinkan.
+3. Mempertimbangkan existing data.
+4. Mempertimbangkan foreign key.
+5. Mempertimbangkan RLS.
+6. Diuji pada environment non-production.
+7. Didokumentasikan.
+
+Jangan menghapus tabel atau kolom produksi tanpa impact analysis dan backup.
+
+## 34.6 Financial Calculation Safety
+
+Semua calculation engine harus:
+
+- Menggunakan decimal precision.
+- Memiliki rounding rule.
+- Memiliki effective date.
+- Memiliki formula version.
+- Memiliki test case.
+- Memiliki audit log.
+- Memiliki reconciliation.
+- Memiliki exception handling.
+
+Jangan menggunakan floating point biasa sebagai dasar penyimpanan nilai uang jika presisi finansial dapat terpengaruh.
+
+## 34.7 Security Safety
+
+- Jangan mengekspos service role key ke frontend.
+- Jangan mengandalkan frontend untuk authorization.
+- Terapkan RLS untuk tabel yang membutuhkan isolasi.
+- Validasi company scope pada backend.
+- Gunakan server-side permission checks.
+- Simpan secrets pada environment yang aman.
+- Jangan menulis credential ke source code.
+- Audit seluruh endpoint yang mengubah data.
+
+## 34.8 Development Reporting
+
+Setelah setiap fase, hasilkan laporan:
+
+```text
+PHASE:
+PHASE OBJECTIVE:
+IMPLEMENTED FEATURES:
+DATABASE CHANGES:
+API CHANGES:
+UI CHANGES:
+BUSINESS RULES:
+SECURITY CHANGES:
+TESTS EXECUTED:
+TEST RESULTS:
+KNOWN ISSUES:
+BLOCKERS:
+TECHNICAL DEBT:
+DOCUMENTATION UPDATED:
+ACCEPTANCE CRITERIA:
+COMPLETION STATUS:
+NEXT PHASE:
+```
+
+## 34.9 Phase Gate
+
+Jangan lanjut ke fase berikutnya sebelum:
+
+- Requirement fase selesai dipetakan.
+- Fitur utama telah diimplementasikan.
+- Database migration berhasil.
+- API berfungsi.
+- UI terhubung.
+- Permission diuji.
+- Test berhasil.
+- Known issues didokumentasikan.
+- Acceptance criteria terpenuhi.
+
+Jika terdapat blocker, laporkan secara eksplisit. Jangan mengklaim fase selesai.
+
+## 34.10 Final Instruction
+
+Bangun Enterprise Intelligence OS sebagai platform enterprise yang:
+
+1. Terintegrasi secara arsitektural.
+2. Memiliki data foundation yang konsisten.
+3. Menggunakan ontology sebagai model bisnis.
+4. Memiliki relationship graph lintas domain.
+5. Memiliki business logic dan calculation engine.
+6. Memiliki workflow dan action engine.
+7. Memiliki sembilan operational centers.
+8. Memiliki Executive Intelligence Center.
+9. Memiliki AI multi-agent yang terkontrol.
+10. Memiliki auditability dan governance.
+11. Memiliki security yang kuat.
+12. Memiliki dokumentasi teknis dan bisnis.
+13. Memiliki pengujian yang dapat dibuktikan.
+14. Dapat dikembangkan secara bertahap.
+15. Dapat ditingkatkan kapasitasnya seiring pertumbuhan perusahaan.
+
+**Prioritaskan integritas arsitektur, akurasi perhitungan, kualitas data, traceability, keamanan, dan kemampuan operasional dibandingkan sekadar banyaknya halaman atau fitur yang terlihat.**
+
+---
+
+# BAGIAN XX — FINAL PRODUCT DEFINITION
+
+## 35. DEFINISI PRODUK AKHIR
+
+Enterprise Intelligence OS harus menjadi satu ekosistem yang mempunyai tiga lapisan utama.
+
+### Layer 1 — Enterprise Operations
+
+Menjalankan dan mengendalikan aktivitas perusahaan melalui:
+
+1. Financial Control Center.
+2. Cost Intelligence Center.
+3. Budget Management Center.
+4. Procurement Control Center.
+5. Fixed Asset Management Center.
+6. Lease Accounting Center.
+7. Treasury & Liquidity Center.
+8. Tax Compliance Center.
+9. Enterprise Risk Center.
+
+### Layer 2 — Enterprise Intelligence Platform
+
+Menghubungkan seluruh aktivitas melalui:
+
+- Enterprise Data Foundation.
+- Master Data Management.
+- Ontology Engine.
+- Relationship Graph.
+- Business Logic Engine.
+- Calculation Engine.
+- Workflow Engine.
+- Action Engine.
+- Analytics Engine.
+- AI Platform.
+- Security & Governance.
+
+### Layer 3 — Enterprise Decision Intelligence
+
+Menggunakan Executive Intelligence Center untuk:
+
+- Memahami kondisi enterprise.
+- Mengidentifikasi perubahan.
+- Menemukan hubungan antarperistiwa.
+- Menganalisis akar masalah.
+- Mengukur dampak.
+- Memprediksi kondisi.
+- Membandingkan skenario.
+- Menyusun rekomendasi.
+- Mendukung keputusan.
+- Memantau implementasi.
+- Mengevaluasi hasil keputusan.
+
+## 36. FILOSOFI AKHIR
+
+Sistem harus beroperasi dengan prinsip:
+
+**One Enterprise — One Data Foundation — One Ontology — Connected Business Processes — Trusted Calculations — Governed Intelligence — Measurable Decisions.**
+
+Sembilan pusat operasional bertugas menjalankan, mencatat, dan mengendalikan aktivitas perusahaan.
+
+Enterprise Intelligence Platform bertugas menghubungkan seluruh data, objek, aturan, dan proses.
+
+Executive Intelligence Center bertugas mengubah keterhubungan tersebut menjadi pemahaman, analisis, simulasi, rekomendasi, dan keputusan yang dapat dipantau hasilnya.
+
+Dengan demikian, EIOS bukan sekadar financial dashboard, accounting software, ERP, data warehouse, atau AI chatbot. EIOS adalah platform enterprise terpadu yang menggabungkan pengelolaan aktivitas bisnis, pengendalian keuangan, integrasi data, analisis lintas domain, dan decision intelligence dalam satu ekosistem.
+
+**END OF MASTER PRD PROMPT**

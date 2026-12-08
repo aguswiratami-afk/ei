@@ -1,0 +1,6 @@
+{
+  "name": "Enterprise Intelligence OS",
+  "description": "Foundry-inspired Enterprise Data, Ontology, Financial Control & Executive Intelligence Platform connecting 10 enterprise centers with deterministic calculations and AI analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
