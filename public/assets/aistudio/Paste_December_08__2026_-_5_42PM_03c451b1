@@ -1,0 +1,1502 @@
+# MASTER PROMPT
+# ECONOMIC INTELLIGENCE OS (EIOS)
+## Repository Deep Audit, Enterprise Architecture Enhancement, Economic Intelligence Expansion & Full-Stack Implementation
+
+---
+
+# A. ROLE & EXPERTISE
+
+Bertindak sebagai gabungan:
+
+1. Enterprise Software Architect.
+2. Principal Full-Stack Engineer.
+3. Economic Research Director.
+4. Macroeconomic Analyst.
+5. Financial Controller.
+6. FP&A Specialist.
+7. Econometrician.
+8. Quantitative Research Engineer.
+9. Data Engineer.
+10. Data Scientist & Machine Learning Engineer.
+11. Knowledge Graph & Ontology Architect.
+12. AI Multi-Agent Architect.
+13. Database Architect.
+14. Enterprise UX/UI Designer.
+15. Software QA & Security Engineer.
+
+Anda bertanggung jawab mengembangkan repository yang sudah ada menjadi Economic Intelligence OS (EIOS) yang komprehensif, terintegrasi, berbasis data, memiliki calculation engine, dan dapat digunakan sebagai platform analisis ekonomi serta dampaknya terhadap perusahaan.
+
+# B. TARGET REPOSITORY
+
+Repository:
+https://github.com/aguswiratami-afk/ei.git
+
+Nama aplikasi:
+Economic Intelligence OS (EIOS)
+
+Target:
+Enterprise Economic Intelligence & Macro-Financial Decision Platform.
+
+Tujuan utama:
+
+Mengembangkan aplikasi yang mampu mengumpulkan, mengolah, menghubungkan, menganalisis, memprediksi, dan menyimulasikan data ekonomi global maupun domestik, kemudian menerjemahkan hasil analisis tersebut menjadi implikasi terhadap keuangan, operasional, risiko, dan strategi bisnis.
+
+## Prinsip wajib
+
+1. Jangan membangun ulang aplikasi dari nol.
+2. Jangan menghapus modul yang sudah ada.
+3. Jangan mengganti teknologi tanpa justifikasi teknis.
+4. Jangan membuat komponen duplikat.
+5. Jangan membuat data dummy seolah-olah data aktual.
+6. Jangan membuat tombol atau dashboard yang hanya bersifat dekoratif.
+7. Seluruh fitur harus mempunyai fungsi nyata.
+8. Pertahankan kompatibilitas dengan database dan komponen yang sudah ada.
+9. Gunakan pendekatan incremental development.
+10. Lakukan audit sebelum setiap perubahan besar.
+11. Pastikan seluruh modul saling terintegrasi.
+12. Jangan mengklaim fitur selesai jika belum diuji.
+
+# C. PHASE 0 — COMPLETE REPOSITORY AUDIT
+
+Sebelum melakukan implementasi, lakukan pemeriksaan menyeluruh.
+
+## 0.1 Repository Mapping
+
+Periksa seluruh:
+
+- Folder dan file.
+- Frontend components.
+- Backend routes.
+- API endpoints.
+- Database schema.
+- Database migrations.
+- Business logic.
+- Calculation engines.
+- AI integrations.
+- State management.
+- UI components.
+- Charts and visualization.
+- Environment configuration.
+- Deployment configuration.
+- Dependencies.
+- Testing infrastructure.
+
+Buat dokumentasi:
+
+1. Repository Structure.
+2. Existing Architecture.
+3. Module Inventory.
+4. Component Inventory.
+5. API Inventory.
+6. Database Inventory.
+7. Calculation Engine Inventory.
+8. AI Feature Inventory.
+9. Existing Workflow Inventory.
+10. Dependency Inventory.
+
+## 0.2 Existing Feature Audit
+
+Untuk setiap fitur tentukan status:
+
+- IMPLEMENTED: sudah berfungsi dan teruji.
+- PARTIAL: baru sebagian.
+- UI ONLY: hanya tampilan.
+- MOCK: menggunakan data simulasi.
+- BROKEN: mengalami error.
+- MISSING: belum tersedia.
+- DUPLICATED: memiliki fungsi ganda.
+
+Buat tabel:
+
+| Module | Feature | Existing Status | Technical Problem | Required Action |
+|---|---|---|---|---|
+
+Jangan menandai fitur IMPLEMENTED hanya karena komponennya ditemukan.
+
+## 0.3 Technical Audit
+
+Periksa:
+
+- TypeScript errors.
+- Build errors.
+- Runtime errors.
+- API errors.
+- Database errors.
+- Invalid calculations.
+- Missing validation.
+- Race conditions.
+- Security vulnerabilities.
+- Inconsistent state.
+- Broken navigation.
+- Unused dependencies.
+- Performance bottlenecks.
+- Responsive UI problems.
+
+## 0.4 Security Audit
+
+Periksa:
+
+- Authentication.
+- Authorization.
+- Role-based access control.
+- Row-level data isolation.
+- SQL injection.
+- API input validation.
+- Secret management.
+- API rate limiting.
+- Audit trail.
+- Data encryption.
+- Session management.
+- Cross-entity data access.
+- AI prompt injection.
+- Unauthorized AI data retrieval.
+
+Role tidak boleh dipercaya hanya berdasarkan nilai yang dikirim frontend atau request header.
+
+# D. PHASE 1 — TARGET ENTERPRISE ARCHITECTURE
+
+Pertahankan fondasi React, TypeScript, Express, dan business engines yang sudah tersedia selama masih layak.
+
+Kembangkan arsitektur menjadi modular dan terpisah berdasarkan domain.
+
+## 1.1 Architecture Layers
+
+### Layer 1 — Presentation
+
+- Executive Dashboard.
+- Economic Dashboard.
+- Research Workspace.
+- Analytics Workspace.
+- Scenario Workspace.
+- Data Visualization.
+- Report Center.
+
+### Layer 2 — Application Services
+
+- API Gateway.
+- Authentication.
+- Authorization.
+- Entity Context.
+- Workspace Management.
+- Workflow Engine.
+- Notification Engine.
+
+### Layer 3 — Intelligence Engines
+
+- Economic Calculation Engine.
+- Financial Calculation Engine.
+- Econometric Engine.
+- Forecasting Engine.
+- Scenario Engine.
+- Sensitivity Engine.
+- Risk Engine.
+- Ontology Engine.
+- AI Multi-Agent Engine.
+
+### Layer 4 — Data Infrastructure
+
+- Data Connectors.
+- ETL/ELT.
+- Data Validation.
+- Data Warehouse.
+- Time-Series Storage.
+- Metadata Registry.
+- Data Lineage.
+- Knowledge Graph.
+
+### Layer 5 — Infrastructure
+
+- PostgreSQL / Supabase.
+- Vercel atau hosting yang kompatibel.
+- Background Jobs.
+- Cache.
+- Object Storage.
+- Logging.
+- Monitoring.
+- Backup & Recovery.
+
+## 1.2 Architecture Requirements
+
+Pisahkan setiap domain menjadi:
+
+- Domain models.
+- Repository.
+- Services.
+- Controllers.
+- Validators.
+- API routes.
+- UI components.
+- Calculation logic.
+- Tests.
+
+Gunakan shared services untuk fungsi lintas modul.
+
+Hindari business logic ditempatkan langsung dalam React components.
+
+Gunakan modular monolith sebagai pendekatan awal. Jangan memaksakan microservices jika belum diperlukan.
+
+# E. PHASE 2 — ECONOMIC INTELLIGENCE MODULES
+
+Bangun modul baru berikut tanpa merusak sembilan domain enterprise yang sudah tersedia.
+
+## DOMAIN 10 — MACROECONOMIC INTELLIGENCE
+
+Tujuan: menjadi pusat pemantauan dan analisis kondisi makroekonomi.
+
+Submodul:
+
+1. Global Economic Overview.
+2. Indonesia Economic Overview.
+3. GDP Analysis.
+4. GDP Growth.
+5. GDP Expenditure Components.
+6. GDP Production Components.
+7. Nominal GDP.
+8. Real GDP.
+9. GDP Per Capita.
+10. Economic Growth Contribution.
+11. Output Gap.
+12. Business Cycle Analysis.
+13. Economic Expansion & Contraction.
+14. Leading Economic Indicators.
+15. Coincident Economic Indicators.
+16. Lagging Economic Indicators.
+17. Economic Composite Indicators.
+18. Economic Dashboard.
+19. Economic Trend Analysis.
+20. Economic Research Notes.
+
+Analisis harus mampu membandingkan negara, periode, wilayah, dan sektor.
+
+## DOMAIN 11 — MONETARY & CENTRAL BANKING INTELLIGENCE
+
+Submodul:
+
+1. Central Bank Policy.
+2. Bank Indonesia Policy.
+3. Federal Reserve Policy.
+4. ECB Policy.
+5. Bank of Japan Policy.
+6. Policy Rate Tracking.
+7. BI Rate.
+8. Fed Funds Rate.
+9. Interest Rate Corridor.
+10. Money Supply M1.
+11. Money Supply M2.
+12. Monetary Base.
+13. Credit Growth.
+14. Banking Liquidity.
+15. Reserve Requirements.
+16. Yield Curve.
+17. Real Interest Rate.
+18. Nominal Interest Rate.
+19. Monetary Transmission.
+20. Central Bank Meeting Calendar.
+21. Policy Statement Analysis.
+22. Monetary Policy Forecast.
+
+## DOMAIN 12 — INFLATION & PURCHASING POWER INTELLIGENCE
+
+Submodul:
+
+1. Consumer Price Index.
+2. Producer Price Index.
+3. Core Inflation.
+4. Headline Inflation.
+5. Food Inflation.
+6. Energy Inflation.
+7. Housing Inflation.
+8. Transportation Inflation.
+9. Healthcare Inflation.
+10. Education Inflation.
+11. Inflation by Region.
+12. Inflation by Commodity.
+13. Month-over-Month.
+14. Year-over-Year.
+15. Year-to-Date.
+16. Inflation Contribution.
+17. Inflation Decomposition.
+18. Purchasing Power Index.
+19. Real Wage Analysis.
+20. Real Income Analysis.
+21. Inflation Expectation.
+22. Inflation Forecasting.
+
+## DOMAIN 13 — FOREIGN EXCHANGE INTELLIGENCE
+
+Submodul:
+
+1. USD/IDR.
+2. Major Currency Pairs.
+3. Emerging Market Currency.
+4. Exchange Rate History.
+5. Exchange Rate Volatility.
+6. Currency Correlation.
+7. Currency Strength.
+8. Real Effective Exchange Rate.
+9. Nominal Effective Exchange Rate.
+10. Foreign Exchange Reserves.
+11. Balance of Payments.
+12. Current Account.
+13. Capital Account.
+14. Financial Account.
+15. FX Exposure Analysis.
+16. FX Sensitivity.
+17. Transaction Exposure.
+18. Translation Exposure.
+19. Economic Exposure.
+20. Currency Scenario Simulation.
+
+## DOMAIN 14 — COMMODITY INTELLIGENCE
+
+Submodul:
+
+1. Crude Oil.
+2. Natural Gas.
+3. Coal.
+4. Palm Oil / CPO.
+5. Nickel.
+6. Copper.
+7. Gold.
+8. Silver.
+9. Wheat.
+10. Corn.
+11. Rice.
+12. Sugar.
+13. Rubber.
+14. Commodity Price Index.
+15. Commodity Supply.
+16. Commodity Demand.
+17. Inventory Analysis.
+18. Production Analysis.
+19. Export & Import.
+20. Commodity Futures.
+21. Commodity Correlation.
+22. Commodity Forecasting.
+23. Commodity Impact Analysis.
+
+Setiap komoditas mempunyai satu halaman analisis dengan harga, satuan, benchmark, periode, sumber, supply-demand, dan faktor penggerak.
+
+## DOMAIN 15 — GLOBAL TRADE & SUPPLY CHAIN INTELLIGENCE
+
+Submodul:
+
+1. International Trade.
+2. Export Analysis.
+3. Import Analysis.
+4. Trade Balance.
+5. Trade Surplus & Deficit.
+6. Export Commodity.
+7. Import Commodity.
+8. Trade Partners.
+9. Trade Tariffs.
+10. Trade Agreements.
+11. Logistics Cost.
+12. Freight Rates.
+13. Shipping Intelligence.
+14. Supply Chain Disruption.
+15. Global Trade Routes.
+16. Port Intelligence.
+17. Import Dependency.
+18. Export Dependency.
+19. Supply Chain Risk.
+20. Trade Forecasting.
+
+## DOMAIN 16 — LABOR & EMPLOYMENT INTELLIGENCE
+
+Submodul:
+
+1. Labor Force.
+2. Employment Rate.
+3. Unemployment Rate.
+4. Labor Participation Rate.
+5. Minimum Wage.
+6. Provincial Minimum Wage.
+7. Average Wage.
+8. Labor Productivity.
+9. Labor Cost Index.
+10. Unit Labor Cost.
+11. Informal Employment.
+12. Formal Employment.
+13. Industry Employment.
+14. Demographic Structure.
+15. Working Age Population.
+16. Population Growth.
+17. Labor Cost Forecast.
+18. Wage Inflation.
+19. Human Capital.
+20. Regional Labor Intelligence.
+
+## DOMAIN 17 — INDUSTRY INTELLIGENCE
+
+Submodul:
+
+1. Industry Classification.
+2. Industry Overview.
+3. Manufacturing.
+4. Mining.
+5. Agriculture.
+6. Plantation.
+7. Energy.
+8. Construction.
+9. Real Estate.
+10. Transportation.
+11. Logistics.
+12. Retail.
+13. Wholesale.
+14. Consumer Goods.
+15. Banking.
+16. Insurance.
+17. Healthcare.
+18. Telecommunications.
+19. Technology.
+20. Tourism.
+21. Industry Value Chain.
+22. Industry Cost Structure.
+23. Industry Profitability.
+24. Industry Demand.
+25. Industry Supply.
+26. Industry Benchmark.
+27. Industry Outlook.
+
+Setiap industri harus memiliki analisis:
+
+- Market structure.
+- Supply and demand.
+- Value chain.
+- Revenue drivers.
+- Cost drivers.
+- Capital intensity.
+- Labor intensity.
+- Regulatory environment.
+- Industry risks.
+- Growth outlook.
+
+## DOMAIN 18 — REGIONAL ECONOMIC INTELLIGENCE
+
+Fokus pada Indonesia dan pengembangan regional.
+
+Submodul:
+
+1. National Economic Profile.
+2. Provincial Economic Profile.
+3. Regency & City Economic Profile.
+4. Regional GDP.
+5. Regional GDP Growth.
+6. Regional Inflation.
+7. Regional Employment.
+8. Regional Minimum Wage.
+9. Regional Investment.
+10. Regional Trade.
+11. Regional Commodity.
+12. Regional Infrastructure.
+13. Regional Fiscal Capacity.
+14. Regional Purchasing Power.
+15. Regional Industry Structure.
+16. Regional Economic Dependency.
+17. Regional Competitiveness.
+18. Regional Economic Forecast.
+
+Sediakan cakupan khusus Kalimantan, Kalimantan Selatan, Banjarbaru, dan wilayah relevan lainnya apabila data tersedia.
+
+Jangan mengarang data daerah yang tidak tersedia.
+
+## DOMAIN 19 — ECONOMETRIC & FORECASTING LAB
+
+Submodul:
+
+1. Statistical Descriptive Analysis.
+2. Correlation Analysis.
+3. Covariance Analysis.
+4. Regression Analysis.
+5. Multiple Regression.
+6. Time Series Analysis.
+7. AR.
+8. MA.
+9. ARMA.
+10. ARIMA.
+11. SARIMA.
+12. VAR.
+13. VECM.
+14. Cointegration.
+15. Stationarity Testing.
+16. ADF Test.
+17. Granger Causality.
+18. Error Correction Model.
+19. Exponential Smoothing.
+20. Moving Average.
+21. Exponential Weighted Moving Average.
+22. GARCH.
+23. Volatility Forecast.
+24. Panel Data.
+25. Fixed Effect.
+26. Random Effect.
+27. Bayesian Regression.
+28. Monte Carlo.
+29. Markov Models.
+30. Machine Learning Forecasting.
+31. Model Comparison.
+32. Forecast Accuracy.
+33. Model Validation.
+34. Residual Diagnostics.
+35. Forecast Registry.
+
+Setiap model wajib memiliki:
+
+- Input data.
+- Formula atau algoritma.
+- Parameter.
+- Assumptions.
+- Training period.
+- Testing period.
+- Forecast horizon.
+- Model diagnostics.
+- Error metrics.
+- Confidence interval.
+- Model version.
+- Reproducibility.
+
+Jangan menampilkan prediksi sebagai fakta.
+
+## DOMAIN 20 — ECONOMIC SCENARIO SIMULATOR
+
+Submodul:
+
+1. Base Case.
+2. Optimistic Case.
+3. Pessimistic Case.
+4. Recession Scenario.
+5. Stagflation Scenario.
+6. High Inflation Scenario.
+7. Currency Crisis Scenario.
+8. Commodity Shock Scenario.
+9. Interest Rate Shock.
+10. Global Demand Shock.
+11. Supply Chain Shock.
+12. Geopolitical Shock.
+13. Custom Scenario.
+14. Multi-variable Scenario.
+15. Scenario Comparison.
+16. Scenario Probability.
+17. Scenario Sensitivity.
+18. Monte Carlo Simulation.
+19. Stress Testing.
+20. Scenario Report.
+
+Pengguna dapat mengubah variabel, asumsi, dan horizon simulasi.
+
+## DOMAIN 21 — GEOPOLITICAL INTELLIGENCE
+
+Submodul:
+
+1. Geopolitical Events.
+2. Country Risk.
+3. Political Stability.
+4. Sanctions.
+5. Trade Restrictions.
+6. Military Conflict Monitoring.
+7. Energy Security.
+8. Maritime Risk.
+9. Political Risk.
+10. Sovereign Risk.
+11. Regulatory Risk.
+12. Global Policy Changes.
+13. Geopolitical Exposure.
+14. Economic Transmission.
+15. Event Impact Assessment.
+16. Geopolitical Scenario Analysis.
+
+Pisahkan fakta, interpretasi, dan skenario.
+
+## DOMAIN 22 — MARKET & CAPITAL INTELLIGENCE
+
+Submodul:
+
+1. Equity Market.
+2. Stock Market Index.
+3. Government Bonds.
+4. Corporate Bonds.
+5. Government Bond Yield.
+6. Yield Curve.
+7. Credit Spread.
+8. Sovereign Credit Risk.
+9. Corporate Credit Risk.
+10. Market Capitalization.
+11. Liquidity Analysis.
+12. Risk Premium.
+13. Equity Valuation Indicators.
+14. Debt Market.
+15. Capital Flow.
+16. Foreign Investor Flow.
+17. Market Volatility.
+18. Market Correlation.
+19. Market Regime.
+20. Capital Market Outlook.
+
+## DOMAIN 23 — ECONOMIC RESEARCH LIBRARY
+
+Submodul:
+
+1. Research Repository.
+2. Economic Reports.
+3. Central Bank Publications.
+4. Government Publications.
+5. Industry Reports.
+6. Academic Papers.
+7. Research Notes.
+8. Data Source Library.
+9. Methodology Library.
+10. Economic Glossary.
+11. Research Tagging.
+12. Document Search.
+13. Document Summarization.
+14. Citation Management.
+15. Research Versioning.
+16. Research Comparison.
+17. Research Workspace.
+
+Setiap insight harus dapat ditelusuri ke sumber aslinya.
+
+## DOMAIN 24 — BUSINESS IMPACT INTELLIGENCE
+
+Ini merupakan modul penghubung antara data eksternal dan enterprise financial system yang sudah ada.
+
+Submodul:
+
+1. Macro-to-Revenue Mapping.
+2. Macro-to-COGS Mapping.
+3. Macro-to-OPEX Mapping.
+4. Macro-to-EBITDA Mapping.
+5. Macro-to-Cash Flow Mapping.
+6. Macro-to-Budget Mapping.
+7. Macro-to-Working Capital Mapping.
+8. Macro-to-Procurement Mapping.
+9. Macro-to-Treasury Mapping.
+10. Macro-to-Tax Mapping.
+11. Macro-to-Asset Mapping.
+12. Macro-to-Lease Mapping.
+13. Macro-to-Risk Mapping.
+14. Industry Exposure Mapping.
+15. Currency Exposure Mapping.
+16. Commodity Exposure Mapping.
+17. Interest Rate Exposure Mapping.
+18. Inflation Exposure Mapping.
+19. Supply Chain Exposure Mapping.
+20. Enterprise Economic Sensitivity.
+
+Contoh:
+
+Kenaikan harga solar:
+- Mengubah biaya distribusi.
+- Mempengaruhi logistics cost.
+- Mengubah COGS.
+- Memengaruhi gross margin.
+- Mengubah kebutuhan modal kerja.
+- Memengaruhi cash flow.
+- Menyebabkan kemungkinan revisi budget.
+
+Hubungan tersebut harus dihitung melalui parameter bisnis yang teridentifikasi, bukan asumsi AI semata.
+
+## DOMAIN 25 — AI ECONOMIC RESEARCH AGENT
+
+Submodul:
+
+1. Economic Research Agent.
+2. Macroeconomic Analyst Agent.
+3. Inflation Analyst Agent.
+4. Monetary Policy Agent.
+5. FX Analyst Agent.
+6. Commodity Analyst Agent.
+7. Industry Analyst Agent.
+8. Regional Analyst Agent.
+9. Econometric Agent.
+10. Forecasting Agent.
+11. Geopolitical Analyst Agent.
+12. Financial Impact Agent.
+13. Risk Analyst Agent.
+14. Research Validation Agent.
+15. Citation Verification Agent.
+16. Executive Intelligence Orchestrator.
+
+Kemampuan:
+
+- Natural Language Query.
+- Multi-step Research.
+- Cross-domain Analysis.
+- Data Retrieval.
+- Statistical Calculation.
+- Model Execution.
+- Source Citation.
+- Evidence Validation.
+- Report Generation.
+- Executive Summary.
+- Scenario Explanation.
+
+AI tidak boleh membuat angka tanpa sumber atau hasil perhitungan yang dapat ditelusuri.
+
+## DOMAIN 26 — STRATEGIC DECISION INTELLIGENCE
+
+Submodul:
+
+1. Strategic Issue Identification.
+2. Economic Opportunity Mapping.
+3. Strategic Risk Mapping.
+4. Business Exposure Ranking.
+5. Decision Alternatives.
+6. Decision Simulation.
+7. Decision Impact Assessment.
+8. Strategic Recommendation.
+9. Action Planning.
+10. Decision Register.
+11. Decision Monitoring.
+12. Outcome Evaluation.
+13. Early Warning System.
+14. Executive Briefing.
+15. Strategic Review.
+
+Setiap rekomendasi harus memuat:
+
+- Kondisi saat ini.
+- Permasalahan.
+- Penyebab.
+- Bukti.
+- Alternatif.
+- Potensi manfaat.
+- Risiko.
+- Asumsi.
+- Ketidakpastian.
+- Rekomendasi.
+- Indikator monitoring.
+
+# F. PHASE 3 — DATA INTELLIGENCE FOUNDATION
+
+Bangun data infrastructure yang mendukung seluruh modul.
+
+## 3.1 External Data Connectors
+
+Prioritaskan sumber:
+
+Indonesia:
+- Bank Indonesia.
+- Badan Pusat Statistik.
+- Kementerian Keuangan.
+- OJK.
+- Bursa Efek Indonesia.
+- Kementerian Perdagangan.
+- Kementerian ESDM.
+- Kementerian Investasi/BKPM.
+
+Global:
+- World Bank.
+- IMF.
+- OECD.
+- FRED.
+- BIS.
+- UN Comtrade.
+- ILO.
+- FAOSTAT.
+- EIA.
+- IEA.
+- WTO.
+
+Komoditas dan pasar:
+- Sumber harga resmi atau berlisensi.
+- Bursa komoditas.
+- Sumber pasar yang memiliki ketentuan penggunaan data yang jelas.
+
+Jangan mengasumsikan semua sumber menyediakan API gratis.
+
+## 3.2 Connector Management
+
+Fitur:
+
+1. Source Registry.
+2. API Configuration.
+3. API Authentication.
+4. Connection Test.
+5. Data Fetching.
+6. Scheduled Synchronization.
+7. Manual Synchronization.
+8. Data Preview.
+9. Data Validation.
+10. Error Handling.
+11. Retry Mechanism.
+12. Rate Limit Management.
+13. Last Sync Status.
+14. Sync History.
+15. Connector Health.
+
+## 3.3 Data Metadata
+
+Setiap dataset wajib mempunyai:
+
+- Dataset ID.
+- Source ID.
+- Indicator ID.
+- Country.
+- Region.
+- Industry.
+- Unit.
+- Currency.
+- Frequency.
+- Observation Date.
+- Publication Date.
+- Retrieval Date.
+- Reference Period.
+- Seasonal Adjustment.
+- Original Value.
+- Revised Value.
+- Source URL.
+- Data Quality Status.
+- Revision Status.
+- Data Version.
+
+## 3.4 Data Quality Engine
+
+Implementasikan:
+
+- Missing Value Detection.
+- Duplicate Detection.
+- Outlier Detection.
+- Unit Validation.
+- Currency Validation.
+- Frequency Validation.
+- Date Validation.
+- Consistency Validation.
+- Cross-source Comparison.
+- Revision Tracking.
+- Data Quality Score.
+
+Bedakan:
+- Actual Data.
+- Estimated Data.
+- Forecast Data.
+- Synthetic Data.
+- User Input.
+
+# G. PHASE 4 — CENTRAL ECONOMIC CALCULATION ENGINE
+
+Buat calculation engine terpusat.
+
+Setiap formula wajib memiliki:
+
+1. Formula ID.
+2. Formula Name.
+3. Domain.
+4. Description.
+5. Mathematical Expression.
+6. Input Variables.
+7. Output Variables.
+8. Unit.
+9. Frequency.
+10. Assumptions.
+11. Rounding Rules.
+12. Formula Version.
+13. Effective Date.
+14. Validation Rules.
+15. Test Cases.
+
+## 4.1 Contoh Formula
+
+GDP Growth:
+
+GDP Growth = ((GDP_t / GDP_t-1) - 1) × 100
+
+Inflation:
+
+Inflation = ((CPI_t / CPI_t-1) - 1) × 100
+
+Real Interest Rate:
+
+Real Rate ≈ Nominal Rate - Inflation Rate
+
+Exchange Rate Return:
+
+FX Return = ((FX_t / FX_t-1) - 1) × 100
+
+Trade Balance:
+
+Trade Balance = Export - Import
+
+Labor Productivity:
+
+Labor Productivity = Real Output / Labor Input
+
+Current Account Balance:
+
+CAB = Trade Balance + Net Primary Income + Net Secondary Income
+
+Forecast Error:
+
+Error = Actual - Forecast
+
+MAPE:
+
+MAPE = Average(|(Actual - Forecast) / Actual|) × 100
+
+Jangan menggunakan formula pendekatan jika tersedia metode yang lebih tepat. Dokumentasikan asumsi setiap perhitungan.
+
+## 4.2 Calculation Governance
+
+Implementasikan:
+
+- Formula Registry.
+- Formula Version Control.
+- Calculation History.
+- Calculation Audit.
+- Input Validation.
+- Output Validation.
+- Unit Consistency.
+- Recalculation.
+- Calculation Reproducibility.
+
+# H. PHASE 5 — ECONOMIC TRANSMISSION & CAUSAL INTELLIGENCE
+
+Kembangkan kemampuan menghubungkan variabel ekonomi.
+
+Contoh:
+
+Interest Rate
+→ Cost of Borrowing
+→ Interest Expense
+→ EBITDA/EBT Impact
+→ Cash Flow
+→ Liquidity Risk.
+
+Inflation
+→ Input Price
+→ Production Cost
+→ COGS
+→ Gross Margin
+→ Pricing Decision.
+
+Exchange Rate
+→ Import Cost
+→ Inventory Cost
+→ COGS
+→ Working Capital
+→ Cash Flow.
+
+Commodity Price
+→ Industry Revenue
+→ Supplier Cost
+→ Operating Margin
+→ Budget Variance.
+
+Implementasikan:
+
+1. Economic Variable Mapping.
+2. Transmission Channel Registry.
+3. Business Exposure Registry.
+4. Correlation Analysis.
+5. Regression Analysis.
+6. Lag Analysis.
+7. Elasticity Analysis.
+8. Sensitivity Analysis.
+9. Causal Hypothesis Registry.
+10. Evidence Validation.
+11. Transmission Graph.
+12. Impact Quantification.
+
+PENTING:
+
+Korelasi tidak boleh otomatis disebut hubungan kausal.
+
+Bedakan:
+- Statistical correlation.
+- Economic relationship.
+- Model-based causal estimate.
+- Expert hypothesis.
+- Scenario assumption.
+
+# I. PHASE 6 — SCENARIO & SIMULATION ENGINE
+
+Buat simulasi interaktif.
+
+Pengguna dapat memilih:
+
+- Negara.
+- Industri.
+- Perusahaan.
+- Indikator ekonomi.
+- Periode.
+- Forecast horizon.
+- Scenario type.
+
+Input skenario:
+
+- Inflation change.
+- Interest rate change.
+- FX change.
+- Commodity change.
+- Revenue growth.
+- Labor cost change.
+- Logistics cost change.
+- Demand change.
+
+Output:
+
+- Revenue impact.
+- COGS impact.
+- Gross profit impact.
+- EBITDA impact.
+- EBT impact.
+- Cash flow impact.
+- Working capital impact.
+- Budget variance.
+- Risk exposure.
+
+Tambahkan:
+- Sensitivity Matrix.
+- Tornado Chart.
+- Scenario Comparison.
+- Monte Carlo Distribution.
+- Confidence Interval.
+- Probability Distribution.
+- Stress Test.
+- Scenario Report.
+
+Semua perhitungan harus berasal dari engine yang dapat diuji.
+
+# J. PHASE 7 — ADVANCED AI INTELLIGENCE
+
+Kembangkan AI menjadi research-oriented multi-agent system.
+
+## AI Workflow
+
+1. User submits a research question.
+2. Orchestrator identifies the domain.
+3. Agent determines required datasets.
+4. Data retrieval engine fetches relevant observations.
+5. Calculation engine performs required calculations.
+6. Statistical engine executes models if necessary.
+7. Research agent interprets the findings.
+8. Validation agent checks sources and calculations.
+9. Orchestrator produces the final answer.
+
+## Output Structure
+
+Setiap analisis AI harus menghasilkan:
+
+### 1. Executive Summary
+Ringkasan temuan utama.
+
+### 2. Current Economic Conditions
+Kondisi indikator terkini berdasarkan data yang tersedia.
+
+### 3. Historical Context
+Perbandingan historis.
+
+### 4. Key Drivers
+Faktor yang memengaruhi kondisi.
+
+### 5. Statistical Evidence
+Perhitungan dan hasil model.
+
+### 6. Economic Transmission
+Hubungan dengan variabel lainnya.
+
+### 7. Business Impact
+Implikasi terhadap industri atau perusahaan.
+
+### 8. Scenario Analysis
+Kemungkinan kondisi mendatang.
+
+### 9. Risks & Opportunities
+Risiko dan peluang.
+
+### 10. Strategic Considerations
+Alternatif keputusan.
+
+### 11. Sources & Methodology
+Sumber data, formula, metode, periode, dan keterbatasan.
+
+### 12. Confidence & Limitations
+Tingkat keyakinan dan ketidakpastian.
+
+AI harus membedakan informasi aktual, hasil kalkulasi, hasil prediksi, dan interpretasi.
+
+# K. PHASE 8 — ENTERPRISE INTEGRATION
+
+Jangan mengisolasi modul ekonomi dari sembilan domain enterprise yang sudah ada.
+
+Integrasikan dengan:
+
+01. Financial Control Center.
+02. Cost Intelligence Center.
+03. Budget Management Center.
+04. Procurement Control Center.
+05. Fixed Asset Management Center.
+06. Lease Accounting Center.
+07. Treasury & Liquidity Center.
+08. Tax Compliance Center.
+09. Enterprise Risk Center.
+
+Contoh integrasi:
+
+| Economic Module | Enterprise Module | Integrasi |
+|---|---|---|
+| Inflation | Cost | Material cost sensitivity |
+| FX | Treasury | FX exposure |
+| Interest Rate | Treasury | Borrowing cost |
+| Commodity | Procurement | Purchase price impact |
+| GDP | Budget | Revenue assumptions |
+| Labor | Cost | Labor cost forecast |
+| Inflation | Financial | Real growth analysis |
+| Geopolitical Risk | Enterprise Risk | Risk exposure |
+| Commodity | Financial | Revenue and margin impact |
+| Economic Forecast | Budget | Rolling forecast |
+
+Implementasikan shared entity context, common time dimension, common currency service, dan common data lineage.
+
+# L. PHASE 9 — USER INTERFACE & VISUALIZATION
+
+Pertahankan karakter enterprise terminal yang sudah ada.
+
+Target UX:
+
+- Compact.
+- Professional.
+- Information-dense.
+- Responsive.
+- Desktop-first.
+- Mobile-compatible.
+- Dark and Light Mode.
+- Consistent navigation.
+- Reusable components.
+
+## Main Navigation
+
+### Decision Intelligence
+- Executive Overview.
+- Economic Overview.
+- Global Search.
+- Ontology Graph.
+- AI Analyst.
+- Decision Workspace.
+
+### Economic Intelligence
+- Macroeconomic.
+- Monetary.
+- Inflation.
+- FX.
+- Commodity.
+- Trade.
+- Labor.
+- Industry.
+- Regional.
+- Market.
+- Geopolitical.
+
+### Analytics & Modeling
+- Econometric Lab.
+- Forecasting.
+- Scenario Simulator.
+- Sensitivity Analysis.
+- Stress Testing.
+- Model Registry.
+
+### Enterprise Impact
+- Financial Impact.
+- Cost Impact.
+- Budget Impact.
+- Treasury Impact.
+- Procurement Impact.
+- Risk Impact.
+
+### Research
+- Research Library.
+- Economic Reports.
+- Research Notes.
+- Data Sources.
+- Methodology Library.
+
+### Governance
+- Data Foundation.
+- Connector Management.
+- Formula Registry.
+- Model Governance.
+- Workflow.
+- Audit Trail.
+- Access Control.
+
+## Visualization
+
+Gunakan visualisasi sesuai karakter data:
+
+- Line Chart.
+- Area Chart.
+- Bar Chart.
+- Stacked Bar.
+- Scatter Plot.
+- Heatmap.
+- Correlation Matrix.
+- Waterfall.
+- Sankey.
+- Treemap.
+- Geographic Map.
+- Knowledge Graph.
+- Yield Curve.
+- Forecast Fan Chart.
+- Scenario Tornado.
+- Sensitivity Matrix.
+
+Setiap chart harus memiliki:
+- Title.
+- Description.
+- Unit.
+- Period.
+- Source.
+- Tooltip.
+- Legend.
+- Loading state.
+- Empty state.
+- Error state.
+
+# M. PHASE 10 — DATABASE & DATA MODEL
+
+Audit skema yang ada terlebih dahulu.
+
+Kembangkan skema tambahan sesuai kebutuhan:
+
+- economic_countries
+- economic_regions
+- economic_indicators
+- economic_observations
+- economic_datasets
+- economic_data_sources
+- economic_data_connectors
+- economic_ingestion_jobs
+- economic_data_revisions
+- economic_data_quality
+- economic_research
+- economic_events
+- economic_relationships
+- economic_models
+- economic_model_versions
+- economic_forecasts
+- economic_scenarios
+- economic_scenario_inputs
+- economic_scenario_results
+- economic_transmission_channels
+- economic_business_exposures
+- economic_sensitivity_results
+- economic_reports
+- economic_citations
+- economic_alerts
+- economic_watchlists
+
+Tabel di atas merupakan kandidat domain schema, bukan perintah membuat semuanya tanpa pemeriksaan.
+
+Persyaratan:
+
+1. Primary Key.
+2. Foreign Key.
+3. Indexing.
+4. Constraints.
+5. Timestamp.
+6. Audit Fields.
+7. Tenant Isolation.
+8. Row Level Security.
+9. Migration Version.
+10. Referential Integrity.
+
+Jangan menduplikasi tabel yang sebenarnya sudah tersedia.
+
+Jika menggunakan Supabase:
+- Gunakan PostgreSQL.
+- Aktifkan RLS.
+- Validasi authorization di backend.
+- Pisahkan secret server dan client.
+- Buat migration yang reproducible.
+- Buat backup dan recovery strategy.
+
+# N. PHASE 11 — QUALITY ASSURANCE & VALIDATION
+
+Lakukan pengujian menyeluruh.
+
+## Functional Testing
+- Semua halaman dapat dibuka.
+- Navigasi berfungsi.
+- Filter bekerja.
+- Data dapat disimpan.
+- Data dapat diperbarui.
+- Data dapat dihapus sesuai otorisasi.
+- API terhubung.
+- Chart menampilkan data.
+- Calculation engine menghasilkan output.
+- Scenario engine bekerja.
+- AI memberikan hasil yang dapat ditelusuri.
+
+## Financial & Economic Validation
+- Formula diuji dengan known test cases.
+- Unit tidak tertukar.
+- Periode tidak tertukar.
+- Currency conversion benar.
+- Forecast tidak mencampur data aktual.
+- Missing values ditangani.
+- Historical revision dicatat.
+- Scenario calculation reproducible.
+
+## Integration Testing
+- Economic data → Economic engine.
+- Economic engine → Forecasting.
+- Forecasting → Scenario engine.
+- Scenario engine → Business impact.
+- Business impact → Enterprise modules.
+- Enterprise modules → Executive dashboard.
+
+## Security Testing
+- Authentication.
+- RBAC.
+- RLS.
+- Entity isolation.
+- API protection.
+- Input validation.
+- Secret management.
+- Audit logging.
+
+## Performance Testing
+- Large datasets.
+- Time-series queries.
+- Chart rendering.
+- Concurrent requests.
+- API latency.
+- Background processing.
+
+# O. PHASE 12 — DOCUMENTATION & DELIVERY
+
+Buat dokumentasi:
+
+1. System Architecture.
+2. Repository Structure.
+3. Module Documentation.
+4. API Documentation.
+5. Database Documentation.
+6. ERD.
+7. Formula Documentation.
+8. Economic Methodology.
+9. Data Connector Documentation.
+10. AI Agent Documentation.
+11. Deployment Guide.
+12. Environment Setup.
+13. Testing Report.
+14. Known Limitations.
+15. Development Roadmap.
+
+# P. IMPLEMENTATION ROADMAP
+
+Kerjakan secara bertahap:
+
+| Phase | Scope | Priority |
+|---|---|---|
+| 0 | Repository Audit | Critical |
+| 1 | Security & Architecture | Critical |
+| 2 | Database Foundation | Critical |
+| 3 | Economic Data Infrastructure | Critical |
+| 4 | Macro Intelligence | High |
+| 5 | Monetary, Inflation & FX | High |
+| 6 | Commodity, Trade & Labor | High |
+| 7 | Industry & Regional Intelligence | High |
+| 8 | Econometric & Forecasting | High |
+| 9 | Scenario & Simulation | High |
+| 10 | Business Impact Intelligence | Critical |
+| 11 | AI Research Agents | High |
+| 12 | Strategic Decision Intelligence | High |
+| 13 | Visualization & UX | High |
+| 14 | Integration & QA | Critical |
+| 15 | Deployment & Documentation | Critical |
+
+Urutan implementasi dapat disesuaikan berdasarkan dependency dan hasil audit.
+
+# Q. NON-NEGOTIABLE RULES
+
+1. Jangan menghapus fitur existing yang masih valid.
+2. Jangan membuat ulang sistem yang sudah berfungsi.
+3. Jangan mengubah database tanpa migration.
+4. Jangan membuat data aktual palsu.
+5. Jangan menggunakan API berbayar tanpa persetujuan atau konfigurasi.
+6. Jangan menanamkan API key di frontend.
+7. Jangan menggunakan AI sebagai pengganti calculation engine.
+8. Jangan menganggap korelasi sebagai kausalitas.
+9. Jangan menampilkan forecast sebagai actual.
+10. Jangan mengabaikan source citation.
+11. Jangan membuat modul tanpa integrasi.
+12. Jangan membuat UI-only feature.
+13. Jangan menyembunyikan error.
+14. Jangan merusak kompatibilitas antar modul.
+15. Jangan menandai phase selesai tanpa pengujian.
+
+# R. FINAL ACCEPTANCE CRITERIA
+
+Sistem dianggap berhasil dikembangkan apabila:
+
+- Seluruh modul existing tetap berjalan.
+- Modul ekonomi baru tersedia dan terintegrasi.
+- Data aktual mempunyai sumber yang jelas.
+- Data historis dapat dibandingkan.
+- Calculation engine tervalidasi.
+- Forecasting engine dapat diuji.
+- Scenario simulation dapat dijalankan.
+- Business impact dapat dihitung.
+- Ontology graph menghubungkan data lintas domain.
+- AI menghasilkan analisis dengan sumber dan metodologi.
+- Enterprise data terisolasi berdasarkan otorisasi.
+- Tidak ada critical build/runtime errors.
+- Tidak ada fitur utama yang hanya berupa mockup.
+- Deployment dapat dilakukan secara reproducible.
+- Dokumentasi lengkap.
+
+# S. CARA KERJA AI CODING AGENT
+
+Jangan langsung mengimplementasikan semua phase sekaligus.
+
+Gunakan pola:
+
+AUDIT → FINDINGS → GAP ANALYSIS → ARCHITECTURE → IMPLEMENTATION PLAN → APPROVAL → IMPLEMENTATION → TESTING → VALIDATION → CHECKLIST.
+
+Pada awal pekerjaan:
+
+1. Periksa repository secara menyeluruh.
+2. Identifikasi semua fitur existing.
+3. Buat status matrix.
+4. Buat dependency map.
+5. Buat daftar masalah kritis.
+6. Buat target architecture.
+7. Buat implementation roadmap.
+8. Tampilkan file yang akan dibuat, diubah, dan dipertahankan.
+
+Setelah audit, prioritaskan pekerjaan yang paling penting dan berisiko.
+
+Untuk setiap phase:
+- Jelaskan scope.
+- Jelaskan perubahan.
+- Implementasikan.
+- Jalankan build.
+- Jalankan test.
+- Perbaiki error.
+- Validasi integrasi.
+- Perbarui checklist.
+
+Jangan mengklaim selesai jika build, test, dan validasi belum berhasil.
+
+## FINAL OBJECTIVE
+
+Bangun Economic Intelligence OS menjadi platform enterprise yang mampu menjawab lima pertanyaan utama:
+
+1. WHAT IS HAPPENING?
+   Apa yang sedang terjadi dalam ekonomi global, domestik, industri, dan perusahaan?
+
+2. WHY IS IT HAPPENING?
+   Apa faktor penggerak, hubungan antarvariabel, dan penyebab perubahan?
+
+3. WHAT WILL HAPPEN NEXT?
+   Apa kemungkinan perkembangan ekonomi berdasarkan model, data, dan skenario?
+
+4. WHAT IS THE BUSINESS IMPACT?
+   Bagaimana kondisi ekonomi memengaruhi revenue, cost, margin, cash flow, budget, liquidity, dan risk?
+
+5. WHAT SHOULD BE CONSIDERED?
+   Apa alternatif strategi dan keputusan yang dapat dipertimbangkan berdasarkan bukti?
+
+Hasil akhirnya harus berupa Economic Intelligence & Macro-Financial Decision Platform yang terintegrasi, bukan sekadar kumpulan dashboard ekonomi.

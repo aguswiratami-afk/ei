@@ -26,6 +26,8 @@ const DOMAIN_COLORS: Record<string, string> = {
   EnterpriseRisk: '#dc2626',
   ExecutiveInsight: '#0369a1',
   ExecutiveDecision: '#1d4ed8',
+  MacroVariable: '#0284c7',
+  EnterpriseDomain: '#10b981',
 };
 
 const TYPE_TO_CENTER: Record<string, CenterId> = {
@@ -44,6 +46,8 @@ const TYPE_TO_CENTER: Record<string, CenterId> = {
   EnterpriseRisk: 'risk',
   ExecutiveInsight: 'executive',
   ExecutiveDecision: 'executive',
+  MacroVariable: 'econ-overview',
+  EnterpriseDomain: 'econ-impact-market',
 };
 
 export function OntologyGraphExplorer({ entityId, role, onNavigate }: Props) {
@@ -81,13 +85,13 @@ export function OntologyGraphExplorer({ entityId, role, onNavigate }: Props) {
 
   // Deterministic clean layered SVG layout
   const width = 920;
-  const height = 460;
   const cols = 4;
+  const totalRows = Math.max(1, Math.ceil(nodes.length / cols));
+  const height = Math.max(460, totalRows * 105 + 40);
   const nodePositions = new Map<string, { x: number; y: number }>();
   nodes.forEach((n, idx) => {
     const col = idx % cols;
     const row = Math.floor(idx / cols);
-    const totalRows = Math.max(1, Math.ceil(nodes.length / cols));
     const x = 115 + col * ((width - 230) / Math.max(1, cols - 1));
     const y = 70 + row * ((height - 130) / Math.max(1, totalRows - 1));
     nodePositions.set(n.key, { x, y });

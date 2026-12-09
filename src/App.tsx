@@ -8,14 +8,22 @@ import {
   CheckSquare,
   Cpu,
   Database,
+  DollarSign,
+  Factory,
   FilePlus2,
   FileSpreadsheet,
   FlaskConical,
   GitBranch,
+  Globe2,
+  Grid3x3,
   Landmark,
   Layers,
+  LineChart,
+  Link2,
   Menu,
   Moon,
+  Network,
+  PackageSearch,
   Receipt,
   Scale,
   Search,
@@ -41,6 +49,21 @@ import { PlatformGovernanceView } from './components/centers/PlatformGovernanceV
 import { FrameworkAndWorkflowsView } from './components/centers/FrameworkAndWorkflowsView';
 import { DataInputCenter } from './components/centers/DataInputCenter';
 import { SyntheticDataCenter } from './components/centers/SyntheticDataCenter';
+import {
+  CommodityTradeLaborCenter,
+  EconomicOverviewCenter,
+  MonetaryInflationFxCenter,
+} from './components/centers/economic/MacroAndMonetaryCenters';
+import { IndustryAndRegionalCenter } from './components/centers/economic/IndustryAndRegionalCenter';
+import { EconometricAndScenarioLab } from './components/centers/economic/EconometricAndScenarioLab';
+import {
+  BusinessImpactMarketCenter,
+  EconomicConnectorsCenter,
+} from './components/centers/economic/ImpactMarketAndConnectors';
+import { MacroTransmissionMapCenter } from './components/centers/economic/MacroTransmissionMapCenter';
+import { EconomicScenarioLabCenter } from './components/centers/economic/EconomicScenarioLabCenter';
+import { EconomicSensitivityMatrixCenter } from './components/centers/economic/EconomicSensitivityMatrixCenter';
+import { EconomicOntologyGraphCenter } from './components/centers/economic/EconomicOntologyGraphCenter';
 
 interface NavGroup {
   label: string;
@@ -55,8 +78,24 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'data-input', label: 'Input Data', icon: FilePlus2 },
       { id: 'synthetic-data', label: 'Synthetic Data', icon: FlaskConical },
       { id: 'graph', label: 'Ontology Graph', icon: GitBranch },
-      { id: 'ai-analyst', label: 'Enterprise AI', icon: Sparkles },
+      { id: 'ai-analyst', label: 'AI Research & Ask', icon: Sparkles },
       { id: 'blueprint', label: 'Blueprint & Flow', icon: Workflow },
+    ],
+  },
+  {
+    label: 'Economic Intelligence',
+    items: [
+      { id: 'econ-overview', label: 'Macro Overview', icon: Globe2 },
+      { id: 'econ-monetary-fx', label: 'Monetary, CPI & FX', icon: DollarSign },
+      { id: 'econ-commodity-trade', label: 'Commodity & Labor', icon: PackageSearch },
+      { id: 'econ-industry-regional', label: 'Industry & Regional', icon: Factory },
+      { id: 'econ-lab-sim', label: 'Econometrics & Sim', icon: LineChart },
+      { id: 'econ-impact-market', label: 'Business Impact', icon: Link2 },
+      { id: 'econ-transmission-map', label: 'Transmission Map', icon: GitBranch },
+      { id: 'econ-scenario-lab', label: 'Scenario Lab', icon: FlaskConical },
+      { id: 'econ-sensitivity-matrix', label: 'Sensitivity Matrix', icon: Grid3x3 },
+      { id: 'econ-ontology-graph', label: 'Knowledge Graph', icon: Network },
+      { id: 'econ-connectors', label: 'Econ Data & Sync', icon: Database },
     ],
   },
   {
@@ -384,6 +423,19 @@ export default function App() {
           )}
           {activeCenter === 'ai-analyst' && <AiExecutiveAnalyst entityId={entityId} role={role} />}
           {activeCenter === 'blueprint' && <FrameworkAndWorkflowsView onNavigate={navigateTo} />}
+          {activeCenter === 'econ-overview' && <EconomicOverviewCenter entityId={entityId} role={role} onNavigate={navigateTo} />}
+          {activeCenter === 'econ-monetary-fx' && <MonetaryInflationFxCenter entityId={entityId} role={role} onNavigate={navigateTo} />}
+          {activeCenter === 'econ-commodity-trade' && <CommodityTradeLaborCenter entityId={entityId} role={role} onNavigate={navigateTo} />}
+          {activeCenter === 'econ-industry-regional' && <IndustryAndRegionalCenter role={role} onNavigate={navigateTo} />}
+          {activeCenter === 'econ-lab-sim' && <EconometricAndScenarioLab entityId={entityId} role={role} />}
+          {activeCenter === 'econ-impact-market' && <BusinessImpactMarketCenter entityId={entityId} role={role} onNavigate={navigateTo} />}
+          {activeCenter === 'econ-transmission-map' && <MacroTransmissionMapCenter entityId={entityId} role={role} />}
+          {activeCenter === 'econ-scenario-lab' && <EconomicScenarioLabCenter entityId={entityId} role={role} />}
+          {activeCenter === 'econ-sensitivity-matrix' && <EconomicSensitivityMatrixCenter entityId={entityId} role={role} />}
+          {activeCenter === 'econ-ontology-graph' && (
+            <EconomicOntologyGraphCenter entityId={entityId} role={role} onNavigate={navigateTo} />
+          )}
+          {activeCenter === 'econ-connectors' && <EconomicConnectorsCenter role={role} />}
           {activeCenter === 'financial' && (
             <FinancialControlCenter
               entityId={entityId}

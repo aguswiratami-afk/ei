@@ -2,9 +2,20 @@ export type CenterId =
   | 'executive'
   | 'data-input'
   | 'synthetic-data'
-  | 'blueprint'
   | 'graph'
   | 'ai-analyst'
+  | 'blueprint'
+  | 'econ-overview'
+  | 'econ-monetary-fx'
+  | 'econ-commodity-trade'
+  | 'econ-industry-regional'
+  | 'econ-lab-sim'
+  | 'econ-impact-market'
+  | 'econ-transmission-map'
+  | 'econ-scenario-lab'
+  | 'econ-sensitivity-matrix'
+  | 'econ-ontology-graph'
+  | 'econ-connectors'
   | 'financial'
   | 'cost'
   | 'budget'
@@ -23,6 +34,8 @@ export type PersonaRole =
   | 'CEO'
   | 'CFO'
   | 'COO'
+  | 'CHIEF_ECONOMIST'
+  | 'DATA_ANALYST'
   | 'Controller'
   | 'Department Manager'
   | 'Procurement Manager'
@@ -38,6 +51,8 @@ export const PERSONA_ROLES: PersonaRole[] = [
   'CEO',
   'CFO',
   'COO',
+  'CHIEF_ECONOMIST',
+  'DATA_ANALYST',
   'Controller',
   'Department Manager',
   'Procurement Manager',

@@ -186,17 +186,95 @@ export function LoadingState({ label = 'Memuat data...' }: { label?: string }) {
 export function EmptyState({
   title,
   description,
+  message,
   action,
 }: {
   title: string;
-  description: string;
+  description?: string;
+  message?: string;
   action?: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col items-center justify-center text-center py-8 px-4 border border-dashed border-slate-300 dark:border-slate-700 rounded-lg">
       <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">{title}</div>
-      <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 max-w-md">{description}</p>
+      <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 max-w-md">{description || message}</p>
       {action && <div className="mt-3">{action}</div>}
+    </div>
+  );
+}
+
+export function ActionMessage({
+  tone,
+  message,
+  onClose,
+}: {
+  tone: 'error' | 'success' | 'info' | 'warning';
+  message: string;
+  onClose?: () => void;
+}) {
+  const mappedType = tone === 'warning' ? 'info' : tone;
+  return <FeedbackBanner type={mappedType} message={message} onClose={onClose} />;
+}
+
+export function LoadingBlock({ label = 'Memuat data...' }: { label?: string }) {
+  return <LoadingState label={label} />;
+}
+
+export interface DataTableColumn<T = any> {
+  key: string;
+  label: string;
+  align?: 'left' | 'right' | 'center';
+  render?: (row: T) => React.ReactNode;
+}
+
+export function DataTable<T extends Record<string, any> = any>({
+  columns,
+  rows,
+}: {
+  columns: DataTableColumn<T>[];
+  rows: T[];
+}) {
+  if (!rows || rows.length === 0) {
+    return (
+      <div className="text-center py-6 text-xs text-slate-500 dark:text-slate-400">
+        Tidak ada baris data untuk ditampilkan.
+      </div>
+    );
+  }
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-xs border-collapse">
+        <thead>
+          <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            {columns.map((col) => (
+              <th
+                key={col.key}
+                className={`py-2 px-2.5 whitespace-nowrap ${
+                  col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'
+                }`}
+              >
+                {col.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          {rows.map((row, rIdx) => (
+            <tr key={row.id || rIdx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+              {columns.map((col) => (
+                <td
+                  key={col.key}
+                  className={`py-2 px-2.5 text-slate-700 dark:text-slate-300 ${
+                    col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'
+                  }`}
+                >
+                  {col.render ? col.render(row) : row[col.key] ?? '-'}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

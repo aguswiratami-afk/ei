@@ -5,11 +5,25 @@ import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
 import { db, initDatabaseSchema } from './server/db.ts';
 import { seedSystemMetadata } from './server/seed.ts';
+import { seedEconomicMetadata } from './server/seedEconomic.ts';
+import { seedTransmissionMetadata } from './server/seedTransmission.ts';
+import { seedScenarioLabMetadata } from './server/seedScenarioLab.ts';
+import { seedSensitivityMetadata } from './server/seedSensitivity.ts';
+import { seedOntologyGraphMetadata } from './server/seedOntologyGraph.ts';
+import { ensureInitialSnapshots } from './server/engines/economicOntologyEngine.ts';
+import { seedResearchCopilotMetadata } from './server/seedResearchCopilot.ts';
 import { apiRouter } from './server/routes.ts';
 
 async function startServer() {
   initDatabaseSchema();
   seedSystemMetadata();
+  seedEconomicMetadata();
+  seedTransmissionMetadata();
+  seedScenarioLabMetadata();
+  seedSensitivityMetadata();
+  seedOntologyGraphMetadata();
+  ensureInitialSnapshots();
+  seedResearchCopilotMetadata();
 
   const app = express();
   const PORT = Number(process.env.PORT || 3000);
@@ -42,6 +56,20 @@ async function startServer() {
 
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Enterprise Intelligence OS (EIOS) listening on http://0.0.0.0:${PORT}`);
+    // Non-blocking warm-up for public economic observations if DB is fresh
+    try {
+      const obsCnt = (db.prepare(`SELECT COUNT(*) as cnt FROM economic_observations`).get() as { cnt: number }).cnt;
+      if (obsCnt === 0) {
+        import('./server/services/economicConnectors.ts').then(async ({ syncWorldBankConnector, syncFrankfurterFxConnector }) => {
+          await Promise.allSettled([
+            syncWorldBankConnector('SYSTEM_WARMUP'),
+            syncFrankfurterFxConnector('SYSTEM_WARMUP'),
+          ]);
+        }).catch(() => {});
+      }
+    } catch {
+      // Ignore warm-up check errors
+    }
   });
 
   const gracefulShutdown = () => {

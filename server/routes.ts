@@ -9,7 +9,6 @@ import {
   calculateFiscalTax,
   calculateLeaseSchedule,
   calculateProductCostMetrics,
-  queryObjectGraph,
   roundFinancial,
   roundIdr,
   runFormulaVerificationSuite,
@@ -33,8 +32,29 @@ import {
   TimeGranularity,
 } from './syntheticEngine.ts';
 import { countSyntheticRecords, validateSyntheticDataset } from './syntheticValidation.ts';
+import { economicRouter } from './routes/economicRoutes.ts';
+import { transmissionRouter } from './routes/transmissionRoutes.ts';
+import { scenarioLabRouter } from './routes/scenarioLabRoutes.ts';
+import { sensitivityRouter } from './routes/sensitivityRoutes.ts';
+import { ontologyRouter } from './routes/ontologyRoutes.ts';
+import { researchCopilotRouter } from './routes/researchCopilotRoutes.ts';
+import {
+  createRateLimiter,
+  requireAdminRole,
+  requireRoleWrite,
+  resolveValidatedRole,
+  sanitizePromptInput,
+} from './middleware/security.ts';
 
 export const apiRouter = Router();
+const aiAskLimiter = createRateLimiter('ai-executive-ask', 15, 60_000);
+
+apiRouter.use('/economic', economicRouter);
+apiRouter.use('/transmission', transmissionRouter);
+apiRouter.use('/scenarios', scenarioLabRouter);
+apiRouter.use('/sensitivity', sensitivityRouter);
+apiRouter.use('/ontology', ontologyRouter);
+apiRouter.use('/research', researchCopilotRouter);
 
 function getEntityFilter(req: Request): string {
   const e = String(req.query.entityId || 'ALL').trim();
@@ -42,7 +62,7 @@ function getEntityFilter(req: Request): string {
 }
 
 function getActorRole(req: Request): string {
-  return String(req.headers['x-eios-role'] || req.body?.actorRole || 'CFO').trim();
+  return resolveValidatedRole(req).role;
 }
 
 // Helper: compute GL Account Balances & Financial Statements
@@ -228,7 +248,7 @@ apiRouter.get('/executive/overview', (req: Request, res: Response) => {
   const entBalRows = db.prepare(`
     SELECT
       je.entity_id,
-      c.account_type,
+      CASE WHEN c.account_code = '7100' THEN 'TAX_EXPENSE' ELSE c.account_type END AS account_type,
       c.is_current,
       COALESCE(SUM(jl.debit), 0) as d,
       COALESCE(SUM(jl.credit), 0) as cr
@@ -236,7 +256,7 @@ apiRouter.get('/executive/overview', (req: Request, res: Response) => {
     JOIN journal_lines jl ON jl.journal_id = je.id
     JOIN coa_accounts c ON c.id = jl.account_id
     WHERE je.status = 'POSTED'
-    GROUP BY je.entity_id, c.account_type, c.is_current
+    GROUP BY je.entity_id, CASE WHEN c.account_code = '7100' THEN 'TAX_EXPENSE' ELSE c.account_type END, c.is_current
   `).all() as Array<{ entity_id: string; account_type: string; is_current: number; d: number; cr: number }>;
 
   const entRiskRows = db.prepare(`
@@ -383,7 +403,7 @@ apiRouter.post('/executive/simulate', (req: Request, res: Response) => {
   });
 });
 
-apiRouter.post('/executive/decisions', (req: Request, res: Response) => {
+apiRouter.post('/executive/decisions', requireRoleWrite, (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
   const { insightId, title, problemStatement, affectedDomains, entityId, chosenOption, financialImpactIdr, expectedOutcome, actionTitle, actionOwnerRole, actionDueDate } = req.body || {};
 
@@ -643,7 +663,7 @@ apiRouter.patch('/financial/closing/:id', (req: Request, res: Response) => {
   res.json({ ok: true, id, status });
 });
 
-apiRouter.patch('/financial/periods/:code/lock', (req: Request, res: Response) => {
+apiRouter.patch('/financial/periods/:code/lock', requireRoleWrite, (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
   const { code } = req.params;
   const isLocked = req.body?.isLocked ? 1 : 0;
@@ -733,7 +753,7 @@ apiRouter.get('/budget/overview', (req: Request, res: Response) => {
   res.json({ budgets });
 });
 
-apiRouter.post('/budget/transfer', (req: Request, res: Response) => {
+apiRouter.post('/budget/transfer', requireRoleWrite, (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
   const { fromBudgetId, toBudgetId, amount, reason } = req.body || {};
   const transferAmt = roundIdr(Number(amount || 0));
@@ -1086,7 +1106,9 @@ apiRouter.get('/treasury/overview', (req: Request, res: Response) => {
   `).all(...params);
 
   const fin = computeFinancialState(entityId);
-  const ccc = roundFinancial(fin.summary.dso + 38.0 - fin.summary.dpo, 1);
+  const invBalance = fin.trialBalance.find((a) => a.account_code === '1130')?.net_balance ?? 0;
+  const computedDio = fin.summary.cogs > 0 ? roundFinancial((invBalance / fin.summary.cogs) * 365, 1) : 0;
+  const ccc = roundFinancial(fin.summary.dso + computedDio - fin.summary.dpo, 1);
 
   res.json({
     bankAccounts: enrichedBanks,
@@ -1094,7 +1116,7 @@ apiRouter.get('/treasury/overview', (req: Request, res: Response) => {
     debtFacilities,
     workingCapitalMetrics: {
       dso: fin.summary.dso,
-      dio: 38.0,
+      dio: computedDio,
       dpo: fin.summary.dpo,
       ccc,
     },
@@ -1252,22 +1274,8 @@ apiRouter.patch('/risk/controls/:id/test', (req: Request, res: Response) => {
 });
 
 // ---------------------------------------------------------------------------
-// 11. PLATFORM FOUNDATION: ONTOLOGY, GRAPH, RULES, FORMULAS, WORKFLOW, AUDIT
+// 11. PLATFORM FOUNDATION: RULES, FORMULAS, WORKFLOW, AUDIT (Ontology routes mounted via ontologyRouter)
 // ---------------------------------------------------------------------------
-apiRouter.get('/ontology/graph', (req: Request, res: Response) => {
-  const rootType = req.query.rootType ? String(req.query.rootType) : undefined;
-  const rootId = req.query.rootId ? String(req.query.rootId) : undefined;
-  const entityId = getEntityFilter(req);
-
-  const graph = queryObjectGraph(rootType, rootId, entityId);
-  const ontologyTypes = db.prepare(`SELECT * FROM ontology_types ORDER BY type_code`).all().map((o: any) => ({
-    ...o,
-    properties: JSON.parse(o.properties_json),
-    actions: JSON.parse(o.actions_json),
-  }));
-
-  res.json({ ...graph, ontologyTypes });
-});
 
 apiRouter.get('/platform/overview', (_req: Request, res: Response) => {
   const dataSources = db.prepare(`SELECT * FROM data_sources ORDER BY source_code`).all();
@@ -1338,7 +1346,7 @@ apiRouter.post('/platform/ingest', (req: Request, res: Response) => {
   }
 });
 
-apiRouter.post('/workflows/:id/decide', (req: Request, res: Response) => {
+apiRouter.post('/workflows/:id/decide', requireRoleWrite, (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
   const { id } = req.params;
   const decision = req.body?.decision === 'REJECTED' ? 'REJECTED' : 'APPROVED';
@@ -1397,9 +1405,9 @@ apiRouter.post('/workflows/:id/decide', (req: Request, res: Response) => {
 // ---------------------------------------------------------------------------
 // 12. AI EXECUTIVE & DOMAIN ANALYST (GEMINI 4 HYDROGEN — SERVER-SIDE GROUNDED)
 // ---------------------------------------------------------------------------
-apiRouter.post('/ai/ask', async (req: Request, res: Response) => {
+apiRouter.post('/ai/ask', aiAskLimiter, async (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
-  const question = String(req.body?.question || '').trim();
+  const { cleaned: question } = sanitizePromptInput(req.body?.question || '');
   const entityId = String(req.body?.entityId || 'ALL');
   const agentMode = String(req.body?.agentMode || 'Executive Orchestrator');
 
@@ -1518,7 +1526,7 @@ Aturan ketat Tata Kelola AI:
 // ---------------------------------------------------------------------------
 // 13. WORKSPACE MODE & UNIFIED DATA INPUT MODULE ENDPOINTS
 // ---------------------------------------------------------------------------
-apiRouter.post('/workspace/load-template', (req: Request, res: Response) => {
+apiRouter.post('/workspace/load-template', requireAdminRole, (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
   try {
     seedSampleTemplateData();
@@ -1535,7 +1543,7 @@ apiRouter.post('/workspace/load-template', (req: Request, res: Response) => {
   }
 });
 
-apiRouter.post('/workspace/reset', (_req: Request, res: Response) => {
+apiRouter.post('/workspace/reset', requireAdminRole, (_req: Request, res: Response) => {
   try {
     clearOperationalData();
     res.json({ ok: true, workspaceMode: 'clean' });
@@ -2059,7 +2067,7 @@ apiRouter.post('/executive/insights', (req: Request, res: Response) => {
 });
 
 // Batch Import (JSON array of domain records)
-apiRouter.post('/input/import-batch', (req: Request, res: Response) => {
+apiRouter.post('/input/import-batch', requireRoleWrite, (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
   const { targetType, records, idempotencyKey } = req.body || {};
   if (!targetType || !Array.isArray(records) || records.length === 0) {
@@ -2356,7 +2364,7 @@ apiRouter.delete('/synthetic/datasets/:id', (req: Request, res: Response) => {
   }
 });
 
-apiRouter.post('/synthetic/reset', (req: Request, res: Response) => {
+apiRouter.post('/synthetic/reset', requireAdminRole, (req: Request, res: Response) => {
   const actorRole = getActorRole(req);
   const result = resetAllSyntheticSimulation();
   writeAuditLog({

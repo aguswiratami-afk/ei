@@ -406,6 +406,37 @@ export function queryObjectGraph(rootType?: string, rootId?: string, entityId?: 
     );
   }
 
+  if (!rootType && !rootId) {
+    try {
+      const channels = db.prepare(`SELECT code, macro_variable, enterprise_domain, target_metric, elasticity_coeff, classification FROM economic_transmission_channels LIMIT 8`).all() as Array<{
+        code: string;
+        macro_variable: string;
+        enterprise_domain: string;
+        target_metric: string;
+        elasticity_coeff: number;
+        classification: string;
+      }>;
+      for (const ch of channels) {
+        edges.push({
+          id: `ECON-REL-${ch.code}`,
+          source_type: 'MacroVariable',
+          source_id: ch.code,
+          source_label: ch.macro_variable,
+          target_type: 'EnterpriseDomain',
+          target_id: ch.enterprise_domain,
+          target_label: `${ch.enterprise_domain}: ${ch.target_metric}`,
+          relationship_type: `TRANSMITS (${ch.elasticity_coeff}x)`,
+          cardinality: 'N:M',
+          domain_bridge: ch.classification,
+          provenance: 'Economic Transmission Registry',
+          created_at: new Date().toISOString(),
+        });
+      }
+    } catch {
+      // Ignore if economic_transmission_channels has not yet initialized
+    }
+  }
+
   const nodeMap = new Map<string, { key: string; type: string; id: string; label: string }>();
   for (const e of edges) {
     const sKey = `${e.source_type}:${e.source_id}`;

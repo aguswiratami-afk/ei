@@ -1,4 +1,10 @@
 import { DatabaseSync } from 'node:sqlite';
+import { runEconomicMigrations } from './migrations/economicMigration.ts';
+import { runTransmissionMigrations } from './migrations/transmissionMigration.ts';
+import { runScenarioLabMigrations } from './migrations/scenarioLabMigration.ts';
+import { runSensitivityMigrations } from './migrations/sensitivityMigration.ts';
+import { runOntologyMigrations } from './migrations/ontologyMigration.ts';
+import { runResearchCopilotMigrations } from './migrations/researchCopilotMigration.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -674,4 +680,11 @@ export function initDatabaseSchema() {
     CREATE INDEX IF NOT EXISTS idx_rel_tgt ON object_relationships(target_type, target_id);
     CREATE INDEX IF NOT EXISTS idx_aud_created ON audit_logs(created_at DESC);
   `);
+
+  runEconomicMigrations();
+  runTransmissionMigrations();
+  runScenarioLabMigrations();
+  runSensitivityMigrations();
+  runOntologyMigrations();
+  runResearchCopilotMigrations();
 }
