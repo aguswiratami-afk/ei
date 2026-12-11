@@ -87,6 +87,74 @@ import {
   runDeterministicResearchStages,
   runValidationAndCitationAgents,
 } from '../server/engines/researchCopilotEngine.ts';
+import JSZip from 'jszip';
+import { seedKnowledgeCenterMetadata } from '../server/seedKnowledgeCenter.ts';
+import {
+  assertSafeResearchUrl,
+  ingestAndProcessDocument,
+} from '../server/engines/documentIntelligenceEngine.ts';
+import {
+  canRoleAccessClassification,
+  compareResearchStudies,
+  hybridSemanticSearch,
+  verifyResearchGap,
+} from '../server/engines/knowledgeSearchAndReviewEngine.ts';
+import {
+  buildPublicationExport,
+  getCitationsAndNetwork,
+  runNotebookExperiment,
+  syncDocumentKnowledgeToOntology,
+} from '../server/engines/knowledgePublicationAndGraphEngine.ts';
+import { seedDemographicRegionalMetadata } from '../server/seedDemographicRegional.ts';
+import {
+  calcDependencyRatio,
+  calcDisposableIncome,
+  calcElasticity as calcDemoElasticity,
+  calcGroupedGiniRatio,
+  calcLocationQuotient,
+  calcMarginalPropensityToConsume,
+  calcPopulationGrowthRate,
+  calcRealIncome,
+  calcRealWageGrowthExact,
+  calcShiftShare,
+  computeLocationIntelligenceScore,
+  computeSpatialEconometrics,
+  forecastDemographicOrRegional,
+  getDemographicRegionalWorkspace,
+  haversineKm,
+  runKalselCaseStudyDiagnostics,
+} from '../server/engines/demographicRegionalEngine.ts';
+import {
+  REGIONAL_COPILOT_AGENTS,
+  runCustomRegionalScenario,
+  syncDemographicSignalToEiosModule,
+  validateStatisticalDisclosure,
+} from '../server/engines/demographicRegionalCopilotAndBridge.ts';
+import { seedInvestmentDecisionMetadata } from '../server/seedInvestmentDecision.ts';
+import {
+  appraiseFullProject,
+  calcIrrWithSignCheck,
+  calcMirr,
+  calcNpv,
+  calcPaybackMetrics,
+  calcProfitabilityIndex,
+  calcValuationAndEvBridge,
+  calcWaccAndCostOfCapital,
+  optimizeCapitalAllocation,
+  runInvestmentFormulaVerificationSuite,
+  runInvestmentMonteCarlo,
+  scoreInvestmentRisk,
+} from '../server/engines/investmentCalculationEngine.ts';
+import {
+  approveOrRejectDecisionMemo,
+  exportBoardPresentationPptx,
+  exportDocumentDocx,
+  exportWorkbookXlsx,
+  generateExecutiveBriefing,
+  generateTypedIntelligenceReport,
+  INVESTMENT_COPILOT_AGENTS,
+} from '../server/engines/executiveDecisionAndCopilotEngine.ts';
+import { investmentDecisionRouter } from '../server/routes/investmentDecisionRoutes.ts';
 
 async function main() {
   console.log('Running EIOS Economic Intelligence Automated Verification Suite...');
@@ -534,6 +602,431 @@ async function main() {
   const pdfArt = buildResearchExportArtifact('PRJ-DEMO-FX-MFG', 'pdf');
   const docArt = buildResearchExportArtifact('PRJ-DEMO-FX-MFG', 'docx');
   assert.ok(mdArt.filename.endsWith('.md') && pdfArt.filename.endsWith('.html') && docArt.filename.endsWith('.doc'));
+
+  // 13. Economic Research & Knowledge Intelligence Center (Master Prompt 01) Verification
+  seedKnowledgeCenterMetadata();
+
+  const knowTables = db
+    .prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('research_collections','research_institutions','research_documents','document_versions','research_tags','research_document_tags','document_sections','document_tables','document_figures','document_extractions','research_variables','research_methodologies','research_findings','research_evidence_claims','document_embeddings','research_comparisons','literature_reviews','literature_items','research_gaps','research_citations_library','citation_relationships','research_notebooks','research_hypotheses','research_notes','research_experiments','research_publications','research_publication_versions','research_approvals','research_access_logs')`)
+    .all() as Array<{ name: string }>;
+  assert.equal(knowTables.length, 29, 'All 29 Knowledge Intelligence Center tables must exist');
+
+  const instCnt = (db.prepare(`SELECT COUNT(*) as cnt FROM research_institutions`).get() as { cnt: number }).cnt;
+  assert.equal(instCnt, 16, 'All 16 institutional research sources must be seeded');
+
+  // SSRF allowlist & IP block for Knowledge URL import
+  assert.doesNotThrow(() => assertSafeResearchUrl('https://api.crossref.org/works/10.2139/ssrn.4810294'));
+  assert.throws(() => assertSafeResearchUrl('http://127.0.0.1:3000/secret'));
+  assert.throws(() => assertSafeResearchUrl('https://untrusted-domain.example/paper.pdf'));
+
+  // Classification RBAC enforcement
+  assert.equal(canRoleAccessClassification('DATA_ANALYST', 'CONFIDENTIAL'), false, 'DATA_ANALYST must be denied CONFIDENTIAL documents');
+  assert.equal(canRoleAccessClassification('CFO', 'CONFIDENTIAL'), true, 'CFO must have access to CONFIDENTIAL documents');
+
+  // Real OOXML DOCX & XLSX ingestion via JSZip buffers + duplicate check
+  db.prepare(`DELETE FROM research_documents WHERE title LIKE 'Verification Synthetic %'`).run();
+  const docxZip = new JSZip();
+  docxZip.file(
+    'word/document.xml',
+    `<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>1. Background</w:t></w:r></w:p><w:p><w:r><w:t>Currency depreciation of USD/IDR increases CPI inflation and manufacturing COGS via imported inputs.</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p><w:r><w:t>Variable</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Elasticity</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:p><w:r><w:t>USD/IDR</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>0.18</w:t></w:r></w:p></w:tc></w:tr></w:tbl></w:body></w:document>`
+  );
+  const docxBase64 = await docxZip.generateAsync({ type: 'base64' });
+  const docxIngest = await ingestAndProcessDocument({
+    title: 'Verification Synthetic DOCX FX Pass-Through Study',
+    authors: ['EIOS QA Tester'],
+    institutionName: 'EIOS QA Lab',
+    publicationYear: 2026,
+    fileName: 'verify-fx-study.docx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    base64Content: docxBase64,
+    actorRole: 'CHIEF_ECONOMIST',
+    runAiExtraction: false,
+  });
+  assert.equal(docxIngest.duplicateDetected, false);
+  assert.ok(docxIngest.counts && docxIngest.counts.tables >= 1 && docxIngest.counts.variables >= 1, 'DOCX OOXML parser must extract tables and variables');
+
+  const dupIngest = await ingestAndProcessDocument({
+    title: 'Verification Synthetic DOCX FX Pass-Through Study',
+    fileName: 'verify-fx-study.docx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    base64Content: docxBase64,
+    actorRole: 'CHIEF_ECONOMIST',
+  });
+  assert.equal(dupIngest.duplicateDetected, true, 'Duplicate DOCX upload must be detected via SHA-256 hash');
+
+  // Real XLSX ingestion via JSZip buffer
+  const xlsxZip = new JSZip();
+  xlsxZip.file(
+    'xl/sharedStrings.xml',
+    `<?xml version="1.0" encoding="UTF-8"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><si><t>Indicator</t></si><si><t>ImpactPct</t></si><si><t>Inflation</t></si></sst>`
+  );
+  xlsxZip.file(
+    'xl/worksheets/sheet1.xml',
+    `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row><row r="2"><c r="A2" t="s"><v>2</v></c><c r="B2"><v>2.4</v></c></row></sheetData></worksheet>`
+  );
+  const xlsxBase64 = await xlsxZip.generateAsync({ type: 'base64' });
+  const xlsxIngest = await ingestAndProcessDocument({
+    title: 'Verification Synthetic XLSX Inflation Sheet',
+    fileName: 'verify-inflation.xlsx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    base64Content: xlsxBase64,
+    actorRole: 'CHIEF_ECONOMIST',
+  });
+  assert.equal(xlsxIngest.duplicateDetected, false);
+  assert.ok(xlsxIngest.counts && xlsxIngest.counts.tables >= 1, 'XLSX OOXML parser must extract structured spreadsheet table');
+
+  // Hybrid Semantic Search
+  const semRes = hybridSemanticSearch({ query: 'pelemahan rupiah biaya impor manufaktur inflasi', actorRole: 'CFO' });
+  assert.ok(semRes.results.length >= 2, 'Hybrid semantic search must return ranked research studies');
+  assert.ok(semRes.results[0].relevanceReasons.length >= 1, 'Search results must provide relevance explanations');
+
+  // Multi-study Comparison Matrix
+  const cmpRes = compareResearchStudies({
+    documentIds: ['DOC-BI-FX-2025', 'DOC-LPEM-MFG-2025', 'DOC-BIS-RATE-2024'],
+    persist: false,
+    actorRole: 'CFO',
+  });
+  assert.equal(cmpRes.matrix.length, 3, 'Comparison matrix must evaluate 3 accessible studies');
+  assert.ok(cmpRes.consistencyAudit.contextualDifferences.length >= 1, 'Comparison audit must record contextual differences');
+
+  // Systematic Literature Review gap verification & restore
+  const origGap = db.prepare(`SELECT verification_status FROM research_gaps WHERE id = 'RGAP-01'`).get() as { verification_status: string } | undefined;
+  assert.ok(origGap, 'Seeded gap RGAP-01 must exist');
+  const verifiedGap = verifyResearchGap('RGAP-01', 'RESEARCHER_VERIFIED', 'CHIEF_ECONOMIST');
+  assert.equal(verifiedGap.verificationStatus, 'RESEARCHER_VERIFIED');
+  db.prepare(`UPDATE research_gaps SET verification_status = ? WHERE id = 'RGAP-01'`).run(origGap.verification_status);
+
+  // Citation Manager formatting + BibTeX export
+  const citOut = getCitationsAndNetwork('IEEE');
+  assert.ok(citOut.citations.length >= 6 && citOut.bibtex.includes('@article{'), 'Citation manager must format IEEE citations and BibTeX');
+
+  // Research Notebook reproducible experiment + cleanup
+  const expRun = runNotebookExperiment({
+    notebookId: 'NB-DEMO-01',
+    experimentName: 'QA Verification Correlation Matrix',
+    engineUsed: 'CORRELATION_MATRIX',
+    indicatorCodes: ['FX_USD_IDR', 'CPI_INFLATION_YOY', 'POLICY_RATE'],
+    actorRole: 'CHIEF_ECONOMIST',
+  });
+  assert.ok(expRun.reproducibilityHash.length >= 16, 'Notebook experiment must produce a reproducibility SHA-256 hash');
+  db.prepare(`DELETE FROM research_experiments WHERE id = ?`).run(expRun.id);
+
+  // Ontology Graph knowledge sync + cleanup of synthetic test document nodes
+  const ontSync = syncDocumentKnowledgeToOntology(docxIngest.documentId!, 'CHIEF_ECONOMIST');
+  assert.ok(ontSync.ontologyNodeId.startsWith('DATA-'), 'Ontology sync must create/link a canonical document node');
+  assert.ok(ontSync.linksCreated >= 1, 'Ontology sync must create relationship edges to EIOS indicators');
+  db.prepare(`DELETE FROM ontology_relationships WHERE source_entity_id = ? OR target_entity_id = ?`).run(ontSync.ontologyNodeId, ontSync.ontologyNodeId);
+  db.prepare(`DELETE FROM ontology_entities WHERE id = ?`).run(ontSync.ontologyNodeId);
+  db.prepare(`DELETE FROM ontology_evidence WHERE id = ?`).run(ontSync.evidenceId);
+  db.prepare(`DELETE FROM ontology_sources WHERE id = ?`).run(ontSync.sourceId);
+  db.prepare(`DELETE FROM research_documents WHERE id IN (?, ?)`).run(docxIngest.documentId!, xlsxIngest.documentId!);
+
+  // Publication export formats (Markdown, Print HTML, Word DOCX)
+  const pubMd = buildPublicationExport('PUB-DEMO-01', 'markdown');
+  const pubPdf = buildPublicationExport('PUB-DEMO-01', 'pdf');
+  const pubDoc = buildPublicationExport('PUB-DEMO-01', 'docx');
+  assert.ok(pubMd.content.includes('#') && pubPdf.filename.endsWith('.html') && pubDoc.filename.endsWith('.doc'));
+
+  // 14. DEMOGRAPHIC, CONSUMER & REGIONAL SPATIAL ECONOMIC INTELLIGENCE VERIFICATION
+  seedDemographicRegionalMetadata();
+
+  // 14.1 Verify 25 domain tables and 5-level Indonesia hierarchy + closure table
+  const demoTables = [
+    'geographic_entities', 'geographic_hierarchy', 'geographic_boundaries', 'geographic_aliases',
+    'population_observations', 'demographic_observations', 'household_income_observations',
+    'purchasing_power_observations', 'household_expenditure_observations', 'consumer_confidence_observations',
+    'poverty_observations', 'labor_market_observations', 'regional_gdp_observations',
+    'regional_industry_observations', 'regional_inflation_observations', 'regional_investment_observations',
+    'infrastructure_assets', 'transportation_networks', 'regional_trade_flows',
+    'spatial_weights_matrices', 'regional_forecasts', 'demand_forecasts',
+    'regional_scenarios', 'demographic_formula_registry', 'regional_access_logs',
+  ];
+  for (const tbl of demoTables) {
+    const tblExists = db.prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name = ?`).get(tbl);
+    assert.ok(tblExists, `Table ${tbl} must exist after demographic regional migration`);
+  }
+
+  const wsBjb = getDemographicRegionalWorkspace('GEO-KS-BJB');
+  assert.equal(wsBjb.activeGeo.bps_code, '6372', 'Kota Banjarbaru must carry official BPS code 6372');
+  assert.ok(wsBjb.hierarchyPath.length === 4, 'Banjarbaru hierarchy must trace Country -> Island Corridor -> Province -> Regency/City');
+  const wsVillage = getDemographicRegionalWorkspace('GEO-KS-BJB-SN');
+  assert.equal(wsVillage.hierarchyPath.length, 6, 'Kelurahan Syamsudin Noor must trace full 6-node / 5-tier path');
+
+  // 14.2 Verify pure mathematical formulas (population, dependency, real/disposable income, Fisher wage, MPC, elasticity, Gini, LQ, Shift-Share, Haversine)
+  assert.equal(calcPopulationGrowthRate(102350, 100000), 2.35);
+  assert.equal(calcDependencyRatio(25000, 7000, 68000), 47.06);
+  assert.equal(calcRealIncome(6840000, 114), 6000000);
+  assert.equal(calcDisposableIncome(10000000, 10), 9000000);
+  assert.equal(calcRealWageGrowthExact(6.1, 2.41), 3.603);
+  assert.equal(calcMarginalPropensityToConsume(720000, 1000000), 0.72);
+  assert.equal(calcDemoElasticity(12, 10), 1.2);
+  const giniVal = calcGroupedGiniRatio([0.07, 0.11, 0.15, 0.22, 0.45]);
+  assert.ok(giniVal > 0.3 && giniVal < 0.45, 'Grouped Gini calculation must be inside [0.30, 0.45]');
+  assert.equal(calcLocationQuotient(300, 1000, 15000, 100000), 2);
+  const ssCheck = calcShiftShare(1000, 1250, 0.1, 0.15);
+  assert.equal(ssCheck.reconciledSum, 250, 'Shift-Share decomposition (NS + IM + RS) must reconcile exactly');
+  const distBdjBjm = haversineKm(-3.4423, 114.7625, -3.3324, 114.5681);
+  assert.ok(distBdjBjm > 20 && distBdjBjm < 35, 'Haversine distance BDJ airport <-> Trisakti port must be ~24.8 km');
+
+  // 14.3 Verify Industry LQ, Spatial Econometrics (Moran's I, Geary's C, SAR, SEM, SDM, GWR, Convergence)
+  const wsKs = getDemographicRegionalWorkspace('GEO-KS');
+  const ksMining = wsKs.industryLqAndShiftShare.find((s: any) => s.sectorCode === 'MINING_QUARRY');
+  assert.ok(ksMining && ksMining.locationQuotient > 2.0, 'Kalimantan Selatan mining LQ must exceed 2.0');
+
+  const spatialOut = computeSpatialEconometrics({ metric: 'PDRB_PER_CAPITA', weightMethod: 'INVERSE_DISTANCE', persist: false });
+  assert.ok(Number.isFinite(spatialOut.moranI) && Number.isFinite(spatialOut.gearyC), 'Spatial econometrics must compute valid Moran I and Geary C');
+  assert.ok(spatialOut.regionsLisa.length >= 6 && spatialOut.models.gwrLocal.length >= 6, 'LISA and GWR must cover seeded Indonesian provinces/regencies');
+  assert.ok(spatialOut.nonCausalityNote.includes('BUKAN bukti kausalitas'), 'Spatial econometrics must carry non-causality disclaimer');
+
+  // 14.4 Verify Trade Separation (INTERREGIONAL_DOMESTIC vs INTERNATIONAL_EXPORT)
+  const domFlows = wsKs.tradeFlows.filter((f: any) => f.trade_scope === 'INTERREGIONAL_DOMESTIC');
+  const intlFlows = wsKs.tradeFlows.filter((f: any) => f.trade_scope === 'INTERNATIONAL_EXPORT');
+  assert.ok(domFlows.length >= 5 && intlFlows.length >= 2, 'Trade flows must distinctly separate domestic interregional and international export flows');
+
+  // 14.5 Verify Location Intelligence Scoring, Holt Forecasting & Kalsel 10-Q Diagnostics
+  const locOut = computeLocationIntelligenceScore({ wMarket: 0.25, wPurchasingPower: 0.35, wInfra: 0.2, wLabor: 0.1, wGrowth: 0.1 });
+  assert.ok(locOut.rankings.length >= 8 && locOut.rankings[0].compositeScore > 0, 'Location intelligence ranking must score all regencies/provinces');
+
+  const fcOut = forecastDemographicOrRegional({ geoId: 'GEO-KS-BJB', indicatorKey: 'PDRB', horizonYears: 4, actorRole: 'CHIEF_ECONOMIST', persist: false });
+  assert.equal(fcOut.points.length, 10, '6 historical years + 4 forecast years = 10 data points');
+  assert.ok(Number.isFinite(fcOut.accuracy.mapePct), 'Forecast must include backtest MAPE');
+
+  const kalselDiag = runKalselCaseStudyDiagnostics();
+  assert.equal(kalselDiag.tenQuestions.length, 10, 'Kalsel diagnostic template must answer all 10 mandated questions');
+
+  // 14.6 Verify Statistical Disclosure Control (SDC), 12 Agents, Custom Scenario, EIOS Ontology Sync + Cleanup
+  assert.equal(REGIONAL_COPILOT_AGENTS.length, 12, 'AI Regional Copilot must define all 12 specialist agents');
+  assert.throws(() => validateStatisticalDisclosure({ householdsCount: 3 }), /Statistical Disclosure Control/);
+  assert.throws(() => validateStatisticalDisclosure({ householdsCount: 50, containsIndividualPii: true }), /Statistical Disclosure Control/);
+
+  const customScen = runCustomRegionalScenario({
+    geoId: 'GEO-KS-BJB',
+    name: 'Verification Synthetic Kalsel Scenario',
+    commodityShockPct: -15,
+    inflationShockPct: 1.2,
+    infraCapexBoostPct: 10,
+    actorRole: 'CHIEF_ECONOMIST',
+  });
+  assert.ok(Number.isFinite(customScen.projectedPdrbGrowthPct));
+  db.prepare(`DELETE FROM regional_scenarios WHERE id = ?`).run(customScen.id);
+
+  const regOnt = syncDemographicSignalToEiosModule({
+    geoId: 'GEO-KS-BJB',
+    targetModule: 'ONTOLOGY_GRAPH',
+    actorRole: 'CHIEF_ECONOMIST',
+  });
+  assert.equal(regOnt.ontologyNodeId, 'GEO-NODE-GEO-KS-BJB');
+  db.prepare(`DELETE FROM ontology_relationships WHERE source_entity_id = ?`).run(regOnt.ontologyNodeId);
+  db.prepare(`DELETE FROM ontology_entities WHERE id = ?`).run(regOnt.ontologyNodeId);
+  db.prepare(`DELETE FROM ontology_evidence WHERE id = 'OEV-REG-GEO-KS-BJB'`).run();
+  db.prepare(`DELETE FROM ontology_sources WHERE id = 'OSRC-REG-GEO-KS-BJB'`).run();
+
+  // 15. INVESTMENT, CAPITAL ALLOCATION & EXECUTIVE DECISION INTELLIGENCE VERIFICATION (ALL 23 TEST ITEMS)
+  seedInvestmentDecisionMetadata();
+
+  // 15.1 Schema & Baseline Data Ingestion (Market, Climate, FDI stage separation, PMDN, GFCF vs Corp Capex)
+  const invTables = [
+    'market_outlook_observations', 'investment_climate_scores', 'fdi_observations',
+    'domestic_investment_observations', 'capital_formation_observations', 'investment_profiles',
+    'investment_opportunities', 'investment_projects', 'investment_assumptions',
+    'project_cashflow_schedules', 'investment_appraisals', 'capital_budgets',
+    'capital_allocations', 'wacc_models', 'valuation_models', 'investment_scenarios',
+    'investment_risks', 'executive_briefings', 'intelligence_reports',
+    'automated_report_schedules', 'decision_memos', 'board_presentations',
+    'recommendation_trackers', 'outcome_monitoring', 'investment_formula_registry',
+  ];
+  for (const t of invTables) {
+    assert.ok(db.prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name=?`).get(t), `Table ${t} must exist`);
+  }
+
+  const fdiStages = db.prepare(`SELECT DISTINCT stage FROM fdi_observations`).all().map((r: any) => r.stage);
+  assert.ok(fdiStages.includes('ANNOUNCED') && fdiStages.includes('COMMITTED') && fdiStages.includes('REALIZED'), 'FDI must separate ANNOUNCED, COMMITTED, and REALIZED stages');
+
+  const cfScopes = db.prepare(`SELECT DISTINCT scope FROM capital_formation_observations`).all().map((r: any) => r.scope);
+  assert.ok(cfScopes.includes('NATIONAL_GFCF') && cfScopes.includes('CORPORATE_CAPEX'), 'Capital formation must separate NATIONAL_GFCF from CORPORATE_CAPEX');
+
+  // 15.2 Deterministic Project Financial Math (NPV, Multi-Sign IRR, MIRR, Payback, PI, Formula Suite)
+  const fSuite = runInvestmentFormulaVerificationSuite();
+  assert.ok(fSuite.every((f) => f.passed), 'All investment calculation formula verification checks must pass');
+
+  const cfStream = [-10_000_000_000, 3_500_000_000, 4_200_000_000, 4_800_000_000, 5_000_000_000];
+  const testNpv = calcNpv(cfStream, 10);
+  const testIrr = calcIrrWithSignCheck(cfStream);
+  const testMirr = calcMirr(cfStream, 8.5, 10.0);
+  const testPb = calcPaybackMetrics(cfStream, 10);
+  const testPi = calcProfitabilityIndex(cfStream, 10);
+  assert.ok(testNpv > 3_600_000_000 && testIrr.status === 'UNIQUE' && testMirr !== null);
+  assert.ok(testPb.paybackYears !== null && testPb.discountedPaybackYears !== null && testPb.discountedPaybackYears > testPb.paybackYears);
+  assert.ok(testPi > 1.3);
+
+  const nonConvIrr = calcIrrWithSignCheck([-100, 230, -132]);
+  assert.equal(nonConvIrr.status, 'MULTIPLE_SIGN_CHANGES', 'Non-conventional cashflow [-100, 230, -132] must flag MULTIPLE_SIGN_CHANGES');
+  assert.ok(nonConvIrr.allRootsPct.length === 2, 'Should detect both roots (10% and 20%)');
+
+  // 15.3 Nominal vs Real Project Appraisal Mode
+  const nomApp = appraiseFullProject({
+    initialInvestmentIdr: 10_000_000_000,
+    years: [
+      { periodYear: 1, capexIdr: 0, revenueIdr: 8_000_000_000, opexIdr: 4_000_000_000, depreciationIdr: 1_500_000_000, workingCapitalDeltaIdr: 200_000_000, interestIdr: 250_000_000 },
+      { periodYear: 2, capexIdr: 0, revenueIdr: 9_000_000_000, opexIdr: 4_200_000_000, depreciationIdr: 1_500_000_000, workingCapitalDeltaIdr: 100_000_000, interestIdr: 200_000_000 },
+      { periodYear: 3, capexIdr: 0, revenueIdr: 10_000_000_000, opexIdr: 4_500_000_000, depreciationIdr: 1_500_000_000, workingCapitalDeltaIdr: 100_000_000, interestIdr: 150_000_000 },
+    ],
+    discountRatePct: 11.45,
+    financeRatePct: 8.75,
+    reinvestRatePct: 10.5,
+    taxRatePct: 22,
+    inflationRatePct: 2.8,
+    cashflowBasis: 'NOMINAL',
+    taxBasis: 'AFTER_TAX',
+    leverageBasis: 'UNLEVERED',
+  });
+  const realApp = appraiseFullProject({
+    initialInvestmentIdr: 10_000_000_000,
+    years: [
+      { periodYear: 1, capexIdr: 0, revenueIdr: 8_000_000_000, opexIdr: 4_000_000_000, depreciationIdr: 1_500_000_000, workingCapitalDeltaIdr: 200_000_000, interestIdr: 250_000_000 },
+      { periodYear: 2, capexIdr: 0, revenueIdr: 9_000_000_000, opexIdr: 4_200_000_000, depreciationIdr: 1_500_000_000, workingCapitalDeltaIdr: 100_000_000, interestIdr: 200_000_000 },
+      { periodYear: 3, capexIdr: 0, revenueIdr: 10_000_000_000, opexIdr: 4_500_000_000, depreciationIdr: 1_500_000_000, workingCapitalDeltaIdr: 100_000_000, interestIdr: 150_000_000 },
+    ],
+    discountRatePct: 8.41, // Fisher real rate matching 11.45% nominal and 2.8% inflation
+    financeRatePct: 8.75,
+    reinvestRatePct: 10.5,
+    taxRatePct: 22,
+    inflationRatePct: 2.8,
+    cashflowBasis: 'REAL',
+    taxBasis: 'AFTER_TAX',
+    leverageBasis: 'UNLEVERED',
+  });
+  assert.ok(Math.abs(nomApp.npvIdr - realApp.npvIdr) < 350_000_000, 'Fisher Nominal vs Real NPV consistency must hold closely');
+
+  // 15.4 WACC (CAPM, Build-Up, Real Fisher, 5x5 Sensitivity) & Valuation EV Bridge
+  const waccCapm = calcWaccAndCostOfCapital({
+    equityMethod: 'CAPM', cashflowBasis: 'NOMINAL', riskFreeRatePct: 6.85, equityRiskPremiumPct: 5.5, beta: 1.1,
+    countryRiskPremiumPct: 1.5, pretaxCostOfDebtPct: 9.0, taxRatePct: 22, debtWeightPct: 40,
+  });
+  const waccBuild = calcWaccAndCostOfCapital({
+    equityMethod: 'BUILD_UP', cashflowBasis: 'REAL', riskFreeRatePct: 6.85, equityRiskPremiumPct: 5.5, beta: 1.1,
+    countryRiskPremiumPct: 1.5, altEquityPremiumPct: 1.0, pretaxCostOfDebtPct: 9.0, taxRatePct: 22, debtWeightPct: 40, inflationRatePct: 2.8,
+  });
+  assert.equal(waccCapm.sensitivityMatrix.length, 5, 'WACC must output 5x5 sensitivity matrix');
+  assert.ok(waccBuild.waccPct < waccCapm.nominalWaccPct, 'Real WACC must be lower than nominal WACC under positive inflation');
+
+  const valBridge = calcValuationAndEvBridge({
+    annualFcfsIdr: [20e9, 22e9, 25e9], waccPct: 11.45, terminalGrowthPct: 3.5,
+    totalDebtIdr: 50e9, cashAndEquivalentsIdr: 15e9, ebitdaIdr: 30e9, revenueIdr: 120e9, netIncomeIdr: 18e9, bookValueEquityIdr: 90e9,
+  });
+  assert.equal(valBridge.netDebtIdr, 35e9);
+  assert.equal(valBridge.equityValueIdr, valBridge.enterpriseValueIdr - 35e9, 'Equity Value must equal Enterprise Value minus Net Debt');
+
+  // 15.5 Capital Allocation 0/1 Knapsack vs IRR Benchmark + Monte Carlo + Risk Scoring
+  const allocTest = optimizeCapitalAllocation({
+    capitalCeilingIdr: 100_000_000_000,
+    objectiveMode: 'MAX_NPV_OPTIMIZATION',
+    projects: [
+      { id: 'P1', projectCode: 'P1', name: 'Small High IRR', entityId: 'ENT-MFG', capexIdr: 10e9, npvIdr: 4e9, irrPct: 35, profitabilityIndex: 1.4, paybackYears: 2, strategicFitScore: 70, riskScore: 20 },
+      { id: 'P2', projectCode: 'P2', name: 'Anchor Scale', entityId: 'ENT-LOG', capexIdr: 60e9, npvIdr: 32e9, irrPct: 24, profitabilityIndex: 1.53, paybackYears: 3, strategicFitScore: 90, riskScore: 25 },
+      { id: 'P3', projectCode: 'P3', name: 'Mid Expansion', entityId: 'ENT-ENR', capexIdr: 40e9, npvIdr: 20e9, irrPct: 22, profitabilityIndex: 1.5, paybackYears: 3.2, strategicFitScore: 85, riskScore: 30 },
+    ],
+  });
+  assert.equal(allocTest.totalPortfolioNpvIdr, 52_000_000_000, 'Knapsack must select P2 + P3 (52B NPV) over P1+P2 (36B)');
+
+  const mc1 = runInvestmentMonteCarlo({
+    initialInvestmentIdr: 40e9, baseRevenuesIdr: [25e9, 30e9, 34e9, 36e9], baseOpexIdr: [13e9, 15e9, 17e9, 18e9],
+    baseDepIdr: [5e9, 5e9, 5e9, 5e9], baseWaccPct: 11.45, taxRatePct: 22, iterations: 300, seed: 99,
+  });
+  const mc2 = runInvestmentMonteCarlo({
+    initialInvestmentIdr: 40e9, baseRevenuesIdr: [25e9, 30e9, 34e9, 36e9], baseOpexIdr: [13e9, 15e9, 17e9, 18e9],
+    baseDepIdr: [5e9, 5e9, 5e9, 5e9], baseWaccPct: 11.45, taxRatePct: 22, iterations: 300, seed: 99,
+  });
+  assert.equal(mc1.p50NpvIdr, mc2.p50NpvIdr, 'Seeded Monte Carlo simulation must be deterministically reproducible');
+
+  const rScore = scoreInvestmentRisk({ likelihoodScore: 4, impactScore: 4, probabilityPct: 45, exposureIdr: 20e9, controlEffectivenessPct: 50 });
+  assert.equal(rScore.inherentRiskScore, 16);
+  assert.equal(rScore.residualRiskScore, 8);
+  assert.equal(rScore.expectedLossIdr, 9e9);
+
+  // 15.6 Real OOXML Exports (.pptx, .xlsx, .docx) verified via JSZip archive inspection
+  const deckRow = db.prepare(`SELECT * FROM board_presentations LIMIT 1`).get() as any;
+  const pptxOut = await exportBoardPresentationPptx({
+    title: deckRow.title,
+    deckCode: deckRow.deck_code,
+    ownerRole: deckRow.owner_role,
+    modelVersion: deckRow.model_version,
+    slides: JSON.parse(deckRow.slides_json),
+  });
+  const pptxZip = await JSZip.loadAsync(Buffer.from(pptxOut.base64, 'base64'));
+  assert.ok(pptxZip.file('ppt/presentation.xml'), 'Exported PPTX must be a valid OOXML package with presentation.xml');
+  assert.ok(pptxZip.file('ppt/slides/slide10.xml'), 'Board presentation must contain all 10 mandated slides');
+
+  const xlsxOut = await exportWorkbookXlsx({
+    filenameBase: 'QA_WACC_Check',
+    sheets: [{ name: 'WACC', headers: ['Formula', 'Value'], rows: [['=1+1_injection_test', waccCapm.waccPct]] }],
+  });
+  const invXlsxZip = await JSZip.loadAsync(Buffer.from(xlsxOut.base64, 'base64'));
+  const sheetXml = await invXlsxZip.file('xl/worksheets/sheet1.xml')!.async('text');
+  assert.ok(sheetXml.includes('&apos;=1+1_injection_test') || sheetXml.includes("'=1+1_injection_test"), 'XLSX export must neutralize spreadsheet formula injection');
+
+  const docxOut = await exportDocumentDocx({
+    filenameBase: 'QA_Report_Check',
+    title: 'Verification DOCX',
+    metaLine: 'EIOS QA',
+    sections: [{ heading: 'Summary', body: 'Verified' }],
+  });
+  const invDocxZip = await JSZip.loadAsync(Buffer.from(docxOut.base64, 'base64'));
+  assert.ok(invDocxZip.file('word/document.xml'), 'Exported DOCX must contain word/document.xml');
+
+  // 15.7 Executive Briefing, Typed Report Separation, Human-Only SoD Decision Memo Workflow, Copilot Agent Registry
+  const qaBrief = generateExecutiveBriefing({ cadence: 'DAILY', entityId: 'ALL', actorRole: 'CHIEF_ECONOMIST' });
+  const qaRpt = generateTypedIntelligenceReport({ reportType: 'ECONOMIC_OUTLOOK', entityId: 'ALL', actorRole: 'CHIEF_ECONOMIST' });
+  assert.ok(qaRpt.actualData && qaRpt.forecasts && qaRpt.assumptions.length > 0 && qaRpt.analystInterpretations.length > 0);
+  db.prepare(`DELETE FROM executive_briefings WHERE id = ?`).run(qaBrief.id);
+  db.prepare(`DELETE FROM intelligence_reports WHERE id = ?`).run(qaRpt.id);
+
+  // Create synthetic Decision Memo and test SoD + AI human-only enforcement via in-memory Express app + cleanup
+  const qaMemoId = 'MEMO-QA-TEST';
+  db.prepare(`
+    INSERT INTO decision_memos
+    (id, memo_code, entity_id, project_id, linked_decision_id, linked_workflow_id, decision_category, title, decision_owner, decision_context, problem_statement, strategic_objective, supporting_evidence_json, alternatives_json, financial_implications, economic_implications, risk_assessment, scenario_comparison, recommended_alternative, required_resources_idr, implementation_plan, approval_authority, approval_status, created_by_role, approved_by_role, approved_at, review_schedule, decision_history_json, version_no, created_at)
+    VALUES (?, 'DM-QA-01', 'ENT-HOLD', NULL, NULL, NULL, 'CAPITAL_ALLOCATION', 'QA Test Memo', 'COO', 'ctx', 'prob', 'obj', '["ev"]', '[{"option":"A"}]', 'fin', 'econ', 'risk', 'scen', 'Opt A', 1000000000, 'plan', 'CEO / CFO', 'SUBMITTED', 'COO', NULL, NULL, 'T+90', '[]', 1, ?)
+  `).run(qaMemoId, new Date().toISOString());
+
+  assert.throws(
+    () => approveOrRejectDecisionMemo({ memoId: qaMemoId, decision: 'APPROVED', actorRole: 'AI_COPILOT', note: 'ai', isAiAutomated: true }),
+    /AI tidak diperbolehkan/
+  );
+  assert.throws(
+    () => approveOrRejectDecisionMemo({ memoId: qaMemoId, decision: 'APPROVED', actorRole: 'COO', note: 'self' }),
+    /Segregation of Duties/
+  );
+  const approvedMemo = approveOrRejectDecisionMemo({ memoId: qaMemoId, decision: 'APPROVED', actorRole: 'CFO', note: 'Verified CFO approval' });
+  assert.equal(approvedMemo.approvalStatus, 'APPROVED');
+  db.prepare(`DELETE FROM decision_memos WHERE id = ?`).run(qaMemoId);
+
+  // Verify RBAC Read-Only rejection & workspace route via Express
+  const invApp = express();
+  invApp.use(express.json());
+  invApp.use('/api/v1/investment-decision', investmentDecisionRouter);
+  const invServer = invApp.listen(0);
+  const invPort = (invServer.address() as any).port;
+  try {
+    const wsRes = await fetch(`http://127.0.0.1:${invPort}/api/v1/investment-decision/workspace?entityId=ENT-MFG`, {
+      headers: { 'x-eios-role': 'CFO' },
+    });
+    assert.equal(wsRes.status, 200, 'Workspace endpoint must return 200 with multi-entity filter');
+    const wsJson = (await wsRes.json()) as any;
+    assert.ok(wsJson.projects.every((p: any) => p.entity_id === 'ENT-MFG'), 'Entity filter must isolate ENT-MFG projects');
+    assert.equal(wsJson.copilotAgents.length, 13, 'AI Investment Copilot must register all 13 specialist agents');
+
+    const roRes = await fetch(`http://127.0.0.1:${invPort}/api/v1/investment-decision/risks`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-eios-role': 'INTERNAL_AUDITOR' },
+      body: JSON.stringify({ riskCategory: 'MARKET', title: 'Should Fail' }),
+    });
+    assert.equal(roRes.status, 403, 'Read-only role INTERNAL_AUDITOR must receive 403 on write operations');
+  } finally {
+    invServer.close();
+  }
+
+  assert.equal(INVESTMENT_COPILOT_AGENTS.length, 13);
 
   console.log('ALL EIOS ECONOMIC INTELLIGENCE VERIFICATION TESTS PASSED!');
 }

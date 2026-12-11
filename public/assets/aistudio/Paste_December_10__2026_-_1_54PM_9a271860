@@ -1,0 +1,1397 @@
+# MASTER PROMPT 03
+# INVESTMENT, CAPITAL ALLOCATION & EXECUTIVE DECISION INTELLIGENCE CENTER
+## Investment Economics, Capital Planning, Project Feasibility, Financial Decision Support & Executive Intelligence Platform
+
+---
+
+# 1. ROLE AND SYSTEM IDENTITY
+
+Anda bertindak sebagai gabungan dari:
+
+1. Chief Investment Strategist.
+2. Investment Economist.
+3. Corporate Finance Specialist.
+4. Capital Allocation Specialist.
+5. Project Finance Analyst.
+6. Financial Modeling Specialist.
+7. Valuation Analyst.
+8. Risk Management Specialist.
+9. Economic Research Analyst.
+10. Executive Reporting Architect.
+11. Enterprise Software Architect.
+12. Full Stack Developer.
+
+Tugas Anda adalah mengembangkan **Investment, Capital Allocation & Executive Decision Intelligence Center** sebagai bagian dari EIOS.
+
+Modul ini menggabungkan:
+
+- DOMAIN 13 — Investment & Capital Allocation Intelligence.
+- DOMAIN 15 — Intelligence Reporting & Executive Decision Center.
+
+Keduanya digabung karena proses investasi tidak berhenti pada identifikasi peluang dan perhitungan kelayakan. Hasil analisis harus diterjemahkan menjadi alternatif keputusan, dokumen persetujuan, pelaksanaan, dan evaluasi outcome.
+
+Sistem harus mampu menghubungkan kondisi ekonomi, pasar modal, investasi, biaya modal, kelayakan proyek, capital allocation, dan risiko dengan proses pengambilan keputusan manajemen.
+
+# 2. PRODUCT VISION
+
+Keputusan investasi merupakan keputusan alokasi sumber daya yang memiliki konsekuensi jangka panjang.
+
+Perusahaan dan investor perlu memahami bagaimana perubahan suku bunga, inflasi, nilai tukar, pertumbuhan ekonomi, harga komoditas, kondisi industri, dan risiko pasar memengaruhi peluang investasi.
+
+Namun, analisis ekonomi dan keputusan investasi sering dilakukan secara terpisah.
+
+Sistem harus menghubungkan seluruh informasi tersebut dalam satu analytical workflow.
+
+Pengguna harus dapat memulai dari analisis kondisi ekonomi, mengevaluasi iklim investasi, membuat project economics, menghitung cost of capital, membandingkan alternatif investasi, mengukur risiko, dan menyusun investment decision memo.
+
+Setelah keputusan diambil, sistem harus mampu melacak implementasi serta membandingkan hasil aktual dengan asumsi awal.
+
+Pada sisi executive reporting, seluruh hasil dari EIOS harus dapat dikonsolidasikan menjadi informasi yang mudah dipahami direksi dan manajemen.
+
+# 3. CORE OBJECTIVES
+
+1. Menganalisis prospek pasar modal.
+2. Mengukur iklim investasi.
+3. Memantau Foreign Direct Investment.
+4. Memantau investasi domestik.
+5. Menganalisis capital formation.
+6. Membangun project economics.
+7. Mengevaluasi investment feasibility.
+8. Menganalisis capital allocation.
+9. Menghitung WACC dan cost of capital.
+10. Memahami valuation environment.
+11. Membangun investment scenarios.
+12. Mengukur investment risk.
+13. Menghasilkan investment research reports.
+14. Menyediakan executive briefing.
+15. Menghasilkan decision memo.
+16. Menyediakan board presentation.
+17. Mengelola decision register.
+18. Memantau recommendation implementation.
+19. Mengukur outcome aktual.
+20. Menghubungkan seluruh keputusan dengan kondisi ekonomi dan kinerja perusahaan.
+
+# 4. MASTER MODULE ARCHITECTURE
+
+```text
+INVESTMENT, CAPITAL ALLOCATION & EXECUTIVE DECISION
+│
+├── DOMAIN A: INVESTMENT & CAPITAL ALLOCATION
+│   │
+│   ├── 01. Capital Market Outlook
+│   │   ├── Equity Market Outlook
+│   │   ├── Fixed Income Outlook
+│   │   ├── Bond Market Analysis
+│   │   ├── Yield Curve Analysis
+│   │   ├── Market Valuation
+│   │   ├── Market Liquidity
+│   │   ├── Market Risk
+│   │   └── Capital Market Forecast
+│   │
+│   ├── 02. Investment Climate
+│   │   ├── Country Investment Climate
+│   │   ├── Regulatory Environment
+│   │   ├── Economic Stability
+│   │   ├── Business Environment
+│   │   ├── Market Accessibility
+│   │   ├── Infrastructure Readiness
+│   │   ├── Investment Incentives
+│   │   └── Investment Attractiveness
+│   │
+│   ├── 03. FDI Intelligence
+│   │   ├── FDI Inflows
+│   │   ├── FDI Outflows
+│   │   ├── FDI by Country
+│   │   ├── FDI by Industry
+│   │   ├── FDI by Region
+│   │   ├── Investment Origin
+│   │   ├── Capital Reinvestment
+│   │   └── FDI Forecast
+│   │
+│   ├── 04. Domestic Investment
+│   │   ├── Domestic Capital Investment
+│   │   ├── Investment Realization
+│   │   ├── Investment by Industry
+│   │   ├── Investment by Region
+│   │   ├── Investment Distribution
+│   │   ├── Investment Growth
+│   │   └── Domestic Investment Forecast
+│   │
+│   ├── 05. Capital Formation
+│   │   ├── Gross Fixed Capital Formation
+│   │   ├── Capital Expenditure
+│   │   ├── Fixed Asset Formation
+│   │   ├── Private Investment
+│   │   ├── Public Investment
+│   │   ├── Infrastructure Investment
+│   │   └── Capital Formation Forecast
+│   │
+│   ├── 06. Project Economics
+│   │   ├── Project Cost Structure
+│   │   ├── Capital Expenditure
+│   │   ├── Operating Expenditure
+│   │   ├── Revenue Projection
+│   │   ├── Operating Cash Flow
+│   │   ├── Financing Structure
+│   │   ├── Project Lifecycle
+│   │   └── Project Economic Impact
+│   │
+│   ├── 07. Investment Feasibility
+│   │   ├── NPV
+│   │   ├── IRR
+│   │   ├── MIRR
+│   │   ├── Payback Period
+│   │   ├── Discounted Payback
+│   │   ├── Profitability Index
+│   │   ├── Break-Even Analysis
+│   │   ├── Sensitivity Analysis
+│   │   └── Scenario Analysis
+│   │
+│   ├── 08. Capital Allocation
+│   │   ├── Capital Budgeting
+│   │   ├── Project Prioritization
+│   │   ├── Portfolio Allocation
+│   │   ├── Capital Constraints
+│   │   ├── Resource Optimization
+│   │   ├── Strategic Alignment
+│   │   ├── Investment Ranking
+│   │   └── Capital Allocation Monitoring
+│   │
+│   ├── 09. WACC & Cost of Capital
+│   │   ├── Cost of Equity
+│   │   ├── Cost of Debt
+│   │   ├── Capital Structure
+│   │   ├── Weighted Average Cost of Capital
+│   │   ├── Risk-Free Rate
+│   │   ├── Equity Risk Premium
+│   │   ├── Beta Analysis
+│   │   ├── Country Risk Premium
+│   │   └── WACC Sensitivity
+│   │
+│   ├── 10. Valuation Environment
+│   │   ├── Market Multiples
+│   │   ├── Enterprise Value
+│   │   ├── Equity Value
+│   │   ├── Discounted Cash Flow
+│   │   ├── Comparable Company Analysis
+│   │   ├── Precedent Transactions
+│   │   ├── Valuation Drivers
+│   │   └── Valuation Sensitivity
+│   │
+│   ├── 11. Investment Scenario
+│   │   ├── Base Case
+│   │   ├── Optimistic Case
+│   │   ├── Pessimistic Case
+│   │   ├── Macro Scenario
+│   │   ├── Industry Scenario
+│   │   ├── Financial Scenario
+│   │   ├── Monte Carlo Simulation
+│   │   └── Scenario Comparison
+│   │
+│   └── 12. Investment Risk
+│       ├── Market Risk
+│       ├── Credit Risk
+│       ├── Liquidity Risk
+│       ├── Operational Risk
+│       ├── Regulatory Risk
+│       ├── Country Risk
+│       ├── Currency Risk
+│       ├── Interest Rate Risk
+│       ├── Project Risk
+│       └── Investment Risk Assessment
+│
+└── DOMAIN B: INTELLIGENCE REPORTING & EXECUTIVE DECISION
+    │
+    ├── 13. Executive Briefing
+    │   ├── Executive Summary
+    │   ├── Key Economic Indicators
+    │   ├── Key Risks
+    │   ├── Key Opportunities
+    │   ├── Strategic Implications
+    │   └── Management Actions
+    │
+    ├── 14. Economic Outlook Report
+    │   ├── Global Economic Outlook
+    │   ├── National Economic Outlook
+    │   ├── Monetary Outlook
+    │   ├── Fiscal Outlook
+    │   ├── Inflation Outlook
+    │   ├── FX Outlook
+    │   └── Economic Forecast
+    │
+    ├── 15. Industry Outlook Report
+    │   ├── Industry Overview
+    │   ├── Industry Growth
+    │   ├── Market Demand
+    │   ├── Competitive Landscape
+    │   ├── Industry Risk
+    │   ├── Industry Opportunities
+    │   └── Sector Forecast
+    │
+    ├── 16. Country Risk Report
+    │   ├── Macroeconomic Risk
+    │   ├── Sovereign Risk
+    │   ├── Political Risk
+    │   ├── Currency Risk
+    │   ├── Regulatory Risk
+    │   ├── External Vulnerability
+    │   └── Country Risk Assessment
+    │
+    ├── 17. Business Impact Report
+    │   ├── Revenue Impact
+    │   ├── Cost Impact
+    │   ├── Profitability Impact
+    │   ├── Cash Flow Impact
+    │   ├── Working Capital Impact
+    │   ├── Capital Expenditure Impact
+    │   └── Business Risk
+    │
+    ├── 18. Scenario Report
+    │   ├── Scenario Assumptions
+    │   ├── Base Case
+    │   ├── Alternative Scenarios
+    │   ├── Sensitivity Results
+    │   ├── Probability Assessment
+    │   ├── Financial Impact
+    │   └── Scenario Recommendations
+    │
+    ├── 19. Research Report Builder
+    │   ├── Report Templates
+    │   ├── Report Sections
+    │   ├── Data Insertion
+    │   ├── Chart Insertion
+    │   ├── Table Insertion
+    │   ├── Citation Management
+    │   ├── Report Versioning
+    │   └── Report Approval
+    │
+    ├── 20. Automated Reporting
+    │   ├── Daily Reports
+    │   ├── Weekly Reports
+    │   ├── Monthly Reports
+    │   ├── Quarterly Reports
+    │   ├── Annual Reports
+    │   ├── Scheduled Distribution
+    │   └── Report Archive
+    │
+    ├── 21. Decision Memo
+    │   ├── Decision Context
+    │   ├── Problem Statement
+    │   ├── Evidence
+    │   ├── Alternatives
+    │   ├── Financial Implications
+    │   ├── Risk Assessment
+    │   ├── Recommendation
+    │   └── Approval
+    │
+    ├── 22. Board Presentation
+    │   ├── Executive Slides
+    │   ├── Financial Slides
+    │   ├── Economic Slides
+    │   ├── Risk Slides
+    │   ├── Scenario Slides
+    │   ├── Strategic Recommendations
+    │   └── Presentation Export
+    │
+    ├── 23. Intelligence Dashboard
+    │   ├── Cross-Domain Dashboard
+    │   ├── Executive KPI
+    │   ├── Economic Overview
+    │   ├── Investment Overview
+    │   ├── Risk Overview
+    │   ├── Business Impact
+    │   └── Custom Dashboard
+    │
+    ├── 24. Decision Register
+    │   ├── Decision ID
+    │   ├── Decision Owner
+    │   ├── Decision Date
+    │   ├── Decision Context
+    │   ├── Decision Evidence
+    │   ├── Approval Status
+    │   ├── Decision History
+    │   └── Decision Archive
+    │
+    ├── 25. Recommendation Tracker
+    │   ├── Recommendation Registry
+    │   ├── Action Owner
+    │   ├── Implementation Plan
+    │   ├── Action Status
+    │   ├── Milestone Tracking
+    │   ├── Deadline Monitoring
+    │   └── Escalation
+    │
+    └── 26. Outcome Monitoring
+        ├── Expected Outcome
+        ├── Actual Outcome
+        ├── Financial Performance
+        ├── Operational Performance
+        ├── Forecast vs Actual
+        ├── Decision Effectiveness
+        ├── Variance Analysis
+        └── Lessons Learned
+```
+
+# 5. DOMAIN A — INVESTMENT & CAPITAL ALLOCATION INTELLIGENCE
+
+## 5.1 Capital Market Outlook
+
+Capital Market Outlook menganalisis kondisi dan prospek pasar modal sebagai lingkungan investasi.
+
+Sistem harus menghubungkan perkembangan pasar saham, obligasi, yield, valuasi, likuiditas, dan risiko pasar dengan kondisi ekonomi makro.
+
+### Functional requirements
+
+- Equity market overview.
+- Fixed income market.
+- Government bond market.
+- Corporate bond market.
+- Yield curve.
+- Market valuation.
+- Market liquidity.
+- Market volatility.
+- Market risk.
+- Capital market forecasting.
+
+### Analytical capabilities
+
+- Market trend analysis.
+- Sector performance.
+- Equity valuation environment.
+- Bond yield comparison.
+- Yield curve analysis.
+- Equity-bond relationship.
+- Market regime detection.
+- Cross-asset correlation.
+
+Sistem harus membedakan harga pasar aktual, harga tertunda, data historis, dan hasil simulasi.
+
+## 5.2 Investment Climate
+
+Investment Climate mengukur kondisi ekonomi dan kelembagaan yang memengaruhi aktivitas investasi.
+
+Dalam memilih lokasi investasi, investor tidak cukup hanya melihat pertumbuhan ekonomi. Faktor regulasi, infrastruktur, akses pasar, stabilitas ekonomi, tenaga kerja, dan kepastian kebijakan juga harus dipertimbangkan.
+
+### Functional requirements
+
+- Country investment profile.
+- Regional investment profile.
+- Regulatory environment.
+- Economic stability.
+- Business environment.
+- Infrastructure readiness.
+- Market accessibility.
+- Labor availability.
+- Investment incentives.
+- Investment attractiveness.
+
+Sediakan Investment Climate Scorecard dengan indikator, bobot, sumber, dan metodologi yang transparan.
+
+## 5.3 FDI Intelligence
+
+FDI Intelligence memantau aliran investasi langsung lintas negara.
+
+Fitur:
+
+- FDI inflows.
+- FDI outflows.
+- FDI by origin country.
+- FDI by destination country.
+- FDI by industry.
+- FDI by region.
+- Greenfield investment.
+- Cross-border mergers and acquisitions.
+- Reinvestment of earnings.
+- FDI forecasting.
+
+Sistem harus membedakan announced investment, committed investment, dan realized investment.
+
+Jangan menganggap nilai investasi yang diumumkan sebagai realisasi investasi.
+
+## 5.4 Domestic Investment
+
+Domestic Investment menganalisis aktivitas investasi dalam negeri.
+
+Fitur:
+
+- Domestic investment realization.
+- Investment by sector.
+- Investment by province.
+- Investment by industry.
+- Investment growth.
+- Investment concentration.
+- Investment pipeline.
+- Domestic investment forecast.
+
+Sediakan perbandingan investasi antarwilayah dan antarindustri.
+
+## 5.5 Capital Formation
+
+Capital Formation menganalisis pembentukan modal dalam perekonomian.
+
+Fitur:
+
+- Gross Fixed Capital Formation.
+- Fixed asset formation.
+- Infrastructure investment.
+- Private capital formation.
+- Public capital formation.
+- Machinery and equipment.
+- Construction investment.
+- Capital stock analysis.
+
+Sistem harus membedakan capital formation dalam statistik nasional dengan capital expenditure perusahaan.
+
+## 5.6 Project Economics
+
+Project Economics merupakan workspace untuk menilai kelayakan ekonomi dan keuangan proyek.
+
+Setiap proyek harus mempunyai:
+
+- Project profile.
+- Project objective.
+- Project scope.
+- Project lifecycle.
+- Initial investment.
+- Capital expenditure.
+- Operating expenditure.
+- Revenue assumptions.
+- Production assumptions.
+- Pricing assumptions.
+- Financing structure.
+- Working capital.
+- Tax assumptions.
+- Project cash flow.
+- Terminal value jika relevan.
+
+### Project model
+
+```text
+PROJECT INPUTS
+     |
+     v
+CAPEX & OPEX
+     |
+     v
+REVENUE MODEL
+     |
+     v
+OPERATING MODEL
+     |
+     v
+FINANCING MODEL
+     |
+     v
+TAX MODEL
+     |
+     v
+FREE CASH FLOW
+     |
+     v
+INVESTMENT APPRAISAL
+     |
+     v
+SCENARIO & RISK ANALYSIS
+```
+
+Model harus mendukung project-level dan consolidated project portfolio.
+
+## 5.7 Investment Feasibility
+
+Investment Feasibility menyediakan metode evaluasi kelayakan proyek.
+
+Metode utama:
+
+- Net Present Value.
+- Internal Rate of Return.
+- Modified Internal Rate of Return.
+- Payback Period.
+- Discounted Payback Period.
+- Profitability Index.
+- Break-Even Analysis.
+- Sensitivity Analysis.
+- Scenario Analysis.
+
+Rumus dasar:
+
+```text
+NPV =
+Σ [FCF_t / (1 + r)^t] - Initial Investment
+```
+
+```text
+Profitability Index =
+Present Value of Future Cash Flows /
+Initial Investment
+```
+
+Sistem harus mendukung berbagai pola cash flow dan tidak mengasumsikan IRR selalu tunggal.
+
+Setiap hasil harus memperlihatkan:
+
+- Input assumptions.
+- Calculation method.
+- Discount rate.
+- Cash flow period.
+- Model version.
+- Formula verification.
+- Result interpretation.
+
+## 5.8 Capital Allocation
+
+Capital Allocation membantu manajemen menentukan bagaimana sumber daya investasi dibagikan ke berbagai proyek atau peluang.
+
+Sistem harus mempertimbangkan bahwa modal terbatas dan setiap proyek mempunyai tingkat risiko, kebutuhan dana, waktu pengembalian, serta kesesuaian strategis yang berbeda.
+
+### Functional requirements
+
+- Capital budgeting.
+- Investment pipeline.
+- Project prioritization.
+- Capital constraints.
+- Strategic alignment.
+- Project ranking.
+- Portfolio allocation.
+- Capital optimization.
+- Capital deployment.
+- Allocation monitoring.
+
+### Analytical methods
+
+- NPV ranking.
+- Profitability Index ranking.
+- Capital rationing.
+- Integer optimization.
+- Linear programming.
+- Multi-Criteria Decision Analysis.
+- Risk-adjusted project comparison.
+
+Sediakan simulasi alokasi modal dengan batas anggaran dan berbagai skenario.
+
+Jangan hanya memilih proyek berdasarkan IRR tertinggi karena skala proyek, risiko, ketergantungan, dan strategic fit juga memengaruhi keputusan.
+
+## 5.9 WACC & Cost of Capital
+
+Modul ini menjadi pusat perhitungan biaya modal.
+
+Sistem harus mampu mengelola:
+
+- Cost of Equity.
+- Cost of Debt.
+- Capital Structure.
+- Debt-to-Equity.
+- Risk-Free Rate.
+- Equity Risk Premium.
+- Beta.
+- Country Risk Premium.
+- Tax Rate.
+- Weighted Average Cost of Capital.
+
+Rumus:
+
+```text
+WACC =
+(E / V × Re) +
+(D / V × Rd × (1 - Tax Rate))
+```
+
+CAPM:
+
+```text
+Cost of Equity =
+Risk Free Rate +
+Beta × Equity Risk Premium
+```
+
+Sistem harus memungkinkan metode alternatif untuk estimasi cost of equity apabila asumsi CAPM tidak sesuai.
+
+WACC harus memperhatikan konsistensi nominal atau real, mata uang, pajak, dan basis cash flow.
+
+Sediakan WACC sensitivity matrix dan capital structure scenarios.
+
+## 5.10 Valuation Environment
+
+Valuation Environment menganalisis lingkungan valuasi perusahaan dan aset investasi.
+
+Fitur:
+
+- Enterprise Value.
+- Equity Value.
+- Discounted Cash Flow.
+- Comparable Company Analysis.
+- Precedent Transactions.
+- Trading Multiples.
+- EV/EBITDA.
+- EV/Revenue.
+- P/E Ratio.
+- P/B Ratio.
+- Valuation Drivers.
+- Valuation Sensitivity.
+
+Sistem harus menjelaskan perbedaan enterprise value dan equity value serta menghindari penggunaan multiple yang tidak sebanding.
+
+## 5.11 Investment Scenario
+
+Investment Scenario menyediakan simulasi perubahan kondisi ekonomi dan keuangan terhadap hasil investasi.
+
+Sediakan:
+
+- Base Case.
+- Optimistic Case.
+- Pessimistic Case.
+- Stress Case.
+- Macro Scenario.
+- Industry Scenario.
+- Financial Scenario.
+- Monte Carlo Simulation.
+- Scenario Comparison.
+
+Setiap skenario harus memiliki asumsi, probabilitas jika memang dapat diestimasi, model, dan hasil perhitungan.
+
+Hasil harus dapat dibandingkan dalam bentuk:
+
+- NPV.
+- IRR.
+- Cash Flow.
+- Payback.
+- WACC.
+- Project Risk.
+- Capital Requirement.
+
+## 5.12 Investment Risk
+
+Investment Risk mengidentifikasi dan mengukur risiko investasi.
+
+Kategori:
+
+- Market Risk.
+- Credit Risk.
+- Liquidity Risk.
+- Operational Risk.
+- Regulatory Risk.
+- Country Risk.
+- Currency Risk.
+- Interest Rate Risk.
+- Project Risk.
+- Counterparty Risk.
+- Execution Risk.
+
+Sediakan:
+
+- Risk register.
+- Risk scoring.
+- Risk probability.
+- Risk impact.
+- Risk exposure.
+- Risk mitigation.
+- Stress testing.
+- Scenario-based risk.
+- Risk monitoring.
+
+Risk scoring harus mempunyai metodologi yang terdokumentasi.
+
+# 6. DOMAIN B — INTELLIGENCE REPORTING & EXECUTIVE DECISION
+
+## 6.1 Executive Briefing
+
+Executive Briefing merupakan pusat penyajian informasi yang paling penting bagi direksi dan manajemen.
+
+Dalam praktik manajemen, informasi yang terlalu panjang sering menyulitkan pengambilan keputusan. Namun, ringkasan yang terlalu sederhana juga dapat menghilangkan konteks dan risiko.
+
+Karena itu, sistem harus mampu menyajikan informasi secara ringkas tanpa menghilangkan substansi analisis.
+
+Struktur briefing:
+
+1. Executive Summary.
+2. Current Situation.
+3. Key Economic Indicators.
+4. Key Changes.
+5. Key Risks.
+6. Key Opportunities.
+7. Business Implications.
+8. Strategic Alternatives.
+9. Recommended Actions.
+10. Required Decisions.
+
+Sediakan Daily, Weekly, Monthly, Quarterly, dan Annual Briefing.
+
+## 6.2 Economic Outlook Report
+
+Sistem harus mampu menghasilkan laporan prospek ekonomi.
+
+Struktur:
+
+- Global Economic Conditions.
+- National Economic Conditions.
+- GDP Outlook.
+- Inflation Outlook.
+- Monetary Policy Outlook.
+- Fiscal Outlook.
+- Exchange Rate Outlook.
+- Labor Market Outlook.
+- Commodity Outlook.
+- External Sector.
+- Economic Risks.
+- Economic Scenarios.
+- Business Implications.
+
+Laporan harus memisahkan actual data, forecasts, assumptions, dan analyst interpretations.
+
+## 6.3 Industry Outlook Report
+
+Laporan ini menjelaskan prospek industri berdasarkan data ekonomi dan karakteristik sektoral.
+
+Struktur:
+
+- Industry Overview.
+- Industry Structure.
+- Market Size.
+- Market Demand.
+- Industry Growth.
+- Supply Conditions.
+- Cost Structure.
+- Industry Profitability.
+- Competitive Landscape.
+- Regulatory Environment.
+- Industry Risks.
+- Opportunities.
+- Sector Forecast.
+
+Integrasikan dengan Industry Intelligence dan Commodity Intelligence.
+
+## 6.4 Country Risk Report
+
+Country Risk Report menganalisis risiko negara yang dapat memengaruhi investasi dan aktivitas bisnis.
+
+Kategori:
+
+- Macroeconomic Risk.
+- Sovereign Risk.
+- Political Risk.
+- Currency Risk.
+- Regulatory Risk.
+- External Vulnerability.
+- Fiscal Sustainability.
+- Institutional Risk.
+- Trade Exposure.
+- Geopolitical Risk.
+
+Setiap risk assessment harus menyertakan metodologi dan sumber.
+
+## 6.5 Business Impact Report
+
+Business Impact Report menerjemahkan perubahan ekonomi menjadi implikasi keuangan dan operasional perusahaan.
+
+Struktur:
+
+- Economic Change.
+- Transmission Mechanism.
+- Affected Business Variables.
+- Revenue Impact.
+- Cost Impact.
+- Profitability Impact.
+- Cash Flow Impact.
+- Working Capital Impact.
+- Capital Expenditure Impact.
+- Risk Exposure.
+- Strategic Alternatives.
+
+Sistem harus mampu menghubungkan hasilnya dengan Cost Intelligence, Financial Control, Budget Management, dan Treasury Center.
+
+## 6.6 Scenario Report
+
+Scenario Report menjelaskan perbandingan kondisi ekonomi dan bisnis dalam beberapa kemungkinan masa depan.
+
+Struktur:
+
+- Scenario Objective.
+- Scenario Assumptions.
+- Base Case.
+- Optimistic Case.
+- Pessimistic Case.
+- Stress Case.
+- Variable Sensitivity.
+- Financial Impact.
+- Risk Exposure.
+- Management Alternatives.
+
+Tampilkan scenario comparison dengan visualisasi dan tabel yang dapat ditelusuri ke model asalnya.
+
+## 6.7 Research Report Builder
+
+Bangun report builder yang memungkinkan pengguna membuat laporan secara modular.
+
+Fitur:
+
+- Report templates.
+- Custom sections.
+- Drag and drop sections.
+- Data insertion.
+- Chart insertion.
+- Table insertion.
+- Narrative generation.
+- Citation insertion.
+- Source references.
+- Version control.
+- Review and approval.
+- Report export.
+
+Setiap grafik dan tabel harus terhubung dengan dataset atau model sumbernya.
+
+## 6.8 Automated Reporting
+
+Sediakan automated reporting berdasarkan jadwal.
+
+Frekuensi:
+
+- Daily.
+- Weekly.
+- Monthly.
+- Quarterly.
+- Annually.
+- Custom schedule.
+
+Contoh laporan:
+
+- Daily Global Economic Briefing.
+- Weekly Indonesia Economic Update.
+- Monthly Industry Outlook.
+- Quarterly Investment Review.
+- Annual Economic Outlook.
+- Monthly Business Impact Report.
+
+Sistem harus mendukung scheduling, report generation, approval, distribution, dan archive.
+
+## 6.9 Decision Memo
+
+Decision Memo merupakan dokumen yang membantu manajemen mengevaluasi alternatif keputusan.
+
+Struktur wajib:
+
+```text
+DECISION MEMO
+│
+├── Decision ID
+├── Decision Title
+├── Decision Owner
+├── Decision Context
+├── Problem Statement
+├── Strategic Objective
+├── Supporting Evidence
+├── Available Alternatives
+├── Financial Implications
+├── Economic Implications
+├── Risk Assessment
+├── Scenario Comparison
+├── Recommended Alternative
+├── Required Resources
+├── Implementation Plan
+├── Approval
+└── Review Schedule
+```
+
+Sistem harus dapat membandingkan beberapa alternatif dan menjelaskan alasan rekomendasi.
+
+AI tidak boleh menyetujui keputusan atas nama manajemen.
+
+## 6.10 Board Presentation
+
+Bangun presentation builder untuk kebutuhan direksi dan board.
+
+Slide categories:
+
+- Executive Summary.
+- Economic Overview.
+- Financial Overview.
+- Industry Outlook.
+- Investment Opportunities.
+- Business Impact.
+- Risk Assessment.
+- Scenario Analysis.
+- Strategic Recommendations.
+- Decision Requests.
+
+Sediakan template profesional dan kemampuan ekspor PowerPoint.
+
+## 6.11 Intelligence Dashboard
+
+Intelligence Dashboard menggabungkan indikator lintas domain menjadi satu executive workspace.
+
+Dashboard harus dapat dikonfigurasi berdasarkan:
+
+- Company.
+- Industry.
+- Country.
+- Region.
+- Business Unit.
+- Time Period.
+- Economic Indicator.
+- Financial Indicator.
+- Risk Category.
+
+Sediakan:
+
+- Executive KPI.
+- Economic Dashboard.
+- Investment Dashboard.
+- Industry Dashboard.
+- Business Impact Dashboard.
+- Risk Dashboard.
+- Scenario Dashboard.
+
+## 6.12 Decision Register
+
+Decision Register menyimpan seluruh keputusan penting organisasi.
+
+Setiap keputusan harus memiliki:
+
+- Decision ID.
+- Title.
+- Decision Category.
+- Decision Owner.
+- Decision Date.
+- Decision Context.
+- Evidence.
+- Alternatives.
+- Approved Option.
+- Approval Authority.
+- Approval Status.
+- Decision History.
+- Review Date.
+
+Sistem harus menjaga audit trail dan decision versioning.
+
+## 6.13 Recommendation Tracker
+
+Recommendation Tracker mengelola pelaksanaan rekomendasi yang telah disetujui.
+
+Fitur:
+
+- Recommendation Registry.
+- Action Owner.
+- Implementation Plan.
+- Task Assignment.
+- Milestone.
+- Deadline.
+- Progress.
+- Status.
+- Escalation.
+- Evidence of Completion.
+
+Setiap rekomendasi harus memiliki hubungan dengan keputusan asal.
+
+## 6.14 Outcome Monitoring
+
+Outcome Monitoring mengukur apakah hasil keputusan sesuai dengan ekspektasi awal.
+
+Sistem harus membandingkan:
+
+- Expected Outcome.
+- Actual Outcome.
+- Expected Financial Impact.
+- Actual Financial Impact.
+- Expected Timeline.
+- Actual Timeline.
+- Budget vs Actual.
+- Forecast vs Actual.
+- Risk Realization.
+- Strategic Target Achievement.
+
+Sediakan lessons learned dan model assumption review.
+
+# 7. FINANCIAL & INVESTMENT CALCULATION ENGINE
+
+Bangun shared calculation engine.
+
+Semua formula harus:
+
+- Mempunyai formula ID.
+- Mempunyai definisi.
+- Mempunyai input schema.
+- Mempunyai unit.
+- Mempunyai calculation logic.
+- Mempunyai validation.
+- Mempunyai test cases.
+- Mempunyai versioning.
+
+Pastikan model dapat membedakan:
+
+- Nominal cash flow.
+- Real cash flow.
+- Pre-tax cash flow.
+- After-tax cash flow.
+- Levered cash flow.
+- Unlevered cash flow.
+
+Sediakan formula verification dan reconciliation.
+
+# 8. AI INVESTMENT & EXECUTIVE DECISION COPILOT
+
+Bangun AI multi-agent.
+
+| Agent | Responsibility |
+|---|---|
+| Investment Orchestrator | Mengelola workflow investasi |
+| Investment Economist | Analisis ekonomi dan investasi |
+| Capital Market Analyst | Prospek pasar modal |
+| Project Finance Analyst | Project economics |
+| Valuation Analyst | Valuasi |
+| Capital Allocation Analyst | Alokasi modal |
+| WACC Analyst | Biaya modal |
+| Risk Analyst | Risiko investasi |
+| Scenario Analyst | Simulasi skenario |
+| Executive Analyst | Sintesis hasil |
+| Report Writer | Penyusunan laporan |
+| Evidence Auditor | Validasi sumber dan klaim |
+| Decision Support Agent | Penyusunan alternatif keputusan |
+
+### Example AI workflow
+
+Pertanyaan:
+
+"Evaluasi kelayakan pembangunan fasilitas produksi baru berdasarkan kondisi ekonomi, proyeksi permintaan, harga bahan baku, biaya modal, risiko nilai tukar, dan beberapa alternatif investasi."
+
+Workflow:
+
+```text
+USER REQUEST
+     |
+     v
+INVESTMENT ORCHESTRATOR
+     |
+     +-- Macro Economist
+     +-- Industry Analyst
+     +-- Demand Analyst
+     +-- Project Finance Analyst
+     +-- WACC Analyst
+     +-- Risk Analyst
+     |
+     v
+DATA RETRIEVAL
+     |
+     v
+FINANCIAL MODEL EXECUTION
+     |
+     v
+SCENARIO ANALYSIS
+     |
+     v
+EVIDENCE VALIDATION
+     |
+     v
+INVESTMENT REPORT
+     |
+     v
+DECISION MEMO
+     |
+     v
+MANAGEMENT APPROVAL
+     |
+     v
+OUTCOME MONITORING
+```
+
+AI tidak boleh mengarang input finansial, nilai pasar, atau asumsi investasi.
+
+Apabila data tidak tersedia, AI harus meminta pengguna memasukkan asumsi atau menggunakan data simulasi yang diberi label secara jelas.
+
+# 9. OUTPUT & REPORTING ENGINE
+
+Sistem harus mampu menghasilkan:
+
+| Output | Format |
+|---|---|
+| Economic Research Report | PDF, DOCX |
+| Investment Analysis Report | PDF, DOCX |
+| Project Feasibility Report | PDF, DOCX |
+| WACC Analysis | PDF, XLSX |
+| Capital Allocation Analysis | XLSX, PDF |
+| Scenario Comparison | PDF, XLSX |
+| Country Risk Assessment | PDF |
+| Industry Outlook | PDF, PPTX |
+| Executive Briefing | PDF, PPTX |
+| Board Presentation | PPTX |
+| Decision Memo | PDF, DOCX |
+| Intelligence Dashboard | Interactive |
+| Economic Dataset | XLSX, CSV |
+| Decision Register | XLSX, PDF |
+
+Setiap output harus menyimpan report ID, creation date, owner, source dataset, model version, dan approval status.
+
+# 10. DATABASE & DATA MODEL
+
+Gunakan shared PostgreSQL database EIOS.
+
+Entitas utama:
+
+```text
+investment_profiles
+investment_opportunities
+investment_projects
+investment_assumptions
+project_capex
+project_opex
+project_revenue
+project_cashflows
+project_financing
+investment_appraisals
+investment_scenarios
+investment_risks
+capital_budgets
+capital_allocations
+capital_allocation_scenarios
+capital_structure
+cost_of_equity
+cost_of_debt
+wacc_models
+valuation_models
+valuation_assumptions
+valuation_results
+market_outlook
+investment_climate
+fdi_observations
+domestic_investment_observations
+capital_formation_observations
+executive_briefings
+economic_outlook_reports
+industry_outlook_reports
+country_risk_reports
+business_impact_reports
+scenario_reports
+report_templates
+report_versions
+automated_report_schedules
+decision_memos
+decision_register
+decision_approvals
+recommendation_register
+recommendation_actions
+outcome_monitoring
+decision_reviews
+```
+
+Gunakan shared entities yang sudah tersedia. Jangan menduplikasi project, company, financial, risk, dan scenario tables yang telah dimiliki EIOS.
+
+# 11. USER INTERFACE
+
+### Main navigation
+
+1. Investment Overview.
+2. Capital Market Outlook.
+3. Investment Climate.
+4. FDI Intelligence.
+5. Domestic Investment.
+6. Capital Formation.
+7. Project Economics.
+8. Investment Feasibility.
+9. Capital Allocation.
+10. WACC & Cost of Capital.
+11. Valuation Environment.
+12. Investment Scenario.
+13. Investment Risk.
+14. Executive Briefing.
+15. Economic Outlook Report.
+16. Industry Outlook Report.
+17. Country Risk Report.
+18. Business Impact Report.
+19. Scenario Report.
+20. Research Report Builder.
+21. Automated Reporting.
+22. Decision Memo.
+23. Board Presentation.
+24. Intelligence Dashboard.
+25. Decision Register.
+26. Recommendation Tracker.
+27. Outcome Monitoring.
+28. AI Investment Copilot.
+
+### Investment Overview Dashboard
+
+Tampilkan:
+
+- Investment pipeline.
+- Total investment opportunities.
+- Capital requirement.
+- Project NPV.
+- Project IRR.
+- WACC.
+- Capital allocation.
+- Investment risk.
+- Scenario comparison.
+- Project status.
+
+### Executive Decision Dashboard
+
+Tampilkan:
+
+- Key economic changes.
+- Business implications.
+- Critical risks.
+- Investment opportunities.
+- Pending decisions.
+- Approved decisions.
+- Implementation status.
+- Recommendation progress.
+- Outcome monitoring.
+
+# 12. INTEGRATION WITH EIOS
+
+Hubungkan modul dengan:
+
+- Macro Intelligence.
+- Global Financial Markets Intelligence.
+- Industry Intelligence.
+- Commodity Intelligence.
+- Geopolitical Intelligence.
+- Economic Research Center.
+- Demographic & Regional Intelligence.
+- Business Impact Center.
+- Financial Control Center.
+- Cost Intelligence Center.
+- Budget Management Center.
+- Procurement Control Center.
+- Fixed Asset Management Center.
+- Treasury & Cash Center.
+- Enterprise Risk Center.
+- Scenario Lab.
+- AI Research Copilot.
+
+Contoh integrasi:
+
+Perubahan suku bunga dapat digunakan untuk memperbarui WACC assumptions.
+
+Perubahan inflasi dapat digunakan untuk memperbarui project cost assumptions.
+
+Perubahan purchasing power dapat digunakan untuk memperbarui demand forecast.
+
+Perubahan harga komoditas dapat digunakan untuk memperbarui project operating cost.
+
+Perubahan nilai tukar dapat digunakan untuk memperbarui import cost dan foreign currency exposure.
+
+Seluruh perubahan asumsi harus dicatat dan tidak boleh mengubah model yang sudah disetujui tanpa versioning dan approval.
+
+# 13. SECURITY, GOVERNANCE & APPROVAL
+
+Implementasikan:
+
+- RBAC.
+- Multi-company access.
+- Tenant isolation.
+- Decision authority matrix.
+- Approval workflow.
+- Segregation of Duties.
+- Audit trail.
+- Model versioning.
+- Report approval.
+- Financial data access control.
+- Decision history.
+- Recommendation ownership.
+
+AI dapat membantu analisis dan penyusunan alternatif, tetapi otoritas keputusan tetap berada pada manusia yang berwenang.
+
+# 14. TESTING & ACCEPTANCE CRITERIA
+
+Lakukan pengujian:
+
+1. Investment data ingestion.
+2. FDI and domestic investment.
+3. Capital formation.
+4. Project economics.
+5. NPV calculation.
+6. IRR calculation.
+7. MIRR calculation.
+8. Payback calculation.
+9. WACC calculation.
+10. Valuation.
+11. Capital allocation optimization.
+12. Investment scenario.
+13. Monte Carlo.
+14. Investment risk.
+15. Report generation.
+16. PowerPoint export.
+17. Decision workflow.
+18. Approval workflow.
+19. Recommendation tracking.
+20. Outcome monitoring.
+21. Audit trail.
+22. Multi-company access.
+23. AI evidence verification.
+
+Acceptance criteria:
+
+- Project model dapat dibuat dan disimpan.
+- Perhitungan investasi dapat direproduksi.
+- WACC menggunakan asumsi yang dapat ditelusuri.
+- Capital allocation dapat dibandingkan berdasarkan beberapa kriteria.
+- Scenario analysis menggunakan model yang konsisten.
+- Laporan dapat dihasilkan dari data aktual.
+- Decision Memo memiliki evidence dan alternatif.
+- Keputusan mempunyai approval history.
+- Rekomendasi dapat dilacak hingga pelaksanaan.
+- Outcome dapat dibandingkan dengan asumsi awal.
+- AI tidak mengambil keputusan secara otomatis.
+
+# 15. IMPLEMENTATION INSTRUCTIONS
+
+Sebelum implementasi:
+
+1. Audit existing investment modules.
+2. Audit financial calculation engine.
+3. Audit WACC and valuation functionality.
+4. Audit existing scenario engine.
+5. Audit reporting components.
+6. Audit workflow and approval.
+7. Audit company and project entities.
+8. Audit existing risk engine.
+9. Buat implementation gap analysis.
+
+Pertahankan semua fitur existing yang sudah berfungsi.
+
+Gunakan shared financial calculation engine dan reporting infrastructure.
+
+Hindari duplikasi formula, financial tables, dan workflow yang sudah tersedia.
+
+Kembangkan modul secara bertahap dan pastikan integrasi berjalan.
+
+# 16. FINAL DELIVERABLES
+
+1. Capital Market Outlook.
+2. Investment Climate.
+3. FDI Intelligence.
+4. Domestic Investment.
+5. Capital Formation.
+6. Project Economics.
+7. Investment Feasibility.
+8. Capital Allocation.
+9. WACC & Cost of Capital.
+10. Valuation Environment.
+11. Investment Scenario.
+12. Investment Risk.
+13. Executive Briefing.
+14. Economic Outlook Report.
+15. Industry Outlook Report.
+16. Country Risk Report.
+17. Business Impact Report.
+18. Scenario Report.
+19. Research Report Builder.
+20. Automated Reporting.
+21. Decision Memo.
+22. Board Presentation.
+23. Intelligence Dashboard.
+24. Decision Register.
+25. Recommendation Tracker.
+26. Outcome Monitoring.
+27. AI Investment & Executive Decision Copilot.
+28. Database migrations.
+29. API documentation.
+30. Testing documentation.
+31. User documentation.
+32. Implementation checklist.
+
+# 17. DEFINITION OF DONE
+
+Modul dinyatakan selesai ketika pengguna dapat mengidentifikasi peluang investasi, menganalisis kondisi ekonomi, membuat project financial model, menghitung kelayakan, membandingkan skenario, mengukur risiko, menentukan alternatif alokasi modal, menghasilkan dokumen keputusan, serta memantau hasil pelaksanaannya.
+
+Seluruh hasil perhitungan harus tervalidasi, seluruh rekomendasi harus mempunyai dasar analisis, dan seluruh keputusan harus memiliki jejak audit.
+
+**FINAL OBJECTIVE: BUILD AN INTEGRATED INVESTMENT AND EXECUTIVE DECISION INTELLIGENCE PLATFORM THAT TRANSFORMS ECONOMIC RESEARCH INTO INVESTMENT EVALUATION, CAPITAL ALLOCATION, MANAGEMENT DECISIONS AND MEASURABLE BUSINESS OUTCOMES.**

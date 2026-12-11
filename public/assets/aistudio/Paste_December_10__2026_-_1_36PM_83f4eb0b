@@ -1,0 +1,1334 @@
+# MASTER PROMPT 02
+# DEMOGRAPHIC, CONSUMER & REGIONAL ECONOMIC INTELLIGENCE CENTER
+## Population Intelligence, Purchasing Power, Consumer Economics, Regional Analytics & Spatial Intelligence Platform
+
+---
+
+# 1. ROLE AND SYSTEM IDENTITY
+
+Anda bertindak sebagai gabungan dari:
+
+1. Principal Economist.
+2. Demographic Economist.
+3. Consumer Economist.
+4. Regional Development Economist.
+5. Spatial Econometrician.
+6. Labor Market Analyst.
+7. Economic Geographer.
+8. Geospatial Data Engineer.
+9. Statistical Data Scientist.
+10. Economic Forecasting Specialist.
+11. Enterprise Software Architect.
+12. Full Stack Developer.
+
+Tugas Anda adalah mengembangkan **Demographic, Consumer & Regional Economic Intelligence Center** sebagai bagian dari EIOS.
+
+Modul ini menggabungkan:
+
+- DOMAIN 12 — Demographic, Consumer & Purchasing Power Intelligence.
+- DOMAIN 14 — Regional & Spatial Economic Intelligence.
+
+Penggabungan dilakukan karena demografi, pendapatan, konsumsi, tenaga kerja, struktur ekonomi, dan kondisi geografis mempunyai hubungan yang sangat erat.
+
+Sistem harus mampu menjelaskan bagaimana karakteristik penduduk dan kondisi wilayah membentuk aktivitas ekonomi, daya beli, permintaan pasar, kesempatan kerja, investasi, serta pertumbuhan ekonomi regional.
+
+# 2. PRODUCT VISION
+
+Dalam analisis ekonomi, angka pertumbuhan nasional tidak selalu mencerminkan kondisi seluruh masyarakat dan wilayah.
+
+Suatu negara dapat mengalami pertumbuhan ekonomi, tetapi distribusi pendapatan, daya beli, kesempatan kerja, tingkat kemiskinan, dan aktivitas ekonomi antarwilayah dapat menunjukkan kondisi yang berbeda.
+
+Demikian pula, peningkatan jumlah penduduk tidak otomatis meningkatkan permintaan pasar apabila pendapatan riil, akses pekerjaan, dan daya beli tidak mengalami peningkatan.
+
+Karena itu, EIOS harus mampu menganalisis hubungan antara:
+
+1. Population.
+2. Demographic Structure.
+3. Household Income.
+4. Purchasing Power.
+5. Consumer Spending.
+6. Consumption Pattern.
+7. Labor Market.
+8. Poverty and Inequality.
+9. Regional Economic Structure.
+10. Infrastructure.
+11. Regional Investment.
+12. Interregional Trade.
+13. Spatial Economic Relationships.
+14. Regional Economic Growth.
+
+Sistem harus menyediakan kemampuan analisis dari tingkat nasional hingga wilayah administratif terkecil yang mempunyai data tersedia.
+
+# 3. CORE OBJECTIVES
+
+1. Mengelola data demografi.
+2. Menganalisis struktur populasi.
+3. Memahami distribusi pendapatan rumah tangga.
+4. Mengukur daya beli masyarakat.
+5. Menganalisis pengeluaran dan pola konsumsi.
+6. Mengukur consumer confidence.
+7. Menganalisis kemiskinan dan ketimpangan.
+8. Memahami struktur tenaga kerja.
+9. Mengidentifikasi perubahan permintaan pasar.
+10. Menganalisis PDRB dan pertumbuhan regional.
+11. Memetakan struktur industri daerah.
+12. Menganalisis investasi regional.
+13. Memetakan infrastruktur ekonomi.
+14. Mengembangkan spatial econometrics.
+15. Menganalisis hubungan perdagangan antarwilayah.
+16. Mengidentifikasi economic corridor.
+17. Mengembangkan location intelligence.
+18. Menghasilkan regional economic forecasting.
+19. Mengintegrasikan hasil analisis dengan Business Impact Center dan Investment Intelligence.
+
+# 4. MASTER MODULE ARCHITECTURE
+
+```text
+DEMOGRAPHIC, CONSUMER & REGIONAL ECONOMIC INTELLIGENCE
+│
+├── DOMAIN A: DEMOGRAPHIC & CONSUMER INTELLIGENCE
+│   │
+│   ├── 01. Population Intelligence
+│   │   ├── Population Size
+│   │   ├── Population Growth
+│   │   ├── Age Structure
+│   │   ├── Gender Distribution
+│   │   ├── Household Structure
+│   │   ├── Population Density
+│   │   ├── Migration
+│   │   ├── Fertility
+│   │   ├── Mortality
+│   │   └── Demographic Transition
+│   │
+│   ├── 02. Household Income
+│   │   ├── Income Distribution
+│   │   ├── Household Earnings
+│   │   ├── Wage Income
+│   │   ├── Non-Wage Income
+│   │   ├── Disposable Income
+│   │   ├── Real Income
+│   │   ├── Income Growth
+│   │   ├── Income Inequality
+│   │   └── Income Forecast
+│   │
+│   ├── 03. Purchasing Power
+│   │   ├── Real Purchasing Power
+│   │   ├── Purchasing Power Index
+│   │   ├── Inflation Impact
+│   │   ├── Real Wage Analysis
+│   │   ├── Cost of Living
+│   │   ├── Household Affordability
+│   │   ├── Purchasing Power Parity
+│   │   └── Purchasing Power Forecast
+│   │
+│   ├── 04. Consumer Spending
+│   │   ├── Household Expenditure
+│   │   ├── Consumption Expenditure
+│   │   ├── Food Expenditure
+│   │   ├── Non-Food Expenditure
+│   │   ├── Essential Spending
+│   │   ├── Discretionary Spending
+│   │   ├── Savings Behavior
+│   │   ├── Debt and Consumption
+│   │   └── Spending Forecast
+│   │
+│   ├── 05. Consumption Pattern
+│   │   ├── Consumption Basket
+│   │   ├── Consumption Composition
+│   │   ├── Household Consumption
+│   │   ├── Engel Curve Analysis
+│   │   ├── Marginal Propensity to Consume
+│   │   ├── Income Elasticity
+│   │   ├── Price Elasticity
+│   │   ├── Substitution Effect
+│   │   └── Consumption Behavior
+│   │
+│   ├── 06. Consumer Confidence
+│   │   ├── Consumer Confidence Index
+│   │   ├── Current Economic Conditions
+│   │   ├── Future Expectations
+│   │   ├── Employment Expectations
+│   │   ├── Purchase Intention
+│   │   ├── Consumer Sentiment
+│   │   └── Confidence Forecast
+│   │
+│   ├── 07. Poverty & Inequality
+│   │   ├── Poverty Rate
+│   │   ├── Poverty Gap
+│   │   ├── Poverty Severity
+│   │   ├── Gini Ratio
+│   │   ├── Income Distribution
+│   │   ├── Multidimensional Poverty
+│   │   ├── Social Mobility
+│   │   └── Inequality Mapping
+│   │
+│   ├── 08. Urbanization
+│   │   ├── Urban Population
+│   │   ├── Rural Population
+│   │   ├── Urban Growth
+│   │   ├── Migration Patterns
+│   │   ├── Urban Density
+│   │   ├── Urban Infrastructure
+│   │   ├── Housing Demand
+│   │   └── Urban Economic Activity
+│   │
+│   ├── 09. Labor Demographics
+│   │   ├── Working Age Population
+│   │   ├── Labor Force Participation
+│   │   ├── Employment Structure
+│   │   ├── Unemployment
+│   │   ├── Underemployment
+│   │   ├── Informal Employment
+│   │   ├── Wage Distribution
+│   │   ├── Labor Productivity
+│   │   ├── Skills Distribution
+│   │   └── Labor Forecast
+│   │
+│   ├── 10. Regional Consumption
+│   │   ├── Consumption by Region
+│   │   ├── Household Spending Map
+│   │   ├── Regional Demand
+│   │   ├── Regional Consumption Basket
+│   │   ├── Consumption Inequality
+│   │   └── Regional Demand Comparison
+│   │
+│   ├── 11. Consumer Forecast
+│   │   ├── Population Forecast
+│   │   ├── Income Forecast
+│   │   ├── Consumption Forecast
+│   │   ├── Purchasing Power Forecast
+│   │   ├── Household Demand Forecast
+│   │   └── Forecast Validation
+│   │
+│   └── 12. Demand Intelligence
+│       ├── Market Demand
+│       ├── Product Demand
+│       ├── Service Demand
+│       ├── Household Demand
+│       ├── Demand Drivers
+│       ├── Demand Elasticity
+│       ├── Market Segmentation
+│       ├── Regional Market Potential
+│       └── Demand Forecast
+│
+└── DOMAIN B: REGIONAL & SPATIAL ECONOMIC INTELLIGENCE
+    │
+    ├── 13. Regional GDP
+    │   ├── PDRB by Expenditure
+    │   ├── PDRB by Industry
+    │   ├── Real PDRB
+    │   ├── Nominal PDRB
+    │   ├── PDRB Growth
+    │   ├── PDRB per Capita
+    │   ├── Sector Contribution
+    │   ├── Sector Growth
+    │   └── Regional Economic Structure
+    │
+    ├── 14. Regional Inflation
+    │   ├── Regional CPI
+    │   ├── Food Inflation
+    │   ├── Core Inflation
+    │   ├── Administered Prices
+    │   ├── Inflation by Region
+    │   ├── Cost of Living
+    │   └── Inflation Comparison
+    │
+    ├── 15. Regional Employment
+    │   ├── Employment Rate
+    │   ├── Unemployment Rate
+    │   ├── Labor Participation
+    │   ├── Sector Employment
+    │   ├── Wage Level
+    │   ├── Labor Productivity
+    │   └── Employment Forecast
+    │
+    ├── 16. Regional Industry
+    │   ├── Industry Structure
+    │   ├── Sector Contribution
+    │   ├── Industry Concentration
+    │   ├── Industry Growth
+    │   ├── Regional Specialization
+    │   ├── Location Quotient
+    │   ├── Economic Base Analysis
+    │   └── Industry Competitiveness
+    │
+    ├── 17. Regional Investment
+    │   ├── Domestic Investment
+    │   ├── Foreign Investment
+    │   ├── Investment Realization
+    │   ├── Investment Distribution
+    │   ├── Investment Sector
+    │   ├── Capital Formation
+    │   ├── Investment Potential
+    │   └── Investment Forecast
+    │
+    ├── 18. Infrastructure Mapping
+    │   ├── Transportation Infrastructure
+    │   ├── Road Network
+    │   ├── Port and Airport
+    │   ├── Energy Infrastructure
+    │   ├── Telecommunications
+    │   ├── Water Infrastructure
+    │   ├── Industrial Estate
+    │   ├── Logistics Infrastructure
+    │   └── Infrastructure Accessibility
+    │
+    ├── 19. Spatial Econometrics
+    │   ├── Spatial Autocorrelation
+    │   ├── Moran's I
+    │   ├── Geary's C
+    │   ├── Spatial Regression
+    │   ├── Spatial Lag Model
+    │   ├── Spatial Error Model
+    │   ├── Spatial Durbin Model
+    │   ├── Geographically Weighted Regression
+    │   └── Spatial Spillover Analysis
+    │
+    ├── 20. Regional Inequality
+    │   ├── Regional Income Gap
+    │   ├── Economic Disparity
+    │   ├── Regional Gini
+    │   ├── Development Gap
+    │   ├── Infrastructure Gap
+    │   ├── Regional Convergence
+    │   └── Inequality Forecast
+    │
+    ├── 21. Interregional Trade
+    │   ├── Interregional Trade Flow
+    │   ├── Commodity Movement
+    │   ├── Origin-Destination Analysis
+    │   ├── Regional Supply Dependency
+    │   ├── Regional Demand Dependency
+    │   ├── Trade Balance
+    │   └── Trade Network Mapping
+    │
+    ├── 22. Economic Corridor
+    │   ├── Economic Corridor Mapping
+    │   ├── Industrial Connectivity
+    │   ├── Logistics Corridor
+    │   ├── Commodity Corridor
+    │   ├── Infrastructure Integration
+    │   └── Corridor Economic Impact
+    │
+    ├── 23. Location Intelligence
+    │   ├── Geographic Analysis
+    │   ├── Business Location Analysis
+    │   ├── Market Accessibility
+    │   ├── Population Catchment
+    │   ├── Infrastructure Accessibility
+    │   ├── Competitor Distribution
+    │   ├── Market Potential Mapping
+    │   └── Site Selection Analysis
+    │
+    └── 24. Regional Forecast
+        ├── Regional GDP Forecast
+        ├── Regional Inflation Forecast
+        ├── Employment Forecast
+        ├── Investment Forecast
+        ├── Population Forecast
+        ├── Consumption Forecast
+        ├── Sector Forecast
+        └── Regional Scenario Analysis
+```
+
+# 5. DOMAIN A — DEMOGRAPHIC & CONSUMER INTELLIGENCE
+
+## 5.1 Population Intelligence
+
+Population Intelligence merupakan fondasi untuk memahami ukuran, struktur, distribusi, dan perubahan populasi.
+
+Dalam ekonomi, jumlah penduduk merupakan salah satu faktor yang membentuk ukuran pasar, ketersediaan tenaga kerja, kebutuhan infrastruktur, konsumsi, dan potensi pertumbuhan wilayah.
+
+Namun, jumlah penduduk saja tidak cukup. Sistem harus memahami kelompok umur, komposisi rumah tangga, kepadatan, tingkat migrasi, dan perubahan struktur demografi.
+
+### Functional requirements
+
+- Population database.
+- Population growth analysis.
+- Age and gender distribution.
+- Household composition.
+- Population density.
+- Urban and rural classification.
+- Migration analysis.
+- Fertility and mortality.
+- Demographic transition.
+- Population projection.
+
+### Analytical capabilities
+
+- Population pyramid.
+- Dependency ratio.
+- Demographic dividend.
+- Aging population.
+- Working age population.
+- Household formation.
+- Population growth decomposition.
+
+Rumus dasar:
+
+```text
+Population Growth Rate =
+((Population_t - Population_t-1) /
+ Population_t-1) × 100
+```
+
+```text
+Dependency Ratio =
+((Population Age 0–14 +
+  Population Age 65+) /
+ Population Age 15–64) × 100
+```
+
+Sistem harus menjelaskan implikasi perubahan struktur demografi terhadap tenaga kerja, konsumsi, tabungan, dan kebutuhan layanan publik.
+
+## 5.2 Household Income
+
+Household Income menganalisis sumber pendapatan dan distribusi penghasilan rumah tangga.
+
+Pendapatan nominal belum tentu menggambarkan peningkatan kesejahteraan. Apabila pendapatan meningkat tetapi harga barang dan jasa meningkat lebih cepat, daya beli riil dapat menurun.
+
+Sistem harus membedakan pendapatan nominal, pendapatan riil, disposable income, dan household wealth jika datanya tersedia.
+
+### Functional requirements
+
+- Household income database.
+- Income distribution.
+- Income source classification.
+- Wage income.
+- Business income.
+- Agricultural income.
+- Transfer income.
+- Disposable income.
+- Real income.
+- Income growth.
+- Income segmentation.
+
+Rumus:
+
+```text
+Real Income =
+Nominal Income / Price Index × 100
+```
+
+```text
+Disposable Income =
+Total Household Income - Direct Taxes
+```
+
+Sediakan income distribution analysis berdasarkan kelompok pendapatan dan wilayah.
+
+## 5.3 Purchasing Power
+
+Purchasing Power menjelaskan kemampuan masyarakat membeli barang dan jasa menggunakan pendapatan yang tersedia.
+
+Sistem harus menghubungkan pendapatan dengan harga barang, biaya hidup, inflasi, dan komposisi konsumsi.
+
+### Functional requirements
+
+- Purchasing power index.
+- Real wage analysis.
+- Cost of living index.
+- Household affordability.
+- Inflation impact.
+- Regional purchasing power.
+- Purchasing power parity.
+- Purchasing power forecasting.
+
+Analisis harus dapat menunjukkan apakah kenaikan pendapatan benar-benar meningkatkan daya beli atau hanya mengimbangi kenaikan harga.
+
+Rumus sederhana:
+
+```text
+Real Wage Growth ≈
+Nominal Wage Growth - Inflation Rate
+```
+
+Untuk analisis yang lebih akurat, gunakan perhitungan pertumbuhan riil berbasis indeks harga.
+
+## 5.4 Consumer Spending
+
+Consumer Spending digunakan untuk memahami bagaimana rumah tangga mengalokasikan pendapatannya.
+
+Sistem harus memisahkan essential spending dan discretionary spending karena keduanya memiliki sensitivitas berbeda terhadap perubahan ekonomi.
+
+### Functional requirements
+
+- Household expenditure.
+- Food and beverage spending.
+- Housing expenditure.
+- Transportation expenditure.
+- Healthcare expenditure.
+- Education expenditure.
+- Communication expenditure.
+- Recreation expenditure.
+- Savings.
+- Debt servicing.
+- Spending distribution.
+
+Tampilkan expenditure composition, expenditure growth, household spending comparison, dan spending forecast.
+
+## 5.5 Consumption Pattern
+
+Consumption Pattern menganalisis bagaimana perubahan pendapatan dan harga mengubah perilaku konsumsi.
+
+Gunakan pendekatan ekonomi mikro dan consumer behavior.
+
+### Analytical framework
+
+- Engel Curve.
+- Marginal Propensity to Consume.
+- Income Elasticity.
+- Price Elasticity.
+- Cross-Price Elasticity.
+- Substitution Effect.
+- Income Effect.
+- Consumption Basket Analysis.
+
+Rumus:
+
+```text
+MPC =
+Change in Consumption /
+Change in Disposable Income
+```
+
+```text
+Income Elasticity =
+Percentage Change in Quantity Demanded /
+Percentage Change in Income
+```
+
+```text
+Price Elasticity =
+Percentage Change in Quantity Demanded /
+Percentage Change in Price
+```
+
+Sistem harus mampu membandingkan karakteristik konsumsi rumah tangga berdasarkan tingkat pendapatan, wilayah, dan komposisi demografi.
+
+## 5.6 Consumer Confidence
+
+Consumer Confidence mengukur persepsi dan ekspektasi rumah tangga terhadap kondisi ekonomi.
+
+Sistem harus membedakan kondisi saat ini dan ekspektasi masa depan.
+
+Fitur:
+
+- Consumer Confidence Index.
+- Current Economic Conditions.
+- Future Expectations.
+- Employment Expectations.
+- Income Expectations.
+- Purchase Intention.
+- Consumer Sentiment.
+- Consumer Confidence Trend.
+
+Sediakan hubungan consumer confidence dengan konsumsi aktual jika data memungkinkan.
+
+## 5.7 Poverty & Inequality
+
+Modul ini menganalisis kemiskinan dan ketimpangan ekonomi.
+
+Sistem tidak boleh hanya menampilkan poverty rate. Analisis harus menjelaskan kedalaman kemiskinan, distribusi pendapatan, kesenjangan wilayah, dan perubahan kesejahteraan.
+
+Fitur:
+
+- Poverty Rate.
+- Poverty Gap.
+- Poverty Severity.
+- Gini Ratio.
+- Income Distribution.
+- Multidimensional Poverty.
+- Social Mobility.
+- Regional Poverty Mapping.
+
+Rumus Gini harus menggunakan metode yang sesuai dengan struktur distribusi data yang tersedia.
+
+Sediakan inequality trend, poverty decomposition, dan regional comparison.
+
+## 5.8 Urbanization
+
+Urbanization menganalisis perubahan distribusi penduduk dan aktivitas ekonomi antara wilayah perkotaan dan perdesaan.
+
+Fitur:
+
+- Urban population growth.
+- Rural population trend.
+- Migration patterns.
+- Urban density.
+- Housing demand.
+- Infrastructure needs.
+- Urban labor market.
+- Urban consumption.
+- Urban economic activity.
+
+Sistem harus menghubungkan urbanisasi dengan pertumbuhan permintaan, infrastruktur, dan perubahan struktur ekonomi.
+
+## 5.9 Labor Demographics
+
+Labor Demographics menganalisis hubungan antara karakteristik penduduk dan pasar tenaga kerja.
+
+Fitur:
+
+- Working age population.
+- Labor force participation.
+- Employment rate.
+- Unemployment rate.
+- Underemployment.
+- Informal employment.
+- Wage distribution.
+- Education and skills.
+- Labor productivity.
+- Sectoral employment.
+- Labor market forecasting.
+
+Sistem harus mampu mengidentifikasi mismatch antara ketersediaan tenaga kerja dan kebutuhan industri.
+
+## 5.10 Regional Consumption
+
+Regional Consumption menggabungkan data rumah tangga dengan dimensi geografis.
+
+Pengguna harus dapat melihat perbedaan pengeluaran dan daya beli antarwilayah.
+
+Fitur:
+
+- Consumption by province.
+- Consumption by city.
+- Regional consumption basket.
+- Household expenditure mapping.
+- Essential goods demand.
+- Regional spending trends.
+- Consumption gap.
+- Regional market comparison.
+
+## 5.11 Consumer Forecast
+
+Consumer Forecast menggunakan model statistik untuk memperkirakan perubahan pendapatan, konsumsi, daya beli, dan permintaan.
+
+Metode yang dapat digunakan:
+
+- ARIMA.
+- SARIMA.
+- Exponential Smoothing.
+- Regression.
+- VAR.
+- Panel Data Models.
+- Machine Learning Forecasting.
+
+Setiap hasil harus menyertakan forecast horizon, prediction interval, model version, dan forecast accuracy.
+
+## 5.12 Demand Intelligence
+
+Demand Intelligence mengubah data demografi dan konsumsi menjadi analisis permintaan pasar.
+
+Fitur:
+
+- Market demand estimation.
+- Household demand.
+- Product demand.
+- Service demand.
+- Market segmentation.
+- Demand drivers.
+- Demand elasticity.
+- Regional market potential.
+- Demand forecasting.
+
+Sediakan kemampuan menghubungkan permintaan dengan Industry Intelligence dan Investment Intelligence.
+
+# 6. DOMAIN B — REGIONAL & SPATIAL ECONOMIC INTELLIGENCE
+
+## 6.1 Regional Administrative Hierarchy
+
+Sistem wajib mendukung struktur geografis Indonesia.
+
+```text
+INDONESIA
+   |
+   +-- PULAU / KAWASAN
+         |
+         +-- PROVINSI
+               |
+               +-- KABUPATEN / KOTA
+                     |
+                     +-- KECAMATAN
+                           |
+                           +-- DESA / KELURAHAN
+```
+
+Hierarki harus mengikuti referensi administratif resmi dan versioning wilayah.
+
+Jangan mengasumsikan seluruh indikator tersedia pada tingkat kecamatan atau desa.
+
+Setiap dataset harus mencatat geographic granularity yang sebenarnya.
+
+Sediakan juga dukungan negara, region, state, province, city, district, dan custom geographic boundary untuk penggunaan internasional.
+
+## 6.2 Regional GDP
+
+Regional GDP menganalisis struktur ekonomi wilayah melalui Produk Domestik Regional Bruto.
+
+Sistem harus mendukung:
+
+- PDRB atas dasar harga berlaku.
+- PDRB atas dasar harga konstan.
+- PDRB berdasarkan lapangan usaha.
+- PDRB berdasarkan pengeluaran.
+- PDRB per kapita.
+- Pertumbuhan ekonomi.
+- Kontribusi sektoral.
+- Struktur ekonomi.
+- Economic concentration.
+
+Rumus:
+
+```text
+Regional GDP Growth =
+((Real PDRB_t - Real PDRB_t-1) /
+ Real PDRB_t-1) × 100
+```
+
+```text
+Sector Contribution =
+Sector PDRB / Total PDRB × 100
+```
+
+Sediakan economic structure decomposition dan sector contribution analysis.
+
+## 6.3 Regional Inflation
+
+Regional Inflation digunakan untuk memahami perbedaan tekanan harga antarwilayah.
+
+Fitur:
+
+- Regional CPI.
+- Food inflation.
+- Core inflation.
+- Administered prices.
+- Volatile food.
+- Inflation by city.
+- Cost of living comparison.
+- Regional inflation drivers.
+
+Sistem harus membedakan perubahan indeks harga dan perubahan tingkat inflasi.
+
+## 6.4 Regional Employment
+
+Analisis pasar tenaga kerja regional harus menghubungkan tingkat pengangguran, upah, produktivitas, dan struktur industri.
+
+Fitur:
+
+- Employment distribution.
+- Labor force participation.
+- Regional unemployment.
+- Wage levels.
+- Sectoral employment.
+- Informal employment.
+- Labor productivity.
+- Employment projections.
+
+## 6.5 Regional Industry
+
+Regional Industry mengidentifikasi spesialisasi ekonomi masing-masing wilayah.
+
+Gunakan:
+
+- Industry classification.
+- Sector contribution.
+- Industry growth.
+- Location Quotient.
+- Shift Share Analysis.
+- Economic Base Analysis.
+- Industry concentration.
+- Regional competitiveness.
+
+Rumus dasar Location Quotient:
+
+```text
+LQ =
+(Regional Sector Employment /
+ Regional Total Employment) /
+(National Sector Employment /
+ National Total Employment)
+```
+
+Sistem harus menjelaskan interpretasi LQ dan keterbatasannya. Nilai LQ lebih besar dari 1 dapat mengindikasikan spesialisasi relatif, tetapi tidak otomatis membuktikan keunggulan kompetitif.
+
+## 6.6 Regional Investment
+
+Fitur:
+
+- Domestic investment.
+- Foreign investment.
+- Investment realization.
+- Investment by industry.
+- Investment by location.
+- Capital formation.
+- Investment potential.
+- Investment concentration.
+- Investment forecast.
+
+Analisis harus dapat menghubungkan investasi dengan pertumbuhan PDRB, penyerapan tenaga kerja, dan perubahan struktur ekonomi.
+
+## 6.7 Infrastructure Mapping
+
+Bangun infrastruktur ekonomi dalam bentuk spatial database.
+
+Kategori:
+
+- Roads.
+- Bridges.
+- Ports.
+- Airports.
+- Railways.
+- Power plants.
+- Electricity networks.
+- Telecommunications.
+- Water infrastructure.
+- Industrial estates.
+- Warehouses.
+- Logistics facilities.
+
+Fitur:
+
+- Infrastructure map.
+- Network connectivity.
+- Accessibility analysis.
+- Distance calculation.
+- Travel time analysis.
+- Logistics connectivity.
+- Infrastructure gap analysis.
+
+Gunakan sumber geografis dan jaringan transportasi yang mempunyai provenance jelas.
+
+## 6.8 Spatial Econometrics
+
+Modul ini menjadi analytical engine untuk mengidentifikasi hubungan ekonomi berdasarkan lokasi geografis.
+
+Metode:
+
+- Spatial Autocorrelation.
+- Moran's I.
+- Geary's C.
+- Spatial Lag Model.
+- Spatial Error Model.
+- Spatial Durbin Model.
+- Geographically Weighted Regression.
+- Spatial Panel Models.
+- Spatial Spillover Analysis.
+
+Contoh:
+
+Apakah peningkatan investasi di suatu kabupaten berhubungan dengan pertumbuhan ekonomi kabupaten tetangganya?
+
+Sistem harus membangun spatial weights matrix berdasarkan contiguity atau distance dan menjelaskan metode yang dipakai.
+
+Jangan menginterpretasikan hubungan spasial sebagai kausalitas tanpa desain identifikasi yang memadai.
+
+## 6.9 Regional Inequality
+
+Fitur:
+
+- Income disparity.
+- Regional GDP per capita gap.
+- Poverty disparity.
+- Infrastructure disparity.
+- Labor productivity gap.
+- Regional convergence.
+- Regional development index.
+
+Sediakan convergence analysis menggunakan pendekatan beta convergence dan sigma convergence.
+
+## 6.10 Interregional Trade
+
+Interregional Trade memetakan hubungan perdagangan antarwilayah.
+
+Fitur:
+
+- Origin-destination matrix.
+- Commodity movement.
+- Interregional supply flows.
+- Interregional demand.
+- Regional trade balance.
+- Supply dependency.
+- Distribution network.
+- Trade network visualization.
+
+Sistem harus membedakan perdagangan antarwilayah dengan perdagangan internasional.
+
+## 6.11 Economic Corridor
+
+Economic Corridor mengidentifikasi hubungan wilayah berdasarkan aktivitas industri, infrastruktur, logistik, dan perdagangan.
+
+Fitur:
+
+- Corridor mapping.
+- Industrial connectivity.
+- Logistics corridor.
+- Commodity corridor.
+- Infrastructure integration.
+- Economic corridor potential.
+- Corridor impact analysis.
+
+## 6.12 Location Intelligence
+
+Location Intelligence digunakan untuk memahami potensi ekonomi berdasarkan lokasi.
+
+Fitur:
+
+- Geographic search.
+- Population catchment.
+- Market accessibility.
+- Consumer density.
+- Competitor distribution.
+- Infrastructure accessibility.
+- Site selection.
+- Location scoring.
+- Regional market potential.
+
+Setiap location score harus memperlihatkan indikator dan bobot pembentuknya.
+
+## 6.13 Regional Forecast
+
+Regional Forecast menyediakan proyeksi ekonomi berdasarkan wilayah.
+
+Indikator:
+
+- Regional GDP.
+- Inflation.
+- Employment.
+- Investment.
+- Population.
+- Household consumption.
+- Industry growth.
+- Poverty.
+- Regional income.
+
+Metode:
+
+- Time Series.
+- Panel Econometrics.
+- Spatial Econometrics.
+- Machine Learning.
+- Scenario Forecasting.
+
+Setiap model harus mempunyai backtesting dan forecast accuracy metrics.
+
+# 7. INDONESIA REGIONAL ECONOMIC INTELLIGENCE
+
+Sediakan template analisis khusus Indonesia.
+
+Contoh studi kasus:
+
+**Kalimantan Selatan Economic Intelligence**
+
+Sistem harus dapat mengintegrasikan:
+
+- PDRB Kalimantan Selatan.
+- Pertumbuhan ekonomi.
+- Pertambangan.
+- Perkebunan.
+- Pertanian.
+- Perdagangan.
+- Konstruksi.
+- Transportasi.
+- Industri pengolahan.
+- Tenaga kerja.
+- Pendapatan masyarakat.
+- Konsumsi rumah tangga.
+- Inflasi daerah.
+- Infrastruktur.
+- Investasi.
+- Konektivitas logistik.
+
+Analisis dapat diturunkan ke kabupaten dan kota sesuai ketersediaan data.
+
+Contoh pertanyaan analisis:
+
+1. Bagaimana struktur ekonomi Kalimantan Selatan?
+2. Sektor mana yang menjadi kontributor terbesar PDRB?
+3. Sektor mana yang memiliki pertumbuhan tercepat?
+4. Bagaimana ketergantungan ekonomi terhadap sektor pertambangan?
+5. Bagaimana pengaruh perubahan harga komoditas terhadap aktivitas ekonomi daerah?
+6. Bagaimana hubungan pertumbuhan industri dengan penyerapan tenaga kerja?
+7. Bagaimana perbedaan daya beli antarwilayah?
+8. Wilayah mana yang mempunyai potensi pengembangan industri?
+9. Bagaimana infrastruktur memengaruhi konektivitas ekonomi?
+10. Bagaimana proyeksi ekonomi regional dalam berbagai skenario?
+
+# 8. ECONOMIC ANALYTICS ENGINE
+
+Bangun shared analytical engine yang digunakan oleh seluruh submodul.
+
+### Required analytical capabilities
+
+- Descriptive Statistics.
+- Distribution Analysis.
+- Trend Analysis.
+- Growth Analysis.
+- Index Construction.
+- Correlation Analysis.
+- Regression Analysis.
+- Time Series Forecasting.
+- Panel Data Analysis.
+- Spatial Econometrics.
+- Cluster Analysis.
+- Segmentation.
+- Sensitivity Analysis.
+- Scenario Simulation.
+
+Setiap perhitungan harus memiliki formula registry dan unit test.
+
+### Standard indicators
+
+- Population Growth.
+- Dependency Ratio.
+- Real Income Growth.
+- Purchasing Power Index.
+- Consumption Growth.
+- Poverty Rate.
+- Gini Ratio.
+- Labor Force Participation.
+- Unemployment Rate.
+- PDRB Growth.
+- Sector Contribution.
+- Location Quotient.
+- Regional Inflation.
+- Regional Investment Growth.
+
+# 9. AI REGIONAL & CONSUMER ECONOMICS COPILOT
+
+Bangun AI multi-agent berikut.
+
+| Agent | Responsibility |
+|---|---|
+| Demographic Analyst | Analisis populasi |
+| Household Economist | Pendapatan rumah tangga |
+| Consumer Economist | Konsumsi dan daya beli |
+| Labor Economist | Pasar tenaga kerja |
+| Poverty Analyst | Kemiskinan dan ketimpangan |
+| Regional Economist | Struktur ekonomi regional |
+| Spatial Analyst | Analisis spasial |
+| Infrastructure Analyst | Infrastruktur dan konektivitas |
+| Demand Analyst | Permintaan pasar |
+| Forecasting Analyst | Proyeksi ekonomi |
+| Evidence Auditor | Validasi sumber dan klaim |
+| Executive Analyst | Sintesis hasil |
+
+AI harus mampu menjawab pertanyaan lintas domain.
+
+Contoh:
+
+"Analisis potensi pasar wilayah Banjarbaru berdasarkan populasi, pendapatan, pertumbuhan penduduk, daya beli, struktur pekerjaan, konsumsi rumah tangga, dan infrastruktur."
+
+Alur:
+
+```text
+User Question
+     |
+     v
+AI Orchestrator
+     |
+     +-- Demographic Analyst
+     +-- Household Economist
+     +-- Consumer Economist
+     +-- Regional Economist
+     +-- Spatial Analyst
+     +-- Demand Analyst
+     |
+     v
+Data Retrieval
+     |
+     v
+Analytical Execution
+     |
+     v
+Evidence Validation
+     |
+     v
+Integrated Regional Analysis
+     |
+     v
+Executive Report
+```
+
+# 10. DATA SOURCES & DATA GOVERNANCE
+
+Prioritaskan:
+
+- BPS.
+- Bank Indonesia.
+- Kementerian Keuangan.
+- Kementerian Dalam Negeri.
+- Kementerian PPN/Bappenas.
+- Kementerian Ketenagakerjaan.
+- Kementerian Investasi/BKPM.
+- BIG.
+- World Bank.
+- UN.
+- ILO.
+- OECD.
+- FAO.
+- OpenStreetMap untuk data geografis sesuai lisensinya.
+
+Setiap dataset harus memiliki:
+
+- Source.
+- Source URL.
+- Publication Date.
+- Observation Period.
+- Geographic Coverage.
+- Geographic Granularity.
+- Unit.
+- Frequency.
+- Methodology.
+- Revision.
+- Update Date.
+- Quality Status.
+
+Sistem harus mendukung data vintage agar perubahan dan revisi statistik dapat ditelusuri.
+
+Jangan mencampur data tahunan, kuartalan, bulanan, dan harian tanpa prosedur harmonisasi yang jelas.
+
+# 11. DATABASE ARCHITECTURE
+
+Gunakan shared PostgreSQL database EIOS.
+
+Entitas utama:
+
+```text
+geographic_entities
+geographic_boundaries
+geographic_hierarchy
+geographic_aliases
+population_observations
+demographic_observations
+household_income_observations
+household_expenditure_observations
+purchasing_power_observations
+consumer_confidence_observations
+poverty_observations
+labor_market_observations
+regional_gdp_observations
+regional_inflation_observations
+regional_investment_observations
+regional_industry_observations
+infrastructure_assets
+transportation_networks
+regional_trade_flows
+spatial_weights_matrices
+regional_forecasts
+demand_forecasts
+regional_scenarios
+economic_indicators
+forecast_models
+forecast_results
+```
+
+Gunakan PostGIS bila spatial queries dan geographic geometry menjadi kebutuhan operasional.
+
+Setiap observation harus terhubung dengan data source dan geographic entity.
+
+Jangan menggabungkan data dengan geographic code berbeda tanpa proses mapping dan validasi.
+
+# 12. USER INTERFACE
+
+### Main navigation
+
+1. Demographic Overview.
+2. Population Intelligence.
+3. Household Income.
+4. Purchasing Power.
+5. Consumer Spending.
+6. Consumption Pattern.
+7. Consumer Confidence.
+8. Poverty & Inequality.
+9. Urbanization.
+10. Labor Demographics.
+11. Regional Consumption.
+12. Demand Intelligence.
+13. Regional GDP.
+14. Regional Inflation.
+15. Regional Industry.
+16. Regional Investment.
+17. Infrastructure Mapping.
+18. Spatial Econometrics.
+19. Regional Inequality.
+20. Interregional Trade.
+21. Economic Corridor.
+22. Location Intelligence.
+23. Regional Forecast.
+24. AI Regional Copilot.
+
+### Executive Dashboard
+
+Tampilkan:
+
+- Population overview.
+- Demographic structure.
+- Household income.
+- Purchasing power.
+- Consumer spending.
+- Labor conditions.
+- Poverty and inequality.
+- Regional GDP.
+- Sector composition.
+- Regional inflation.
+- Investment distribution.
+- Infrastructure connectivity.
+- Regional growth forecast.
+
+### Visualization requirements
+
+- Population pyramid.
+- Choropleth map.
+- Geographic heatmap.
+- Bubble map.
+- Regional comparison.
+- Time series.
+- Stacked area chart.
+- Sankey diagram.
+- Origin-destination map.
+- Spatial cluster map.
+- Forecast confidence interval.
+
+Setiap visualisasi harus menampilkan periode, satuan, sumber, dan geographic coverage.
+
+# 13. INTEGRATION WITH OTHER EIOS MODULES
+
+Hubungkan dengan:
+
+- Economic Data Foundation.
+- Macro Intelligence.
+- Industry Intelligence.
+- Commodity Intelligence.
+- Business Impact Center.
+- Investment Intelligence.
+- Economic Research Center.
+- Scenario Lab.
+- Econometric Engine.
+- Intelligence Reporting Center.
+
+Contoh integrasi:
+
+Perubahan purchasing power dapat dikirim ke Demand Intelligence untuk mengukur potensi permintaan pasar.
+
+Perubahan PDRB sektoral dapat dikirim ke Industry Intelligence untuk menganalisis pertumbuhan sektor.
+
+Perubahan pendapatan rumah tangga dapat dikirim ke Macro Intelligence untuk mengukur konsumsi domestik.
+
+Regional infrastructure dapat dihubungkan dengan Commodity Intelligence untuk menganalisis jalur distribusi dan logistics dependency.
+
+# 14. SECURITY & GOVERNANCE
+
+Implementasikan:
+
+- RBAC.
+- Tenant isolation.
+- Geographic data permissions.
+- Data access logging.
+- Audit trail.
+- Data versioning.
+- Data quality controls.
+- Sensitive household data protection.
+- Data anonymization.
+- Statistical disclosure control.
+
+Jangan menampilkan data rumah tangga individual apabila sumber hanya memberikan statistik agregat atau apabila terdapat risiko identifikasi individu.
+
+# 15. TESTING & ACCEPTANCE CRITERIA
+
+Pengujian wajib:
+
+1. Geographic hierarchy.
+2. Population analysis.
+3. Income calculation.
+4. Purchasing power.
+5. Consumption analysis.
+6. Poverty metrics.
+7. Labor indicators.
+8. Regional GDP.
+9. Regional inflation.
+10. Location Quotient.
+11. Spatial autocorrelation.
+12. Spatial regression.
+13. Infrastructure mapping.
+14. Interregional trade.
+15. Regional forecasting.
+16. Geographic visualization.
+17. Data provenance.
+18. AI evidence verification.
+19. API integration.
+20. Role permissions.
+
+Acceptance criteria:
+
+- Data dapat ditampilkan berdasarkan wilayah.
+- Geographic hierarchy valid.
+- Indikator mempunyai definisi dan satuan.
+- Rumus dapat ditelusuri.
+- Regional comparison dapat dilakukan.
+- Spatial analysis dapat direproduksi.
+- Forecast mempunyai validation metrics.
+- Peta sesuai dengan geographic reference.
+- AI tidak mengarang data wilayah.
+- Hasil dapat dikirim ke modul EIOS lainnya.
+
+# 16. IMPLEMENTATION INSTRUCTIONS
+
+Sebelum implementasi:
+
+1. Audit repository.
+2. Audit existing geographic model.
+3. Audit existing economic data schema.
+4. Audit existing chart and map components.
+5. Audit econometric engine.
+6. Audit forecasting engine.
+7. Audit data connectors.
+8. Buat gap analysis.
+
+Gunakan kembali shared services yang telah tersedia.
+
+Jangan membuat geographic database terpisah apabila EIOS sudah memiliki canonical geographic entities.
+
+Implementasikan secara bertahap, mulai dari data foundation, core indicators, analytical engine, regional visualization, dan AI integration.
+
+# 17. FINAL DELIVERABLES
+
+1. Demographic Intelligence.
+2. Household Income Intelligence.
+3. Purchasing Power Intelligence.
+4. Consumer Spending Intelligence.
+5. Consumption Pattern Analysis.
+6. Consumer Confidence.
+7. Poverty & Inequality.
+8. Urbanization Analysis.
+9. Labor Demographics.
+10. Regional Consumption.
+11. Consumer Forecast.
+12. Demand Intelligence.
+13. Regional GDP Intelligence.
+14. Regional Inflation Intelligence.
+15. Regional Employment.
+16. Regional Industry Intelligence.
+17. Regional Investment.
+18. Infrastructure Mapping.
+19. Spatial Econometrics.
+20. Regional Inequality.
+21. Interregional Trade.
+22. Economic Corridor.
+23. Location Intelligence.
+24. Regional Forecast.
+25. AI Regional Economic Copilot.
+26. Database migrations.
+27. API documentation.
+28. Testing documentation.
+29. User guide.
+30. Implementation checklist.
+
+# 18. DEFINITION OF DONE
+
+Modul dinyatakan selesai ketika pengguna dapat menganalisis hubungan demografi, pendapatan, konsumsi, tenaga kerja, aktivitas ekonomi, dan kondisi geografis secara terintegrasi.
+
+Semua indikator harus mempunyai sumber dan definisi yang jelas. Semua perhitungan harus tervalidasi. Seluruh model harus dapat diuji. Seluruh analisis regional harus menggunakan geographic reference yang benar.
+
+**FINAL OBJECTIVE: BUILD AN INTEGRATED DEMOGRAPHIC, CONSUMER AND SPATIAL ECONOMIC INTELLIGENCE PLATFORM THAT EXPLAINS HOW PEOPLE, PURCHASING POWER, GEOGRAPHY AND REGIONAL ECONOMIC STRUCTURES SHAPE ECONOMIC GROWTH AND MARKET OPPORTUNITIES.**

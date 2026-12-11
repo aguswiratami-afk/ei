@@ -12,6 +12,9 @@ import { seedSensitivityMetadata } from './server/seedSensitivity.ts';
 import { seedOntologyGraphMetadata } from './server/seedOntologyGraph.ts';
 import { ensureInitialSnapshots } from './server/engines/economicOntologyEngine.ts';
 import { seedResearchCopilotMetadata } from './server/seedResearchCopilot.ts';
+import { seedKnowledgeCenterMetadata } from './server/seedKnowledgeCenter.ts';
+import { seedDemographicRegionalMetadata } from './server/seedDemographicRegional.ts';
+import { seedInvestmentDecisionMetadata } from './server/seedInvestmentDecision.ts';
 import { apiRouter } from './server/routes.ts';
 
 async function startServer() {
@@ -24,11 +27,14 @@ async function startServer() {
   seedOntologyGraphMetadata();
   ensureInitialSnapshots();
   seedResearchCopilotMetadata();
+  seedKnowledgeCenterMetadata();
+  seedDemographicRegionalMetadata();
+  seedInvestmentDecisionMetadata();
 
   const app = express();
   const PORT = Number(process.env.PORT || 3000);
 
-  app.use(express.json({ limit: '2mb' }));
+  app.use(express.json({ limit: '15mb' }));
 
   // Healthcheck
   app.get('/api/v1/health', (_req, res) => {

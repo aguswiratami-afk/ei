@@ -123,5 +123,104 @@ Every numeric series in EIOS MUST carry one of the explicit provenance tags:
 - **11-Agent & 12-Stage Pipeline (`server/engines/researchCopilotEngine.ts`)**: Orchestrates `USER_QUESTION -> INTENT_CLASSIFICATION -> RESEARCH_PLAN -> DATA_RETRIEVAL -> DATA_VALIDATION -> GRAPH_CONTEXT_RETRIEVAL -> CALCULATION -> MODEL_EXECUTION -> AGENT_ANALYSIS -> CROSS_AGENT_REVIEW -> CITATION_VALIDATION -> FINAL_REPORT` using verified EIOS calculation/econometric/transmission/sensitivity/graph engines, causal separation checks, explicit missing-data disclosure, 17-section institutional reporting, follow-up continuation, human-in-the-loop sign-off, and Markdown/HTML-PDF/Word export.
 - **API Endpoints (`/api/v1/research`)**: `GET /governance`, `GET /projects`, `POST /projects`, `POST /query`, `GET /projects/:id`, `GET /projects/:id/tasks`, `GET /projects/:id/evidence`, `GET /projects/:id/report`, `POST /projects/:id/continue`, `POST /projects/:id/annotations`, `POST /projects/:id/export`.
 
+---
+
+## 10. Economic Research & Knowledge Intelligence Center (`Master Prompt 01`)
+
+### 10.1 Architecture & Database Schema (`server/migrations/knowledgeCenterMigration.ts`)
+- **29 Relational Domain Tables** integrated into SQLite (`database/eios.db`) alongside shared EIOS `economic_indicators`, `economic_observations`, and `ontology_entities`:
+  - **Repository & Governance**: `research_collections`, `research_institutions` (16 official registries with transparent API/web status), `research_documents`, `document_versions`, `research_tags`, `research_document_tags`, `research_access_logs`.
+  - **Document Intelligence Extraction**: `document_sections`, `document_tables`, `document_figures`, `document_extractions`, `research_variables`, `research_methodologies`, `research_findings`, `research_evidence_claims`, `document_embeddings`.
+  - **Synthesis, Citation & Discovery**: `research_comparisons`, `literature_reviews`, `literature_items`, `research_gaps`, `research_citations_library`, `citation_relationships`.
+  - **Notebooks, Experiments & Publication**: `research_notebooks`, `research_hypotheses`, `research_notes`, `research_experiments`, `research_publications`, `research_publication_versions`, `research_approvals`.
+
+### 10.2 Core Engines & Security Controls
+- **Document Intelligence (`server/engines/documentIntelligenceEngine.ts`)**: Real multi-format parsing (`unpdf` for PDF with Gemini `gemini-4-hydrogen` OCR fallback for scanned PDFs/images, `jszip` OOXML parser for DOCX/XLSX text & structured tables, plus CSV/Markdown/TXT), SHA-256 duplicate prevention, 8-part structured extraction, Crossref DOI lookup, and SSRF-hardened `assertSafeResearchUrl` (HTTPS + trusted institutional host allowlist).
+- **Hybrid Semantic Search & Review (`server/engines/knowledgeSearchAndReviewEngine.ts`)**: 128-dim semantic hash vectors + bilingual ID/EN economic concept expansion + lexical & citation-boost ranking, classification RBAC gate (`PUBLIC`, `INTERNAL`, `CONFIDENTIAL`, `RESTRICTED`), context-aware 2–10 study comparison matrix, and researcher-verified Systematic Literature Review gap tracking.
+- **Citations, Notebooks, Graph Sync & Copilot (`server/engines/knowledgePublicationAndGraphEngine.ts`)**: Multi-style formatting (`APA7`, `HARVARD`, `CHICAGO`, `MLA`, `IEEE`, `VANCOUVER`) + BibTeX export, one-click sync into shared EIOS `ontology_entities` / `ontology_relationships` / `ontology_evidence`, reproducible notebook experiments (`OLS_REGRESSION`, `CORRELATION_MATRIX`, `HOLT_FORECAST`, `TRANSMISSION_MAP`) with SHA-256 reproducibility hashes, Markdown/HTML/Print-PDF/DOCX exports, and grounded AI Research Copilot (`gemini-4-hydrogen`).
+
+### 10.3 REST API Reference (`/api/v1/knowledge`)
+- `GET /overview` · `GET /institutions` · `GET /documents` · `GET /documents/:id`
+- `POST /documents/upload` (RBAC write + classification tagging) · `POST /documents/import-url` (SSRF allowlist) · `POST /documents/doi-lookup` · `PATCH /documents/:id` · `DELETE /documents/:id` (soft delete)
+- `POST /search` · `POST /compare` · `GET /literature-reviews` · `PATCH /literature-reviews/items/:id` · `POST /literature-reviews/gaps/:gapId/verify`
+- `GET /citations` · `POST /citations/validate-doi` · `POST /documents/:id/sync-ontology`
+- `GET /notebooks` · `POST /notebooks` · `POST /notebooks/:id/notes` · `POST /notebooks/:id/hypotheses` · `POST /notebooks/:id/experiments`
+- `GET /publications` · `POST /publications` · `POST /publications/:id/export` · `POST /copilot/ask` (rate-limited, prompt-sanitized)
+
+### 10.4 Quick User Guide & Implementation Checklist
+1. **Unggah / Impor Riset**: Buka tab `Research Library` untuk drag-and-drop PDF/DOCX/XLSX/CSV/TXT, ambil metadata via DOI Crossref, atau impor URL HTTPS terverifikasi.
+2. **Ekstraksi & Pencarian Semantik**: Tinjau struktur 18-elemen di `Academic Research`, tabel/variabel hasil parsing di `Doc Intelligence`, atau cari lintas konsep di `Semantic Search`.
+3. **Komparasi, SLR & Ontologi**: Bandingkan hingga 10 studi di `Comparison`, verifikasi kandidat kesenjangan di `Literature Review`, jalankan regresi/korelasi reprodusibel di `Research Notebook`, sinkronkan klaim ke `Knowledge Graph`, dan ekspor naskah akhir di `Publication`.
+- **Checklist Status**: 29 tabel DB ter-migrasi (`v8`), 16 institusi + 6 studi baseline ter-seed, parser PDF/DOCX/XLSX nyata terpasang (`0` CVE), RBAC klasifikasi dokumen aktif, dan lolos uji otomatis (`scripts/verify-eios.ts` Bagian 13).
+
+---
+
+## 11. Demographic, Consumer & Regional Spatial Economic Intelligence (`Master Prompt 02`)
+
+### 11.1 Architecture & Integrated Database Schema (`server/migrations/demographicRegionalMigration.ts`)
+- **25 Domain Tables (`v9`)** wired into `database/eios.db` and foreign-keyed directly to existing `economic_countries` and `economic_regions` (`Region Code` + `BPS Code` consistency):
+  - **Geography & Closure Hierarchy**: `geographic_entities`, `geographic_hierarchy` (5 Indonesia admin tiers: `COUNTRY -> ISLAND_CORRIDOR -> PROVINCE -> REGENCY_CITY -> DISTRICT -> VILLAGE` plus ASEAN peers `SGP`/`MYS`), `geographic_boundaries`, `geographic_aliases`.
+  - **Domain A (Demographic, Consumer & Labor)**: `population_observations`, `demographic_observations`, `household_income_observations`, `purchasing_power_observations`, `household_expenditure_observations`, `consumer_confidence_observations`, `poverty_observations`, `labor_market_observations`.
+  - **Domain B (Regional, Spatial, Infrastructure & Trade)**: `regional_gdp_observations`, `regional_industry_observations`, `regional_inflation_observations`, `regional_investment_observations`, `infrastructure_assets`, `transportation_networks`, `regional_trade_flows` (`INTERREGIONAL_DOMESTIC` vs `INTERNATIONAL_EXPORT`), `spatial_weights_matrices`.
+  - **Forecasting, Scenarios & Governance**: `regional_forecasts`, `demand_forecasts`, `regional_scenarios`, `demographic_formula_registry`, `regional_access_logs`.
+
+### 11.2 Quantitative Engines, Spatial Econometrics & Security (`server/engines/demographicRegional*.ts`)
+- **Deterministic Traceable Formulas**: Population Growth Rate, Dependency Ratio, Real & Disposable Household Income, Fisher Exact Real Wage Growth, MPC, Income & Price Elasticities, Grouped Quintile Gini Coefficient, Location Quotient (`LQ`), Shift-Share Decomposition (`NS + IM + RS`), and Geodesic Haversine Distance.
+- **Spatial Econometrics**: Row-standardized `INVERSE_DISTANCE` & `KNN_3` weight matrices $W$, Global Moran's I, Geary's C, Moran Scatterplot / LISA clusters (`HIGH_HIGH`, `LOW_LOW`, `HIGH_LOW`, `LOW_HIGH`), OLS vs SAR ($\rho W y$) vs SEM ($\lambda W \varepsilon$) vs Spatial Durbin (`SDM`), Geographically Weighted Regression (`GWR`), and Beta/Sigma Convergence (2020–2025) with explicit non-causality warnings.
+- **Governance & Privacy**: Statistical Disclosure Control (`validateStatisticalDisclosure`) automatically blocks individual PII and micro-cells `< 5` households, logs access in `regional_access_logs`, and preserves strict granularity caveats on `DISTRICT` / `VILLAGE` tiers without fabricating sub-city PDRB/Gini estimates.
+- **12-Agent Grounded AI Regional Copilot**: Runs on server-side `gemini-4-hydrogen` (`POST /api/v1/demographic-regional/copilot/ask`) with prompt-injection sanitization, strict DB payload grounding, and one-click cross-module sync into `Economic Ontology Graph` and `Executive / Business Impact Insights`.
+
+### 11.3 REST API Reference (`/api/v1/demographic-regional`)
+- `GET /workspace?geoId=...` · `GET /kalsel-diagnostics` (Kalimantan Selatan & Banjarbaru 10-question template)
+- `POST /spatial` · `POST /location-score` · `POST /forecast`
+- `POST /scenarios` (`requireRoleWrite`) · `POST /observations` (`requireRoleWrite` + Statistical Disclosure Control) · `POST /sync-eios` (`requireRoleWrite`) · `POST /copilot/ask` (rate-limited, sanitized)
+
+### 11.4 Quick User Guide & 30-Item Deliverable Verification Checklist
+1. Pilih hierarki geografis di dropdown atas (default: `Kota Banjarbaru [6372]`), atau klik langsung simpul pada Peta SVG / `Navigasi Sub-Wilayah Turunan`.
+2. Telusuri seluruh 24 sub-modul melalui pita `Domain A · 01–12` (Demografi, Piramida Penduduk, Daya Beli, Pengeluaran, IKK, Kemiskinan, Tenaga Kerja, Potensi Pasar) dan `Domain B · 13–24` (PDRB, LQ/Shift-Share, Inflasi, Investasi, Infrastruktur, Spatial Econometrics, Arus Perdagangan, Location Intelligence, Holt Forecast, Skenario, AI Regional Copilot).
+3. Klik **`Template Kalsel 10-Q`** untuk membuka ringkasan diagnostik Kalimantan Selatan & Banjarbaru, atau dorong sinyal wilayah langsung ke `Knowledge Graph` & `Business Impact` dari tab `12. Demand Intelligence`.
+- **Implementation Status (`30/30` Verified)**:
+  - `[x]` 25 relational spatial/demographic tables (`v9`) + closure hierarchy + zero duplicate EIOS core tables
+  - `[x]` 16 regional profiles (`IDN`, `JAVA`, `KAL`, `Kalsel 6300`, `Banjarbaru 6372`, `Banjarmasin 6371`, `Banjar 6303`, `Tanah Laut 6301`, `Landasan Ulin`, `Syamsudin Noor`, `Kaltim`, `Jakarta`, `Jabar`, `Jatim`, `Singapura`, `Malaysia`)
+  - `[x]` All 24 frontend submodules + Population Pyramid + SVG Choropleth/Bubble Map + OD Trade Map + Moran Scatterplot + 95% CI Forecast
+  - `[x]` Statistical Disclosure Control (`<5` HH / PII block), RBAC write guards, and automated verification (`scripts/verify-eios.ts` Bagian 14).
+
+---
+
+## 12. Investment, Capital Allocation & Executive Decision Intelligence Center (`Master Prompt 03`)
+
+### 12.1 Architecture & Integrated Database Schema (`server/migrations/investmentDecisionMigration.ts`)
+- **25 Domain Tables (`v10`)** integrated into `database/eios.db` alongside core EIOS `legal_entities`, `decisions`, `action_plans`, `workflow_approvals`, `enterprise_risks`, `economic_observations`, and `audit_logs`:
+  - **Macro Capital & Climate**: `market_outlook_observations` (`ACTUAL`/`DELAYED`/`HISTORICAL`/`FORECAST`), `investment_climate_scores`, `fdi_observations` (`ANNOUNCED` vs `COMMITTED` vs `REALIZED`), `domestic_investment_observations`, `capital_formation_observations` (`NATIONAL_GFCF` vs `CORPORATE_CAPEX`).
+  - **Corporate Investment & Feasibility**: `investment_profiles`, `investment_opportunities`, `investment_projects`, `investment_assumptions` (versioned `v1.x`), `project_cashflow_schedules`, `investment_appraisals`, `capital_budgets`, `capital_allocations`, `wacc_models`, `valuation_models`, `investment_scenarios`, `investment_risks`, `investment_formula_registry`.
+  - **Executive Reporting, Governance & Outcome Tracking**: `executive_briefings`, `intelligence_reports` (`actual_data_json`, `forecasts_json`, `assumptions_json`, `analyst_interpretations_json`), `automated_report_schedules`, `decision_memos` (17-field governance), `board_presentations` (10 slide categories), `recommendation_trackers`, `outcome_monitoring`.
+
+### 12.2 Quantitative Calculation, Export & Copilot Engines (`server/engines/investment*.ts`, `executiveDecisionAndCopilotEngine.ts`)
+- **Traceable Investment & Corporate Finance**: NPV, Multi-Sign-Aware IRR (`UNIQUE` / `MULTIPLE_SIGN_CHANGES` / `NO_REAL_IRR`), MIRR, Payback & Discounted Payback, Profitability Index, Break-Even Analysis, and versioned `NOMINAL`/`REAL` (Fisher parity), `AFTER_TAX`/`PRE_TAX`, and `UNLEVERED`/`LEVERED` evaluation modes.
+- **Constrained Capital Allocation**: Exact 0/1 Knapsack integer optimizer with dependency checks vs `PI_RANKING`, `MCDA_BALANCED`, and `IRR_BENCHMARK`.
+- **WACC & DCF EV-to-Equity Bridge**: CAPM, Build-Up, and Dividend Growth Cost of Equity, Nominal/Real WACC with 5×5 sensitivity matrix, plus EV vs Net Debt vs Equity Value waterfall separation.
+- **Deterministic Seeded Monte Carlo & 11-Category Risk Register**: Reproducible PRNG (`mulberry32`) quantile/histogram distribution (`P5`, `P25`, `P50`, `P75`, `P95`, Prob NPV < 0) and documented 5×5 Inherent/Residual risk scoring.
+- **Real Document & Presentation Exports**: Server-side `JSZip` OOXML generators producing valid `.pptx` (10-slide Board Decks), `.xlsx` (formula-injection protected workbooks), `.docx` (Intelligence Reports & Decision Memos), `.csv`, and Printable HTML.
+- **Human Governance & 13-Agent AI Copilot**: Enforces RBAC, Segregation of Duties (`created_by_role !== approverRole`), explicit block against AI auto-approval (`HTTP 403`), and server-side Gemini (`gemini-4-hydrogen`) evidence-grounded consultation across 13 specialist agents.
+
+### 12.3 REST API Reference (`/api/v1/investment-decision`)
+- `GET /workspace?entityId=...` — Unified 28-module workspace payload + formula verification + macro context + audit trail.
+- `POST /projects` · `POST /projects/:id/appraise` · `POST /projects/:id/scenarios` — Project CRUD, versioned re-appraisal, scenario + Monte Carlo runs.
+- `POST /capital-allocation/optimize` · `POST /wacc` · `POST /valuation` · `POST /risks` · `POST /sync-macro-assumptions`.
+- `POST /briefings/generate` · `POST /reports/generate` · `POST /automated-schedules/:id/run` · `POST /presentations` · `POST /export` (`.pptx`, `.xlsx`, `.docx`, `.csv`).
+- `POST /memos` · `POST /memos/:id/approve` (Human-only SoD) · `POST /recommendations` · `PATCH /recommendations/:id` · `POST /outcomes` · `POST /copilot/ask` (rate-limited).
+
+### 12.4 Testing Documentation, Quick User Guide & 32-Deliverable Checklist
+- **Automated Verification (`scripts/verify-eios.ts` Bagian 15)**: Covers all **23 mandated test criteria** (data ingestion, FDI stage separation, National GFCF vs Corporate CAPEX, NPV, multi-sign IRR, MIRR, Payback, CAPM/Build-Up WACC, EV-Equity bridge, Knapsack vs IRR optimization, Scenario & seeded Monte Carlo, Risk scoring, Briefing/Report separation, real `.pptx`/`.xlsx`/`.docx` OOXML verification, SoD + AI-block approval tests, RBAC 403 check, multi-entity filter, and 13-agent copilot registry).
+- **Quick User Guide**:
+  1. Buka menu **Economic Intelligence -> Investment & Executive** di sidebar kiri.
+  2. Gunakan pita **00–28** untuk menjelajah Ringkasan, **Domain A (01–12)** (Pasar Modal, Iklim, FDI, PMDN, Capital Formation, Project Economics, Kelayakan, Alokasi Modal Knapsack, WACC, Valuasi EV/Equity, Skenario Monte Carlo, Risiko), dan **Domain B (13–28)** (Briefing, 5 Laporan Prospek/Risiko/Dampak, Report Builder, Jadwal Otomatis, Decision Memo 17-field dengan persetujuan SoD, Board Deck `.pptx`, Dashboard Konfigurabel, Decision Register, Recommendation Tracker, Outcome Monitoring, serta 13-Agent AI Copilot).
+- **32-Deliverable Checklist (`32/32` Verified)**:
+  - `[x]` `01–12` Domain A Modules (`Capital Market Outlook` through `Investment Risk`)
+  - `[x]` `13–26` Domain B Modules (`Executive Briefing` through `Outcome Monitoring`)
+  - `[x]` `27` 13-Agent `AI Investment & Executive Decision Copilot`
+  - `[x]` `28–32` Database migrations (`v10`), API documentation, Testing documentation (`verify-eios.ts` Sec 15), User documentation, and Implementation checklist.
+
+
 
 

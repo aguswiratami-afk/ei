@@ -38,6 +38,9 @@ import { scenarioLabRouter } from './routes/scenarioLabRoutes.ts';
 import { sensitivityRouter } from './routes/sensitivityRoutes.ts';
 import { ontologyRouter } from './routes/ontologyRoutes.ts';
 import { researchCopilotRouter } from './routes/researchCopilotRoutes.ts';
+import { knowledgeCenterRouter } from './routes/knowledgeCenterRoutes.ts';
+import { demographicRegionalRouter } from './routes/demographicRegionalRoutes.ts';
+import { investmentDecisionRouter } from './routes/investmentDecisionRoutes.ts';
 import {
   createRateLimiter,
   requireAdminRole,
@@ -55,6 +58,9 @@ apiRouter.use('/scenarios', scenarioLabRouter);
 apiRouter.use('/sensitivity', sensitivityRouter);
 apiRouter.use('/ontology', ontologyRouter);
 apiRouter.use('/research', researchCopilotRouter);
+apiRouter.use('/knowledge', knowledgeCenterRouter);
+apiRouter.use('/demographic-regional', demographicRegionalRouter);
+apiRouter.use('/investment-decision', investmentDecisionRouter);
 
 function getEntityFilter(req: Request): string {
   const e = String(req.query.entityId || 'ALL').trim();

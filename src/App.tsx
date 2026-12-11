@@ -64,6 +64,9 @@ import { MacroTransmissionMapCenter } from './components/centers/economic/MacroT
 import { EconomicScenarioLabCenter } from './components/centers/economic/EconomicScenarioLabCenter';
 import { EconomicSensitivityMatrixCenter } from './components/centers/economic/EconomicSensitivityMatrixCenter';
 import { EconomicOntologyGraphCenter } from './components/centers/economic/EconomicOntologyGraphCenter';
+import { EconomicKnowledgeCenter } from './components/centers/economic/EconomicKnowledgeCenter';
+import { DemographicRegionalCenter } from './components/centers/economic/DemographicRegionalCenter';
+import { InvestmentDecisionCenter } from './components/centers/economic/InvestmentDecisionCenter';
 
 interface NavGroup {
   label: string;
@@ -89,12 +92,15 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'econ-monetary-fx', label: 'Monetary, CPI & FX', icon: DollarSign },
       { id: 'econ-commodity-trade', label: 'Commodity & Labor', icon: PackageSearch },
       { id: 'econ-industry-regional', label: 'Industry & Regional', icon: Factory },
+      { id: 'econ-demographic-regional', label: 'Demographic & Spatial', icon: Globe2 },
       { id: 'econ-lab-sim', label: 'Econometrics & Sim', icon: LineChart },
       { id: 'econ-impact-market', label: 'Business Impact', icon: Link2 },
       { id: 'econ-transmission-map', label: 'Transmission Map', icon: GitBranch },
       { id: 'econ-scenario-lab', label: 'Scenario Lab', icon: FlaskConical },
       { id: 'econ-sensitivity-matrix', label: 'Sensitivity Matrix', icon: Grid3x3 },
       { id: 'econ-ontology-graph', label: 'Knowledge Graph', icon: Network },
+      { id: 'econ-research-center', label: 'Research & Knowledge', icon: BookOpen },
+      { id: 'econ-investment-executive', label: 'Investment & Executive', icon: Landmark },
       { id: 'econ-connectors', label: 'Econ Data & Sync', icon: Database },
     ],
   },
@@ -427,6 +433,9 @@ export default function App() {
           {activeCenter === 'econ-monetary-fx' && <MonetaryInflationFxCenter entityId={entityId} role={role} onNavigate={navigateTo} />}
           {activeCenter === 'econ-commodity-trade' && <CommodityTradeLaborCenter entityId={entityId} role={role} onNavigate={navigateTo} />}
           {activeCenter === 'econ-industry-regional' && <IndustryAndRegionalCenter role={role} onNavigate={navigateTo} />}
+          {activeCenter === 'econ-demographic-regional' && (
+            <DemographicRegionalCenter role={role} onNavigate={navigateTo} />
+          )}
           {activeCenter === 'econ-lab-sim' && <EconometricAndScenarioLab entityId={entityId} role={role} />}
           {activeCenter === 'econ-impact-market' && <BusinessImpactMarketCenter entityId={entityId} role={role} onNavigate={navigateTo} />}
           {activeCenter === 'econ-transmission-map' && <MacroTransmissionMapCenter entityId={entityId} role={role} />}
@@ -434,6 +443,12 @@ export default function App() {
           {activeCenter === 'econ-sensitivity-matrix' && <EconomicSensitivityMatrixCenter entityId={entityId} role={role} />}
           {activeCenter === 'econ-ontology-graph' && (
             <EconomicOntologyGraphCenter entityId={entityId} role={role} onNavigate={navigateTo} />
+          )}
+          {activeCenter === 'econ-research-center' && (
+            <EconomicKnowledgeCenter entityId={entityId} role={role} onNavigate={navigateTo} />
+          )}
+          {activeCenter === 'econ-investment-executive' && (
+            <InvestmentDecisionCenter entityId={entityId} role={role} currency={currency} usdRate={usdRate} />
           )}
           {activeCenter === 'econ-connectors' && <EconomicConnectorsCenter role={role} />}
           {activeCenter === 'financial' && (

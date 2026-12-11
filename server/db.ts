@@ -5,6 +5,9 @@ import { runScenarioLabMigrations } from './migrations/scenarioLabMigration.ts';
 import { runSensitivityMigrations } from './migrations/sensitivityMigration.ts';
 import { runOntologyMigrations } from './migrations/ontologyMigration.ts';
 import { runResearchCopilotMigrations } from './migrations/researchCopilotMigration.ts';
+import { runKnowledgeCenterMigrations } from './migrations/knowledgeCenterMigration.ts';
+import { runDemographicRegionalMigrations } from './migrations/demographicRegionalMigration.ts';
+import { runInvestmentDecisionMigrations } from './migrations/investmentDecisionMigration.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -687,4 +690,7 @@ export function initDatabaseSchema() {
   runSensitivityMigrations();
   runOntologyMigrations();
   runResearchCopilotMigrations();
+  runKnowledgeCenterMigrations();
+  runDemographicRegionalMigrations();
+  runInvestmentDecisionMigrations();
 }
